@@ -1120,14 +1120,14 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue")
 
 [node name="Margin" type="MarginContainer" parent="Root/UpgradePanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 8
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
 
 [node name="VBox" type="VBoxContainer" parent="Root/UpgradePanel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 8
 
 [node name="UpgradeTitleLabel" type="Label" parent="Root/UpgradePanel/Margin/VBox"]
 layout_mode = 2
@@ -1135,14 +1135,16 @@ theme_override_colors/font_color = Color(1, 0.88, 0.38, 1)
 theme_override_font_sizes/font_size = 14
 text = "Nâng cấp Chum Ủ Men"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="UpgradeDescLabel" type="Label" parent="Root/UpgradePanel/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 1)
+theme_override_constants/line_spacing = 3
 theme_override_font_sizes/font_size = 12
 text = "Sinh Ngũ Cốc nhanh gấp đôi!"
 horizontal_alignment = 1
-autowrap_mode = 2
+autowrap_mode = 3
 
 [node name="ButtonsRow" type="HBoxContainer" parent="Root/UpgradePanel/Margin/VBox"]
 layout_mode = 2
@@ -1173,28 +1175,28 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -460.0
-offset_top = -108.0
+offset_top = -114.0
 offset_right = 460.0
-offset_bottom = -10.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue")
 
 [node name="Margin" type="MarginContainer" parent="Root/DialogueBox"]
 layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 12
 
 [node name="HBox" type="HBoxContainer" parent="Root/DialogueBox/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 18
 
 [node name="TextCol" type="VBoxContainer" parent="Root/DialogueBox/Margin/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 4
+theme_override_constants/separation = 5
 alignment = 1
 
 [node name="SpeakerLabel" type="Label" parent="Root/DialogueBox/Margin/HBox/TextCol"]
@@ -1202,13 +1204,16 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.86, 0.38, 1)
 theme_override_font_sizes/font_size = 15
 text = "Thần Nông"
+horizontal_alignment = 1
 
 [node name="DialogueTextLabel" type="Label" parent="Root/DialogueBox/Margin/HBox/TextCol"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.95, 0.88, 1)
+theme_override_constants/line_spacing = 3
 theme_override_font_sizes/font_size = 14
 text = "Nội dung hướng dẫn..."
-autowrap_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="ContinueButton" type="Button" parent="Root/DialogueBox/Margin/HBox"]
 visible = false
@@ -1261,41 +1266,48 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -320.0
-offset_top = -148.0
-offset_right = 320.0
-offset_bottom = 148.0
+offset_left = -330.0
+offset_top = -156.0
+offset_right = 330.0
+offset_bottom = 156.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_endbox")
 
-[node name="VBox" type="VBoxContainer" parent="Root/OverlayPanel/EndBox"]
+[node name="Margin" type="MarginContainer" parent="Root/OverlayPanel/EndBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 26
+
+[node name="VBox" type="VBoxContainer" parent="Root/OverlayPanel/EndBox/Margin"]
 layout_mode = 2
 theme_override_constants/separation = 18
 alignment = 1
 
-[node name="EndTitleLabel" type="Label" parent="Root/OverlayPanel/EndBox/VBox"]
+[node name="EndTitleLabel" type="Label" parent="Root/OverlayPanel/EndBox/Margin/VBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "CHÚC MỪNG!"
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="EndDescLabel" type="Label" parent="Root/OverlayPanel/EndBox/VBox"]
-custom_minimum_size = Vector2(540, 0)
+[node name="EndDescLabel" type="Label" parent="Root/OverlayPanel/EndBox/Margin/VBox"]
 layout_mode = 2
-size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+theme_override_constants/line_spacing = 4
 theme_override_font_sizes/font_size = 17
 text = "Bạn đã hoàn thành Màn Hướng Dẫn Chương 1!"
 horizontal_alignment = 1
-autowrap_mode = 2
+autowrap_mode = 3
 
-[node name="ButtonsRow" type="HBoxContainer" parent="Root/OverlayPanel/EndBox/VBox"]
+[node name="ButtonsRow" type="HBoxContainer" parent="Root/OverlayPanel/EndBox/Margin/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="NextLevelButton" type="Button" parent="Root/OverlayPanel/EndBox/VBox/ButtonsRow"]
+[node name="NextLevelButton" type="Button" parent="Root/OverlayPanel/EndBox/Margin/VBox/ButtonsRow"]
 custom_minimum_size = Vector2(200, 48)
 layout_mode = 2
 focus_mode = 0
@@ -1303,7 +1315,7 @@ mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 15
 text = "Tiếp tục sang Màn 2"
 
-[node name="RestartButton" type="Button" parent="Root/OverlayPanel/EndBox/VBox/ButtonsRow"]
+[node name="RestartButton" type="Button" parent="Root/OverlayPanel/EndBox/Margin/VBox/ButtonsRow"]
 custom_minimum_size = Vector2(150, 48)
 layout_mode = 2
 focus_mode = 0
@@ -1311,7 +1323,7 @@ mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 15
 text = "Chơi lại"
 
-[node name="MenuButton" type="Button" parent="Root/OverlayPanel/EndBox/VBox/ButtonsRow"]
+[node name="MenuButton" type="Button" parent="Root/OverlayPanel/EndBox/Margin/VBox/ButtonsRow"]
 custom_minimum_size = Vector2(160, 48)
 layout_mode = 2
 focus_mode = 0
@@ -1339,20 +1351,20 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -220.0
-offset_top = -98.0
-offset_right = 220.0
-offset_bottom = 98.0
+offset_left = -236.0
+offset_top = -104.0
+offset_right = 236.0
+offset_bottom = 104.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_endbox")
 
 [node name="Margin" type="MarginContainer" parent="Root/RestartConfirmOverlay/ConfirmBox"]
 layout_mode = 2
-theme_override_constants/margin_left = 22
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 22
-theme_override_constants/margin_bottom = 18
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
 
 [node name="VBox" type="VBoxContainer" parent="Root/RestartConfirmOverlay/ConfirmBox/Margin"]
 layout_mode = 2
@@ -1365,14 +1377,16 @@ theme_override_colors/font_color = Color(1, 0.88, 0.36, 1)
 theme_override_font_sizes/font_size = 22
 text = "Chơi lại màn hiện tại?"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="DescLabel" type="Label" parent="Root/RestartConfirmOverlay/ConfirmBox/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.91, 0.82, 1)
+theme_override_constants/line_spacing = 3
 theme_override_font_sizes/font_size = 14
 text = "Toàn bộ sân đấu sẽ đặt lại về đầu màn (tiến độ mở khóa vẫn giữ nguyên)."
 horizontal_alignment = 1
-autowrap_mode = 2
+autowrap_mode = 3
 
 [node name="ButtonsRow" type="HBoxContainer" parent="Root/RestartConfirmOverlay/ConfirmBox/Margin/VBox"]
 layout_mode = 2
@@ -1413,20 +1427,20 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -210.0
-offset_top = -176.0
-offset_right = 210.0
-offset_bottom = 176.0
+offset_left = -216.0
+offset_top = -180.0
+offset_right = 216.0
+offset_bottom = 180.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_endbox")
 
 [node name="Margin" type="MarginContainer" parent="Root/PauseOverlay/PauseBox"]
 layout_mode = 2
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 22
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 22
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
 
 [node name="VBox" type="VBoxContainer" parent="Root/PauseOverlay/PauseBox/Margin"]
 layout_mode = 2
@@ -1446,6 +1460,7 @@ theme_override_colors/font_color = Color(0.92, 0.87, 0.76, 0.92)
 theme_override_font_sizes/font_size = 13
 text = "Nhấn Esc hoặc P để quay lại trận đấu"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="BtnPauseResume" type="Button" parent="Root/PauseOverlay/PauseBox/Margin/VBox"]
 custom_minimum_size = Vector2(300, 44)

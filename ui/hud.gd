@@ -62,11 +62,11 @@ const UNIT_COSTS: Dictionary = {
 @onready var wave_banner_label: Label = $Root/WaveBannerLabel
 
 @onready var overlay_panel: ColorRect = $Root/OverlayPanel
-@onready var end_title_label: Label = $Root/OverlayPanel/EndBox/VBox/EndTitleLabel
-@onready var end_desc_label: Label = $Root/OverlayPanel/EndBox/VBox/EndDescLabel
-@onready var next_level_button: Button = $Root/OverlayPanel/EndBox/VBox/ButtonsRow/NextLevelButton
-@onready var restart_button: Button = $Root/OverlayPanel/EndBox/VBox/ButtonsRow/RestartButton
-@onready var menu_button: Button = $Root/OverlayPanel/EndBox/VBox/ButtonsRow/MenuButton
+@onready var end_title_label: Label = $Root/OverlayPanel/EndBox/Margin/VBox/EndTitleLabel
+@onready var end_desc_label: Label = $Root/OverlayPanel/EndBox/Margin/VBox/EndDescLabel
+@onready var next_level_button: Button = $Root/OverlayPanel/EndBox/Margin/VBox/ButtonsRow/NextLevelButton
+@onready var restart_button: Button = $Root/OverlayPanel/EndBox/Margin/VBox/ButtonsRow/RestartButton
+@onready var menu_button: Button = $Root/OverlayPanel/EndBox/Margin/VBox/ButtonsRow/MenuButton
 @onready var discovery_popup: Control = $Root/DiscoveryPopup
 @onready var restart_confirm_overlay: ColorRect = $Root/RestartConfirmOverlay
 @onready var btn_confirm_restart: Button = $Root/RestartConfirmOverlay/ConfirmBox/Margin/VBox/ButtonsRow/BtnConfirmRestart

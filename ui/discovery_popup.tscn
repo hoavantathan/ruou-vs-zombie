@@ -86,25 +86,25 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -280.0
-offset_top = -214.0
-offset_right = 280.0
-offset_bottom = 214.0
+offset_left = -300.0
+offset_top = -232.0
+offset_right = 300.0
+offset_bottom = 232.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(280, 214)
+pivot_offset = Vector2(300, 232)
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
 [node name="Margin" type="MarginContainer" parent="CardPanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 26
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 26
-theme_override_constants/margin_bottom = 18
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 24
 
 [node name="VBox" type="VBoxContainer" parent="CardPanel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 11
 alignment = 1
 
 [node name="CategoryLabel" type="Label" parent="CardPanel/Margin/VBox"]
@@ -113,6 +113,7 @@ theme_override_colors/font_color = Color(1, 0.88, 0.36, 1)
 theme_override_font_sizes/font_size = 14
 text = "★ ĐƠN VỊ MỚI ★"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="ArtworkFrame" type="PanelContainer" parent="CardPanel/Margin/VBox"]
 custom_minimum_size = Vector2(166, 166)
@@ -140,22 +141,25 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 24
 text = "Tên Đơn Vị / Kẻ Địch"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="DescLabel" type="Label" parent="CardPanel/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.95, 0.88, 1)
+theme_override_constants/line_spacing = 4
 theme_override_font_sizes/font_size = 15
 text = "Mô tả công dụng và điểm yếu..."
 horizontal_alignment = 1
-autowrap_mode = 2
+autowrap_mode = 3
 
 [node name="TipLabel" type="Label" parent="CardPanel/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.8, 0.42, 0.95)
+theme_override_constants/line_spacing = 3
 theme_override_font_sizes/font_size = 13
 text = "Mẹo khắc chế..."
 horizontal_alignment = 1
-autowrap_mode = 2
+autowrap_mode = 3
 
 [node name="ConfirmButton" type="Button" parent="CardPanel/Margin/VBox"]
 custom_minimum_size = Vector2(240, 44)
