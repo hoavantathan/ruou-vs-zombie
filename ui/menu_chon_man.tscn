@@ -228,26 +228,25 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -390.0
-offset_top = -277.0
-offset_right = 390.0
-offset_bottom = 277.0
+offset_left = -410.0
+offset_top = -300.0
+offset_right = 410.0
+offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(390, 277)
+pivot_offset = Vector2(410, 300)
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="Margin" type="MarginContainer" parent="IntroOverlay/IntroBox"]
 layout_mode = 2
-theme_override_constants/margin_left = 34
-theme_override_constants/margin_top = 22
-theme_override_constants/margin_right = 34
-theme_override_constants/margin_bottom = 22
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
 
 [node name="VBox" type="VBoxContainer" parent="IntroOverlay/IntroBox/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 11
-alignment = 1
+theme_override_constants/separation = 10
 
 [node name="BadgeLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox"]
 layout_mode = 2
@@ -261,44 +260,54 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.36, 1)
 theme_override_colors/font_outline_color = Color(0.12, 0.06, 0.02, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 28
 text = "BIA VS. ZOMBIE — GIỮ VỮNG TỈNH TÁO"
 horizontal_alignment = 1
 
-[node name="QuoteBox" type="PanelContainer" parent="IntroOverlay/IntroBox/Margin/VBox"]
+[node name="ContentScroll" type="ScrollContainer" parent="IntroOverlay/IntroBox/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ContentVBox" type="VBoxContainer" parent="IntroOverlay/IntroBox/Margin/VBox/ContentScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="QuoteBox" type="PanelContainer" parent="IntroOverlay/IntroBox/Margin/VBox/ContentScroll/ContentVBox"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_quote")
 
-[node name="QuoteMargin" type="MarginContainer" parent="IntroOverlay/IntroBox/Margin/VBox/QuoteBox"]
+[node name="QuoteMargin" type="MarginContainer" parent="IntroOverlay/IntroBox/Margin/VBox/ContentScroll/ContentVBox/QuoteBox"]
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
 
-[node name="QuoteLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox/QuoteBox/QuoteMargin"]
+[node name="QuoteLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox/ContentScroll/ContentVBox/QuoteBox/QuoteMargin"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.93, 0.62, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 15
 text = "\"Đẩy lùi tác hại của rượu bia — Giữ sự tỉnh táo, chừng mực và bản lĩnh trước men say!\""
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="StoryLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox"]
+[node name="StoryLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox/ContentScroll/ContentVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.93, 0.85, 1)
 theme_override_font_sizes/font_size = 14
 text = "• Truyền thuyết cổ trang hài hước: Lũ Zombie ham say kéo đến quấy phá mùa màng vì mê đắm hơi men. Theo lời dặn của Thần Nông, bạn chỉ dùng chum men làm kế \"dĩ độc công độc\" — khiến kẻ sa đà vào men say phải đi loạng choạng, giảm sức lực và bắn tên lệch hướng!"
 autowrap_mode = 2
 
-[node name="CoreMessageLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox"]
+[node name="CoreMessageLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox/ContentScroll/ContentVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.93, 0.85, 1)
 theme_override_font_sizes/font_size = 14
 text = "• Ý nghĩa cốt lõi: Trò chơi gửi gắm thông điệp tích cực về phòng chống tác hại rượu bia trong đời sống. Để men rượu chi phối sẽ làm suy giảm thể lực, sự tỉnh táo và độ chính xác — ngược lại, người giữ thành chiến thắng nhờ đầu óc sáng suốt, kỷ luật và biết điểm dừng."
 autowrap_mode = 2
 
-[node name="ClosingLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox"]
+[node name="ClosingLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox/ContentScroll/ContentVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.84, 0.52, 0.96)
 theme_override_font_sizes/font_size = 14
@@ -306,27 +315,44 @@ text = "Hãy giữ vững bản lĩnh tỉnh táo để bảo vệ sân đình v
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="PrivacyBox" type="PanelContainer" parent="IntroOverlay/IntroBox/Margin/VBox"]
+[node name="DisclaimerBox" type="PanelContainer" parent="IntroOverlay/IntroBox/Margin/VBox/ContentScroll/ContentVBox"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_btn")
 
-[node name="PrivacyMargin" type="MarginContainer" parent="IntroOverlay/IntroBox/Margin/VBox/PrivacyBox"]
+[node name="DisclaimerMargin" type="MarginContainer" parent="IntroOverlay/IntroBox/Margin/VBox/ContentScroll/ContentVBox/DisclaimerBox"]
 layout_mode = 2
 theme_override_constants/margin_left = 14
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 14
 theme_override_constants/margin_bottom = 8
 
-[node name="PrivacyLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox/PrivacyBox/PrivacyMargin"]
+[node name="DisclaimerLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox/ContentScroll/ContentVBox/DisclaimerBox/DisclaimerMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.88, 0.72, 0.96)
+theme_override_font_sizes/font_size = 13
+text = "Tuyên bố miễn trách nhiệm: Đây là trò chơi hư cấu mang tính giải trí và tuyên truyền tích cực về việc phòng chống tác hại rượu bia, hoàn toàn không cổ vũ hay khuyến khích sử dụng đồ uống có cồn. Mọi nhân vật, bối cảnh và tình tiết cổ trang đều là sáng tác hư cấu phục vụ lối chơi."
+autowrap_mode = 2
+
+[node name="PrivacyBox" type="PanelContainer" parent="IntroOverlay/IntroBox/Margin/VBox/ContentScroll/ContentVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_btn")
+
+[node name="PrivacyMargin" type="MarginContainer" parent="IntroOverlay/IntroBox/Margin/VBox/ContentScroll/ContentVBox/PrivacyBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="PrivacyLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox/ContentScroll/ContentVBox/PrivacyBox/PrivacyMargin"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.92, 0.86, 0.96)
 theme_override_font_sizes/font_size = 13
-text = "Quyền riêng tư: Trò chơi không thu thập, lưu trữ hay gửi bất kỳ dữ liệu cá nhân nào của người chơi lên máy chủ ngoài. Tiến trình chơi và tùy chọn (nếu có) chỉ được lưu cục bộ trên thiết bị / bộ nhớ trình duyệt của người chơi."
-horizontal_alignment = 1
+text = "Cam kết quyền riêng tư: Trò chơi không thu thập, lưu trữ hay gửi bất kỳ dữ liệu cá nhân nào của người chơi lên máy chủ ngoài. Tiến trình chơi chỉ được lưu cục bộ trên thiết bị / trình duyệt của bạn."
 autowrap_mode = 2
 
 [node name="BtnIntroContinue" type="Button" parent="IntroOverlay/IntroBox/Margin/VBox"]
-custom_minimum_size = Vector2(260, 46)
+custom_minimum_size = Vector2(260, 44)
 layout_mode = 2
 size_flags_horizontal = 4
 focus_mode = 0

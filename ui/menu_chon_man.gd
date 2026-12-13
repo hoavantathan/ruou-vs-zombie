@@ -11,6 +11,7 @@ var _confirm_reset: bool = false
 @onready var btn_reset: Button = $MainFrame/Margin/VBox/FooterRow/BtnReset
 @onready var intro_overlay: ColorRect = $IntroOverlay
 @onready var intro_box: PanelContainer = $IntroOverlay/IntroBox
+@onready var intro_scroll: ScrollContainer = $IntroOverlay/IntroBox/Margin/VBox/ContentScroll
 @onready var btn_intro_continue: Button = $IntroOverlay/IntroBox/Margin/VBox/BtnIntroContinue
 
 
@@ -49,6 +50,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _open_intro_overlay() -> void:
 	intro_overlay.visible = true
+	if intro_scroll != null:
+		intro_scroll.scroll_vertical = 0
 	intro_box.scale = Vector2(0.90, 0.90)
 	intro_box.modulate.a = 0.0
 	var tw: Tween = create_tween()
