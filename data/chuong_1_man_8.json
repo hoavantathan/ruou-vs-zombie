@@ -1,0 +1,86 @@
+{
+  "chapter": 1,
+  "level": 8,
+  "title": "Đại Chiến Công Thành",
+  "subtitle": "Hợp binh công thành tổng hợp mọi binh chủng — vận dụng Nâng Cấp, Fusion & Trần Men để giữ thành!",
+  "is_tutorial": false,
+  "enable_upgrade": true,
+  "startup_delay": 17.0,
+  "starting_ngu_coc": 175,
+  "sky_drop_first_delay": 2.2,
+  "sky_drop_interval": 5.0,
+  "available_units": [
+    "chum_u_men",
+    "ruou_so_khai",
+    "lu_dat_nung",
+    "binh_ruou_vo",
+    "gung_am",
+    "que_hoi",
+    "binh_ruou_tran_men"
+  ],
+  "intro_dialogue": {
+    "enabled": true,
+    "speaker": "CẢNH BÁO",
+    "text": "Màn 8 - Đại Chiến Công Thành: Bạn có 17 giây lập trận! Quân công thành phối hợp đủ Kỵ Binh, Cầm Khiên, Xe Thang, Cung Thủ và Máy Bắn Đá trên cả 5 hàng. Hãy kết hợp Nâng Cấp, Rượu Gừng, Rượu Quế Hồi và Bình Rượu Trần Men!"
+  },
+  "waves": [
+    {
+      "name": "Đợt 1",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 0.0,
+      "spawn_interval": 7.4,
+      "zombies": [
+        { "type": "zombie_cam_khien", "row": 1, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_ky_binh", "row": 3, "speed": 31.0, "hp": 185 },
+        { "type": "zombie_cung_thu", "row": 2, "speed": 18.0, "hp": 155 }
+      ]
+    },
+    {
+      "name": "Đợt 2",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 7.5,
+      "spawn_interval": 5.5,
+      "zombies": [
+        { "type": "zombie_xe_thang", "row": 0, "speed": 17.5, "hp": 350 },
+        { "type": "zombie_may_ban_da", "row": 2, "speed": 14.5, "hp": 290 },
+        { "type": "zombie_ky_binh", "row": 4, "speed": 31.5, "hp": 185 },
+        { "type": "zombie_cam_khien", "row": 1, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_vac_go", "row": 3, "speed": 16.5, "hp": 280 }
+      ]
+    },
+    {
+      "name": "Đợt 3",
+      "is_final": false,
+      "banner": "TỔNG CÔNG THÀNH 5 HÀNG!",
+      "delay_before": 7.5,
+      "spawn_interval": 4.8,
+      "zombies": [
+        { "type": "zombie_may_ban_da", "row": 4, "speed": 14.5, "hp": 290 },
+        { "type": "zombie_xe_thang", "row": 2, "speed": 17.5, "hp": 350 },
+        { "type": "zombie_ky_binh", "row": 1, "speed": 31.5, "hp": 185 },
+        { "type": "zombie_cam_khien", "row": 0, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_cung_thu", "row": 3, "speed": 18.5, "hp": 155 },
+        { "type": "zombie_vac_go", "row": 2, "speed": 16.5, "hp": 280 }
+      ]
+    },
+    {
+      "name": "Đợt Cuối",
+      "is_final": true,
+      "banner": "ĐỢT TẤN CÔNG CUỐI CÙNG!",
+      "delay_before": 7.5,
+      "spawn_interval": 3.8,
+      "zombies": [
+        { "type": "zombie_may_ban_da", "row": 1, "speed": 14.5, "hp": 290 },
+        { "type": "zombie_ky_binh", "row": 3, "speed": 32.0, "hp": 185 },
+        { "type": "zombie_xe_thang", "row": 2, "speed": 17.5, "hp": 350 },
+        { "type": "zombie_cam_khien", "row": 4, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_may_ban_da", "row": 0, "speed": 14.5, "hp": 290 },
+        { "type": "zombie_ky_binh", "row": 2, "speed": 32.0, "hp": 185 },
+        { "type": "zombie_cung_thu", "row": 1, "speed": 18.5, "hp": 155 },
+        { "type": "zombie_vac_go", "row": -1, "speed": 16.5, "hp": 280 }
+      ]
+    }
+  ]
+}

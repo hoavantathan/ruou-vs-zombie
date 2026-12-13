@@ -1,0 +1,86 @@
+{
+  "chapter": 1,
+  "level": 6,
+  "title": "Thiết Kỵ & Phối Hương Liệu",
+  "subtitle": "Mở khóa Gừng Ấm & Quế Hồi (Fusion) để chặn đứng Zombie Kỵ Binh phi nước đại!",
+  "is_tutorial": false,
+  "enable_upgrade": true,
+  "startup_delay": 16.0,
+  "starting_ngu_coc": 150,
+  "sky_drop_first_delay": 2.2,
+  "sky_drop_interval": 5.2,
+  "available_units": [
+    "chum_u_men",
+    "ruou_so_khai",
+    "lu_dat_nung",
+    "binh_ruou_vo",
+    "gung_am",
+    "que_hoi"
+  ],
+  "feature_briefings": [
+    "gung_am",
+    "que_hoi"
+  ],
+  "intro_dialogue": {
+    "enabled": true,
+    "speaker": "Thần Nông",
+    "text": "Màn 6 - Thiết Kỵ & Phối Hương Liệu: Bạn có 16 giây khởi động! Thả Gừng Ấm (40) hoặc Quế Hồi (60) lên Rượu Sơ Khai để tạo Rượu Gừng (xuyên khiên & lửa) và Rượu Quế Hồi (làm chậm diện rộng) chặn Zombie Kỵ Binh!"
+  },
+  "waves": [
+    {
+      "name": "Đợt 1",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 0.0,
+      "spawn_interval": 7.6,
+      "zombies": [
+        { "type": "zombie_co_dai", "row": 1, "speed": 18.5, "hp": 125 },
+        { "type": "zombie_ky_binh", "row": 2, "speed": 30.5, "hp": 185 },
+        { "type": "zombie_cam_khien", "row": 3, "speed": 17.5, "hp": 200 }
+      ]
+    },
+    {
+      "name": "Đợt 2",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 7.5,
+      "spawn_interval": 5.8,
+      "zombies": [
+        { "type": "zombie_ky_binh", "row": 0, "speed": 31.0, "hp": 185 },
+        { "type": "zombie_cung_thu", "row": 4, "speed": 18.0, "hp": 155 },
+        { "type": "zombie_cam_khien", "row": 2, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_ky_binh", "row": 3, "speed": 31.0, "hp": 185 }
+      ]
+    },
+    {
+      "name": "Đợt 3",
+      "is_final": false,
+      "banner": "ĐỢT TẤN CÔNG LỚN!",
+      "delay_before": 7.5,
+      "spawn_interval": 5.0,
+      "zombies": [
+        { "type": "zombie_ky_binh", "row": 1, "speed": 31.5, "hp": 185 },
+        { "type": "zombie_xe_thang", "row": 3, "speed": 17.5, "hp": 350 },
+        { "type": "zombie_cam_khien", "row": 0, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_vac_go", "row": 4, "speed": 16.5, "hp": 280 },
+        { "type": "zombie_cung_thu", "row": 2, "speed": 18.0, "hp": 155 }
+      ]
+    },
+    {
+      "name": "Đợt Cuối",
+      "is_final": true,
+      "banner": "ĐỢT TẤN CÔNG CUỐI CÙNG!",
+      "delay_before": 7.5,
+      "spawn_interval": 4.0,
+      "zombies": [
+        { "type": "zombie_ky_binh", "row": 2, "speed": 31.5, "hp": 185 },
+        { "type": "zombie_cam_khien", "row": 4, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_ky_binh", "row": 0, "speed": 31.5, "hp": 185 },
+        { "type": "zombie_xe_thang", "row": 1, "speed": 17.5, "hp": 350 },
+        { "type": "zombie_cung_thu", "row": 3, "speed": 18.5, "hp": 155 },
+        { "type": "zombie_vac_go", "row": 2, "speed": 16.5, "hp": 280 },
+        { "type": "zombie_ky_binh", "row": -1, "speed": 31.5, "hp": 185 }
+      ]
+    }
+  ]
+}

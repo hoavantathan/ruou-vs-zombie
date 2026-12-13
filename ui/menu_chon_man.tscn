@@ -1,0 +1,320 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://ui/menu_chon_man.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bg_chuong_1.png" id="2_bg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.14, 0.1, 0.07, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.82, 0.64, 0.32, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.24, 0.17, 0.11, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.62, 0.34, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.34, 0.24, 0.14, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.42, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quote"]
+bg_color = Color(0.22, 0.16, 0.1, 0.96)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.78, 0.3, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_start_btn"]
+bg_color = Color(0.24, 0.42, 0.2, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.96, 0.5, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_start_btn_hover"]
+bg_color = Color(0.32, 0.54, 0.26, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.96, 0.62, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="MenuChonMan" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DarkOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.05, 0.03, 0.72)
+
+[node name="MainFrame" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 54.0
+offset_top = 24.0
+offset_right = -54.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="MainFrame"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="MainFrame/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="MainFrame/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleCol" type="VBoxContainer" parent="MainFrame/Margin/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="MainFrame/Margin/VBox/HeaderRow/TitleCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.87, 0.36, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.06, 0.02, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 30
+text = "CHƯƠNG 1: LÒ RƯỢU CỔ ĐẠI"
+
+[node name="SubtitleLabel" type="Label" parent="MainFrame/Margin/VBox/HeaderRow/TitleCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.86, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "Chọn màn chơi từ Màn 1 đến Màn 9 để bảo vệ sân đình và đánh bại Đại Tướng Tôn Tử"
+
+[node name="BtnIntro" type="Button" parent="MainFrame/Margin/VBox/HeaderRow"]
+custom_minimum_size = Vector2(124, 46)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Xem giới thiệu & ý nghĩa trò chơi"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Giới thiệu"
+
+[node name="BtnMute" type="Button" parent="MainFrame/Margin/VBox/HeaderRow"]
+custom_minimum_size = Vector2(108, 46)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Bật/Tắt nhạc nền (Phím M)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.68, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Âm: BẬT"
+
+[node name="LevelGrid" type="GridContainer" parent="MainFrame/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 14
+columns = 3
+
+[node name="FooterRow" type="HBoxContainer" parent="MainFrame/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ProgressLabel" type="Label" parent="MainFrame/Margin/VBox/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_font_sizes/font_size = 15
+text = "Tiến độ Chương 1: 0 / 9 màn đã hoàn thành"
+
+[node name="BtnReset" type="Button" parent="MainFrame/Margin/VBox/FooterRow"]
+custom_minimum_size = Vector2(178, 40)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.68, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Đặt lại tiến độ"
+
+[node name="IntroOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.02, 0.8)
+
+[node name="IntroBox" type="PanelContainer" parent="IntroOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -246.0
+offset_right = 380.0
+offset_bottom = 246.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(380, 246)
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="IntroOverlay/IntroBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 26
+
+[node name="VBox" type="VBoxContainer" parent="IntroOverlay/IntroBox/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="BadgeLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.94, 0.58, 1)
+theme_override_font_sizes/font_size = 13
+text = "★  LỜI MỞ ĐẦU & Ý NGHĨA TRÒ CHƠI  ★"
+horizontal_alignment = 1
+
+[node name="IntroTitle" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.36, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.06, 0.02, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 30
+text = "BIA VS. ZOMBIE — GIỮ VỮNG TỈNH TÁO"
+horizontal_alignment = 1
+
+[node name="QuoteBox" type="PanelContainer" parent="IntroOverlay/IntroBox/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_quote")
+
+[node name="QuoteMargin" type="MarginContainer" parent="IntroOverlay/IntroBox/Margin/VBox/QuoteBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="QuoteLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox/QuoteBox/QuoteMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.62, 1)
+theme_override_font_sizes/font_size = 16
+text = "\"Đẩy lùi tác hại của rượu bia — Giữ sự tỉnh táo, chừng mực và bản lĩnh trước men say!\""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StoryLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.85, 1)
+theme_override_font_sizes/font_size = 15
+text = "• Truyền thuyết cổ trang hài hước: Lũ Zombie ham say kéo đến quấy phá mùa màng vì mê đắm hơi men. Theo lời dặn của Thần Nông, bạn chỉ dùng chum men làm kế \"dĩ độc công độc\" — khiến kẻ sa đà vào men say phải đi loạng choạng, giảm sức lực và bắn tên lệch hướng!"
+autowrap_mode = 2
+
+[node name="CoreMessageLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.85, 1)
+theme_override_font_sizes/font_size = 15
+text = "• Ý nghĩa cốt lõi: Trò chơi gửi gắm thông điệp tích cực về phòng chống tác hại rượu bia trong đời sống. Để men rượu chi phối sẽ làm suy giảm thể lực, sự tỉnh táo và độ chính xác — ngược lại, người giữ thành chiến thắng nhờ đầu óc sáng suốt, kỷ luật và biết điểm dừng."
+autowrap_mode = 2
+
+[node name="ClosingLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.84, 0.52, 0.96)
+theme_override_font_sizes/font_size = 14
+text = "Hãy giữ vững bản lĩnh tỉnh táo để bảo vệ sân đình và những mùa màng bình yên!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BtnIntroContinue" type="Button" parent="IntroOverlay/IntroBox/Margin/VBox"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.99, 0.92, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_start_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_start_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_start_btn_hover")
+text = "Tiếp tục / Bắt đầu"

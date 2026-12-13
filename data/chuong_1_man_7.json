@@ -1,0 +1,87 @@
+{
+  "chapter": 1,
+  "level": 7,
+  "title": "Công Thành Pháo Thạch",
+  "subtitle": "Zombie Máy Bắn Đá ném đá tầm xa — mở khóa Bình Rượu Trần Men tỏa sương bảo vệ đội hình!",
+  "is_tutorial": false,
+  "enable_upgrade": true,
+  "startup_delay": 16.0,
+  "starting_ngu_coc": 150,
+  "sky_drop_first_delay": 2.2,
+  "sky_drop_interval": 5.1,
+  "available_units": [
+    "chum_u_men",
+    "ruou_so_khai",
+    "lu_dat_nung",
+    "binh_ruou_vo",
+    "gung_am",
+    "que_hoi",
+    "binh_ruou_tran_men"
+  ],
+  "feature_briefings": [
+    "binh_ruou_tran_men"
+  ],
+  "intro_dialogue": {
+    "enabled": true,
+    "speaker": "Thần Nông",
+    "text": "Màn 7 - Công Thành Pháo Thạch: Bạn có 16 giây chuẩn bị! Zombie Máy Bắn Đá đứng từ xa ném đá tảng phá bình rượu. Hãy đặt Bình Rượu Trần Men (75) giữa đội hình để tỏa sương giảm 60% sát thương đá và làm chậm nhịp bắn của nó!"
+  },
+  "waves": [
+    {
+      "name": "Đợt 1",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 0.0,
+      "spawn_interval": 7.5,
+      "zombies": [
+        { "type": "zombie_co_dai", "row": 2, "speed": 18.5, "hp": 125 },
+        { "type": "zombie_may_ban_da", "row": 1, "speed": 14.5, "hp": 290 },
+        { "type": "zombie_cam_khien", "row": 3, "speed": 17.5, "hp": 200 }
+      ]
+    },
+    {
+      "name": "Đợt 2",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 7.5,
+      "spawn_interval": 5.6,
+      "zombies": [
+        { "type": "zombie_may_ban_da", "row": 3, "speed": 14.5, "hp": 290 },
+        { "type": "zombie_ky_binh", "row": 0, "speed": 31.0, "hp": 185 },
+        { "type": "zombie_cung_thu", "row": 2, "speed": 18.0, "hp": 155 },
+        { "type": "zombie_vac_go", "row": 4, "speed": 16.5, "hp": 280 },
+        { "type": "zombie_co_dai", "row": 1, "speed": 19.0, "hp": 125 }
+      ]
+    },
+    {
+      "name": "Đợt 3",
+      "is_final": false,
+      "banner": "PHÁO THẠCH TẤN CÔNG!",
+      "delay_before": 7.5,
+      "spawn_interval": 5.0,
+      "zombies": [
+        { "type": "zombie_may_ban_da", "row": 0, "speed": 14.5, "hp": 290 },
+        { "type": "zombie_cam_khien", "row": 2, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_may_ban_da", "row": 4, "speed": 14.5, "hp": 290 },
+        { "type": "zombie_xe_thang", "row": 1, "speed": 17.5, "hp": 350 },
+        { "type": "zombie_ky_binh", "row": 3, "speed": 31.5, "hp": 185 }
+      ]
+    },
+    {
+      "name": "Đợt Cuối",
+      "is_final": true,
+      "banner": "ĐỢT TẤN CÔNG CUỐI CÙNG!",
+      "delay_before": 7.5,
+      "spawn_interval": 4.0,
+      "zombies": [
+        { "type": "zombie_may_ban_da", "row": 2, "speed": 14.5, "hp": 290 },
+        { "type": "zombie_ky_binh", "row": 4, "speed": 31.5, "hp": 185 },
+        { "type": "zombie_cam_khien", "row": 1, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_may_ban_da", "row": 3, "speed": 14.5, "hp": 290 },
+        { "type": "zombie_xe_thang", "row": 0, "speed": 17.5, "hp": 350 },
+        { "type": "zombie_cung_thu", "row": 2, "speed": 18.5, "hp": 155 },
+        { "type": "zombie_vac_go", "row": -1, "speed": 16.5, "hp": 280 }
+      ]
+    }
+  ]
+}

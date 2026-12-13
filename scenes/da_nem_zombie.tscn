@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/da_nem_zombie.gd" id="1_script"]
+
+[node name="DaNemZombie" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="ImpactRing" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.68, 0.56, 0.42, 0.65)
+polygon = PackedVector2Array(0, -34, 18, -30, 30, -18, 34, 0, 30, 18, 18, 30, 0, 34, -18, 30, -30, 18, -34, 0, -30, -18, -18, -30)
+
+[node name="RockVisual" type="Node2D" parent="."]
+
+[node name="RockShadow" type="Polygon2D" parent="RockVisual"]
+position = Vector2(2, 3)
+color = Color(0.22, 0.19, 0.16, 0.95)
+polygon = PackedVector2Array(-15, -4, -9, -14, 5, -15, 16, -6, 14, 9, 2, 15, -12, 10)
+
+[node name="RockBody" type="Polygon2D" parent="RockVisual"]
+color = Color(0.55, 0.51, 0.46, 1)
+polygon = PackedVector2Array(-14, -4, -8, -13, 5, -14, 15, -5, 13, 8, 2, 13, -11, 9)
+
+[node name="RockHighlight" type="Polygon2D" parent="RockVisual"]
+color = Color(0.75, 0.72, 0.66, 0.9)
+polygon = PackedVector2Array(-8, -8, 2, -10, 7, -4, -2, -2)

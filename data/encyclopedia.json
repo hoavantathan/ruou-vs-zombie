@@ -1,0 +1,110 @@
+{
+  "binh_ruou_vo": {
+    "name": "Bình Rượu Vỡ (Hào Men)",
+    "category": "Cơ chế mới",
+    "category_type": "unit",
+    "sprite": "res://assets/sprites/binh_ruou_vo.png",
+    "is_sheet": false,
+    "description": "Chọn thẻ Bình Rượu Vỡ và đặt lên ô đất trống để đổ tràn tạo vùng Hào Men tồn tại 20 giây: làm chậm 50% tốc độ, giảm 30% sát thương đánh và khiến zombie đi loạng choạng!",
+    "tip": "Mẹo: Nếu ô phía trước cũng trống, Hào Men sẽ tự lan thêm sang ô đó. Giá 75 Ngũ Cốc, hồi chiêu 15 giây."
+  },
+  "nang_cap_ky_thuat": {
+    "name": "Nâng Cấp Chum & Bình Rượu (Cấp 2)",
+    "category": "Tính năng mới",
+    "category_type": "feature",
+    "sprite": "res://assets/sprites/ruou_so_khai.png",
+    "is_sheet": false,
+    "description": "Từ Màn 4 trở đi, hãy bấm trực tiếp vào Chum Ủ Men hoặc Rượu Sơ Khai đã đặt trên sân (khi không cầm thẻ) để mở bảng Nâng Cấp lên Bậc 2!",
+    "tip": "Chum Ủ Men Bậc 2 (75 Ngũ Cốc): sinh Ngũ Cốc nhanh gấp đôi • Rượu Sơ Khai Bậc 2 (100 Ngũ Cốc): bắn 2 giọt rượu liên tiếp tăng mạnh hỏa lực!"
+  },
+  "gung_am": {
+    "name": "Phối Hương Liệu: Gừng Ấm (Fusion)",
+    "category": "Tính năng mới",
+    "category_type": "unit",
+    "sprite": "res://assets/sprites/gung_am.png",
+    "is_sheet": false,
+    "description": "Chọn thẻ Gừng Ấm (40 Ngũ Cốc) rồi bấm thả trực tiếp vào bình Rượu Sơ Khai đã đặt trên sân để phối thành Rượu Gừng bắn đạn lửa (+50% sát thương & thiêu đốt, xuyên khiên)!",
+    "tip": "Mẹo: Ô chứa Rượu Sơ Khai hợp lệ sẽ phát sáng gợi ý khi bạn cầm thẻ Hương Liệu. Hồi chiêu 10 giây."
+  },
+  "que_hoi": {
+    "name": "Phối Hương Liệu: Quế Hồi (Fusion)",
+    "category": "Tính năng mới",
+    "category_type": "unit",
+    "sprite": "res://assets/sprites/que_hoi.png",
+    "is_sheet": false,
+    "description": "Chọn thẻ Quế Hồi (60 Ngũ Cốc) rồi bấm thả trực tiếp vào bình Rượu Sơ Khai đã đặt trên sân để phối thành Rượu Quế Hồi bắn đạn làm chậm & choáng nhẹ diện rộng!",
+    "tip": "Mẹo: Phối hợp Rượu Quế Hồi giữ chân đám đông/Kỵ Binh cùng Rượu Gừng dồn sát thương là combo cực mạnh!"
+  },
+  "zombie_vac_go": {
+    "name": "Zombie Vác Gỗ",
+    "category": "Kẻ địch mới",
+    "category_type": "enemy",
+    "sprite": "res://assets/sprites/zombie_vac_go.png",
+    "is_sheet": true,
+    "description": "Zombie Vác Gỗ - Có lớp gỗ che chắn phía trước, máu cao và húc vỡ Lu Đất Nung nhanh gấp 3 lần!",
+    "tip": "Khắc chế: Đổ Bình Rượu Vỡ phía trước để làm chậm 50% và giảm 30% sát thương húc Lu."
+  },
+  "zombie_cung_thu": {
+    "name": "Zombie Cung Thủ",
+    "category": "Kẻ địch mới",
+    "category_type": "enemy",
+    "sprite": "res://assets/sprites/zombie_cung_thu.png",
+    "is_sheet": true,
+    "description": "Zombie Cung Thủ - Đứng từ xa bắn tên vào bình rượu. Dùng Lu Đất Nung chắn trước hoặc Hào Rượu làm say khiến chúng bắn lệch!",
+    "tip": "Khắc chế: Khi dính Hào Rượu, Cung Thủ bị say men — giảm 50% tốc độ bắn và thường xuyên bắn vọt lên trời!"
+  },
+  "zombie_xe_thang": {
+    "name": "Zombie Đẩy Xe Thang",
+    "category": "Kẻ địch mới",
+    "category_type": "enemy",
+    "sprite": "res://assets/sprites/zombie_xe_thang.png",
+    "is_sheet": true,
+    "description": "Zombie Đẩy Xe Thang - Khi chạm đơn vị phòng thủ sẽ dựng xe thang tại chỗ để thả quân vượt sang phía sau và mở đường cho zombie đi sau trèo qua!",
+    "tip": "Khắc chế: Nâng cấp Rượu Sơ Khai Bậc 2 hoặc dồn hỏa lực tiêu diệt trước khi xe thang dựng xong!"
+  },
+  "zombie_ton_tu": {
+    "name": "Boss: Zombie Tôn Tử",
+    "category": "Kẻ địch mới",
+    "category_type": "boss",
+    "sprite": "res://assets/sprites/zombie_ton_tu.png",
+    "is_sheet": true,
+    "description": "Boss: Zombie Tôn Tử (1250 HP) - Bậc thầy binh pháp! Định kỳ và tại mốc 75%, 40% máu sẽ phất quạt bày Bát Quái Trận triệu hồi quân yểm trợ xung quanh (trên, dưới, trước, sau) và giảm 25% sát thương khi còn quân hộ vệ!",
+    "tip": "Khắc chế: Dùng Rượu Quế Hồi + Hào Rượu dọn nhanh binh sĩ yểm trợ để phá giáp hộ thân, rồi dồn Rượu Gừng Bậc 2 hạ gục Boss!"
+  },
+  "binh_ruou_tran_men": {
+    "name": "Bình Rượu Trần Men",
+    "category": "Đơn vị mới",
+    "category_type": "unit",
+    "sprite": "res://assets/sprites/chum_u_men.png",
+    "is_sheet": false,
+    "description": "Bình Rượu Trần Men - Tỏa làn sương bảo vệ vùng 3x3 giúp giảm 60% sát thương đá ném/tên tầm xa và làm chậm 50% nhịp bắn của Zombie Máy Bắn Đá!",
+    "tip": "Mẹo: Giá 75 Ngũ Cốc, CD 12s — đặt ở giữa đội hình để che chắn toàn bộ Chum Ủ Men và Rượu Sơ Khai!"
+  },
+  "zombie_cam_khien": {
+    "name": "Zombie Cầm Khiên",
+    "category": "Kẻ địch mới",
+    "category_type": "enemy",
+    "sprite": "res://assets/sprites/zombie_cam_khien.png",
+    "is_sheet": true,
+    "description": "Zombie Cầm Khiên - Giơ khiên mây bọc sắt giảm sát thương đạn thường (chỉ nhận ~45% sát thương) cho tới khi bị phá khiên!",
+    "tip": "Khắc chế: Dùng Rượu Gừng (lửa), Rượu Quế Hồi hoặc Hào Rượu để xuyên khiên gây 100% sát thương!"
+  },
+  "zombie_ky_binh": {
+    "name": "Zombie Kỵ Binh",
+    "category": "Kẻ địch mới",
+    "category_type": "enemy",
+    "sprite": "res://assets/sprites/zombie_ky_binh.png",
+    "is_sheet": true,
+    "description": "Zombie Kỵ Binh - Cưỡi chiến mã phi nước đại rất nhanh (~31 px/giây), dễ dàng xuyên thủng hàng phòng ngự sơ hở!",
+    "tip": "Khắc chế: Đổ Bình Rượu Vỡ (Hào Rượu) trước mặt để ngựa trượt chân, giảm tốc sâu và loạng choạng!"
+  },
+  "zombie_may_ban_da": {
+    "name": "Zombie Máy Bắn Đá",
+    "category": "Kẻ địch mới",
+    "category_type": "enemy",
+    "sprite": "res://assets/sprites/zombie_may_ban_da.png",
+    "is_sheet": true,
+    "description": "Zombie Máy Bắn Đá - Dừng lại ở tầm xa ném đá tảng hình vòng cung gây sát thương lớn lên bình/chum và vùng lân cận!",
+    "tip": "Khắc chế: Đặt Bình Rượu Trần Men để giảm 60% sát thương đá ném và làm chậm 50% tốc độ bắn của nó!"
+  }
+}

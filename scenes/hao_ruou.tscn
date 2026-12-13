@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/hao_ruou.gd" id="1_script"]
+
+[node name="HaoRuou" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="PuddleVisual" type="Node2D" parent="."]
+position = Vector2(0, 14)
+
+[node name="OuterPuddle" type="Polygon2D" parent="PuddleVisual"]
+color = Color(0.86, 0.56, 0.12, 0.62)
+polygon = PackedVector2Array(-38, -8, -24, -20, 4, -22, 30, -16, 40, -2, 34, 14, 12, 22, -18, 20, -36, 10)
+
+[node name="InnerPuddle" type="Polygon2D" parent="PuddleVisual"]
+color = Color(0.98, 0.78, 0.28, 0.68)
+polygon = PackedVector2Array(-26, -4, -14, -13, 6, -14, 22, -9, 28, 0, 20, 10, 4, 14, -16, 12)
+
+[node name="Bubble1" type="Polygon2D" parent="PuddleVisual"]
+position = Vector2(-10, -2)
+color = Color(1, 0.95, 0.68, 0.85)
+polygon = PackedVector2Array(-4, 0, 0, -4, 4, 0, 0, 4)
+
+[node name="Bubble2" type="Polygon2D" parent="PuddleVisual"]
+position = Vector2(14, 4)
+color = Color(1, 0.95, 0.68, 0.8)
+polygon = PackedVector2Array(-3, 0, 0, -3, 3, 0, 0, 3)

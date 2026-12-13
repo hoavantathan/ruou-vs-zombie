@@ -1,0 +1,80 @@
+{
+  "chapter": 1,
+  "level": 4,
+  "title": "Thang Mây Vượt Rào & Nâng Cấp",
+  "subtitle": "Mở khóa Nâng Cấp Chum Ủ Men & Rượu Sơ Khai — hạ Zombie Xe Thang trước khi nó bắc thang!",
+  "is_tutorial": false,
+  "enable_upgrade": true,
+  "startup_delay": 15.0,
+  "starting_ngu_coc": 125,
+  "sky_drop_first_delay": 2.2,
+  "sky_drop_interval": 5.4,
+  "available_units": [
+    "chum_u_men",
+    "ruou_so_khai",
+    "lu_dat_nung",
+    "binh_ruou_vo"
+  ],
+  "feature_briefings": [
+    "nang_cap_ky_thuat"
+  ],
+  "intro_dialogue": {
+    "enabled": true,
+    "speaker": "Thần Nông",
+    "text": "Màn 4 - Thang Mây Vượt Rào: Bạn có 15 giây chuẩn bị! Bấm vào Chum Ủ Men (75) hoặc Rượu Sơ Khai (100) đã đặt để NÂNG CẤP. Hãy hạ Zombie Xe Thang trước khi nó dựng thang vượt qua phòng tuyến!"
+  },
+  "waves": [
+    {
+      "name": "Đợt 1",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 0.0,
+      "spawn_interval": 8.0,
+      "zombies": [
+        { "type": "zombie_co_dai", "row": 2, "speed": 18.0, "hp": 125 },
+        { "type": "zombie_vac_go", "row": 1, "speed": 16.0, "hp": 280 }
+      ]
+    },
+    {
+      "name": "Đợt 2",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 7.5,
+      "spawn_interval": 6.2,
+      "zombies": [
+        { "type": "zombie_xe_thang", "row": 2, "speed": 17.0, "hp": 350 },
+        { "type": "zombie_co_dai", "row": 3, "speed": 18.5, "hp": 125 },
+        { "type": "zombie_cung_thu", "row": 0, "speed": 18.0, "hp": 155 },
+        { "type": "zombie_vac_go", "row": 4, "speed": 16.0, "hp": 280 }
+      ]
+    },
+    {
+      "name": "Đợt 3",
+      "is_final": false,
+      "banner": "ĐỢT TẤN CÔNG LỚN!",
+      "delay_before": 7.5,
+      "spawn_interval": 5.4,
+      "zombies": [
+        { "type": "zombie_cung_thu", "row": 0, "speed": 18.0, "hp": 155 },
+        { "type": "zombie_xe_thang", "row": 3, "speed": 17.0, "hp": 350 },
+        { "type": "zombie_vac_go", "row": 1, "speed": 16.0, "hp": 280 },
+        { "type": "zombie_co_dai", "row": 4, "speed": 18.5, "hp": 125 }
+      ]
+    },
+    {
+      "name": "Đợt Cuối",
+      "is_final": true,
+      "banner": "ĐỢT TẤN CÔNG CUỐI CÙNG!",
+      "delay_before": 7.5,
+      "spawn_interval": 4.2,
+      "zombies": [
+        { "type": "zombie_xe_thang", "row": 2, "speed": 17.5, "hp": 350 },
+        { "type": "zombie_vac_go", "row": 0, "speed": 16.0, "hp": 280 },
+        { "type": "zombie_cung_thu", "row": 4, "speed": 18.0, "hp": 155 },
+        { "type": "zombie_xe_thang", "row": 1, "speed": 17.5, "hp": 350 },
+        { "type": "zombie_cung_thu", "row": 3, "speed": 18.0, "hp": 155 },
+        { "type": "zombie_co_dai", "row": -1, "speed": 19.0, "hp": 125 }
+      ]
+    }
+  ]
+}

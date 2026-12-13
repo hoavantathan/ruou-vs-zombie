@@ -1,0 +1,57 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ngu_coc.gd" id="1_script"]
+
+[node name="NguCoc" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="GlowRing" type="Polygon2D" parent="Visual"]
+color = Color(1, 0.89, 0.34, 0.42)
+polygon = PackedVector2Array(0, -32, 16, -28, 28, -16, 32, 0, 28, 16, 16, 28, 0, 32, -16, 28, -28, 16, -32, 0, -28, -16, -16, -28)
+
+[node name="GrainShadow" type="Polygon2D" parent="Visual"]
+position = Vector2(0, 4)
+color = Color(0.56, 0.34, 0.05, 0.95)
+polygon = PackedVector2Array(0, -24, 15, -16, 21, 0, 14, 16, 0, 23, -14, 16, -21, 0, -15, -16)
+
+[node name="GrainBody" type="Polygon2D" parent="Visual"]
+color = Color(0.95, 0.74, 0.16, 1)
+polygon = PackedVector2Array(0, -23, 14, -15, 19, 0, 13, 15, 0, 22, -13, 15, -19, 0, -14, -15)
+
+[node name="GrainCore" type="Polygon2D" parent="Visual"]
+color = Color(1, 0.92, 0.5, 1)
+polygon = PackedVector2Array(0, -16, 8, -10, 11, 0, 7, 10, 0, 14, -7, 10, -11, 0, -8, -10)
+
+[node name="GrainCrease" type="Polygon2D" parent="Visual"]
+color = Color(0.75, 0.49, 0.08, 0.8)
+polygon = PackedVector2Array(-1.5, -16, 1.5, -16, 1.5, 16, -1.5, 16)
+
+[node name="LeafAccent" type="Polygon2D" parent="Visual"]
+position = Vector2(10, -18)
+color = Color(0.45, 0.72, 0.22, 1)
+polygon = PackedVector2Array(-4, 4, 4, -8, 12, -4, 4, 6)
+
+[node name="ValueLabel" type="Label" parent="Visual"]
+offset_left = -28.0
+offset_top = 12.0
+offset_right = 28.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.32, 0.17, 0.02, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "+25"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ClickButton" type="Button" parent="."]
+offset_left = -38.0
+offset_top = -38.0
+offset_right = 38.0
+offset_bottom = 38.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true

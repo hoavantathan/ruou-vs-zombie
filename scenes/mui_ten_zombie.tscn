@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/mui_ten_zombie.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(28, 10)
+
+[node name="MuiTenZombie" type="Area2D"]
+collision_layer = 16
+collision_mask = 1
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Shaft" type="Polygon2D" parent="."]
+color = Color(0.55, 0.34, 0.16, 1)
+polygon = PackedVector2Array(-10, -2, 14, -2, 14, 2, -10, 2)
+
+[node name="ArrowHead" type="Polygon2D" parent="."]
+color = Color(0.75, 0.78, 0.82, 1)
+polygon = PackedVector2Array(-18, 0, -8, -6, -10, 0, -8, 6)
+
+[node name="Fletching" type="Polygon2D" parent="."]
+color = Color(0.84, 0.25, 0.2, 1)
+polygon = PackedVector2Array(10, -2, 17, -6, 15, 0, 17, 6, 10, 2)

@@ -1,0 +1,48 @@
+{
+  "chapter": 1,
+  "level": 1,
+  "title": "Hướng Dẫn Khởi Nghiệp",
+  "subtitle": "Làm quen Ngũ Cốc, Chum Ủ Men, Rượu Sơ Khai, Lu Đất Nung và Xe Bảo Vệ",
+  "is_tutorial": true,
+  "starting_ngu_coc": 0,
+  "sky_drop_first_delay": 2.6,
+  "sky_drop_interval": 6.0,
+  "available_units": [
+    "chum_u_men",
+    "ruou_so_khai",
+    "lu_dat_nung"
+  ],
+  "intro_dialogue": {
+    "enabled": true,
+    "speaker": "Thần Nông",
+    "text": "Zombie đang kéo đến quấy phá mùa màng! Trước tiên, hãy bấm nhặt các Hạt Ngũ Cốc vàng rơi xuống để tích lũy nguyên liệu nấu rượu!"
+  },
+  "waves": [
+    {
+      "name": "Đợt Hướng Dẫn",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 0.0,
+      "spawn_interval": 3.0,
+      "zombies": [
+        { "type": "zombie_co_dai", "row": 2, "speed": 15.0, "hp": 125 },
+        { "type": "zombie_co_dai", "row": 2, "speed": 18.5, "hp": 125 },
+        { "type": "zombie_co_dai", "row": 2, "speed": 19.5, "hp": 125 }
+      ]
+    },
+    {
+      "name": "Đợt Cuối",
+      "is_final": true,
+      "banner": "ĐỢT TẤN CÔNG CUỐI CÙNG!",
+      "delay_before": 2.5,
+      "spawn_interval": 5.2,
+      "zombies": [
+        { "type": "zombie_co_dai", "row": 2, "delay": 2.5, "speed": 15.5, "hp": 125 },
+        { "type": "zombie_co_dai", "row": 0, "delay": 4.8, "speed": 16.0, "hp": 125 },
+        { "type": "zombie_co_dai", "row": 4, "delay": 5.2, "speed": 16.5, "hp": 125 },
+        { "type": "zombie_co_dai", "row": 1, "delay": 5.5, "speed": 17.0, "hp": 125 },
+        { "type": "zombie_co_dai", "row": 3, "delay": 5.8, "speed": 17.5, "hp": 125 }
+      ]
+    }
+  ]
+}

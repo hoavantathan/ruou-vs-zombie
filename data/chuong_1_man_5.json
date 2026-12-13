@@ -1,0 +1,79 @@
+{
+  "chapter": 1,
+  "level": 5,
+  "title": "Lá Chắn Thiết Giáp",
+  "subtitle": "Zombie Cầm Khiên xuất trận! Giảm sát thương đạn thường — hãy nâng cấp hỏa lực & đổ Hào Rượu!",
+  "is_tutorial": false,
+  "enable_upgrade": true,
+  "startup_delay": 15.0,
+  "starting_ngu_coc": 125,
+  "sky_drop_first_delay": 2.2,
+  "sky_drop_interval": 5.3,
+  "available_units": [
+    "chum_u_men",
+    "ruou_so_khai",
+    "lu_dat_nung",
+    "binh_ruou_vo"
+  ],
+  "intro_dialogue": {
+    "enabled": true,
+    "speaker": "Thần Nông",
+    "text": "Màn 5 - Lá Chắn Thiết Giáp: Bạn có 15 giây khởi động! Zombie Cầm Khiên dùng khiên sắt chặn hơn nửa sát thương đạn thường. Hãy nâng cấp Rượu Sơ Khai Bậc 2 kết hợp Hào Rượu để phá vỡ tuyến khiên của chúng!"
+  },
+  "waves": [
+    {
+      "name": "Đợt 1",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 0.0,
+      "spawn_interval": 7.8,
+      "zombies": [
+        { "type": "zombie_co_dai", "row": 1, "speed": 18.0, "hp": 125 },
+        { "type": "zombie_cam_khien", "row": 2, "speed": 17.0, "hp": 200 },
+        { "type": "zombie_co_dai", "row": 3, "speed": 18.5, "hp": 125 }
+      ]
+    },
+    {
+      "name": "Đợt 2",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 7.5,
+      "spawn_interval": 6.0,
+      "zombies": [
+        { "type": "zombie_cam_khien", "row": 0, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_cung_thu", "row": 4, "speed": 18.0, "hp": 155 },
+        { "type": "zombie_vac_go", "row": 2, "speed": 16.0, "hp": 280 },
+        { "type": "zombie_cam_khien", "row": 3, "speed": 17.5, "hp": 200 }
+      ]
+    },
+    {
+      "name": "Đợt 3",
+      "is_final": false,
+      "banner": "ĐỢT TẤN CÔNG LỚN!",
+      "delay_before": 7.5,
+      "spawn_interval": 5.2,
+      "zombies": [
+        { "type": "zombie_xe_thang", "row": 1, "speed": 17.0, "hp": 350 },
+        { "type": "zombie_cam_khien", "row": 2, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_cung_thu", "row": 0, "speed": 18.0, "hp": 155 },
+        { "type": "zombie_cam_khien", "row": 4, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_vac_go", "row": 3, "speed": 16.0, "hp": 280 }
+      ]
+    },
+    {
+      "name": "Đợt Cuối",
+      "is_final": true,
+      "banner": "ĐỢT TẤN CÔNG CUỐI CÙNG!",
+      "delay_before": 7.5,
+      "spawn_interval": 4.2,
+      "zombies": [
+        { "type": "zombie_cam_khien", "row": 2, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_xe_thang", "row": 4, "speed": 17.5, "hp": 350 },
+        { "type": "zombie_cam_khien", "row": 1, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_cung_thu", "row": 3, "speed": 18.0, "hp": 155 },
+        { "type": "zombie_vac_go", "row": 0, "speed": 16.5, "hp": 280 },
+        { "type": "zombie_cam_khien", "row": -1, "speed": 17.5, "hp": 200 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/unit_binh_ruou_vo.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/binh_ruou_vo.png" id="2_tex"]
+
+[node name="UnitBinhRuouVo" type="Node2D"]
+script = ExtResource("1_script")
+cost = 75
+cooldown_time = 15.0
+duration = 20.0
+sprite_target_height = 78.0
+
+[node name="PuddleVisual" type="Node2D" parent="."]
+position = Vector2(0, 14)
+
+[node name="OuterPuddle" type="Polygon2D" parent="PuddleVisual"]
+color = Color(0.86, 0.56, 0.12, 0.64)
+polygon = PackedVector2Array(-38, -8, -24, -20, 4, -22, 30, -16, 40, -2, 34, 14, 12, 22, -18, 20, -36, 10)
+
+[node name="InnerPuddle" type="Polygon2D" parent="PuddleVisual"]
+color = Color(0.98, 0.78, 0.28, 0.7)
+polygon = PackedVector2Array(-26, -4, -14, -13, 6, -14, 22, -9, 28, 0, 20, 10, 4, 14, -16, 12)
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual"]
+position = Vector2(0, 4)
+scale = Vector2(0.038, 0.038)
+texture = ExtResource("2_tex")
+
+[node name="TimerLabel" type="Label" parent="."]
+offset_left = -24.0
+offset_top = 20.0
+offset_right = 24.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.1, 0.02, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "20s"
+horizontal_alignment = 1
+vertical_alignment = 1

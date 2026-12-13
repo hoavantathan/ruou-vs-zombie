@@ -1,0 +1,83 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/unit_lu_dat_nung.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lu_dat_nung.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(64, 74)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.14, 0.1, 0.08, 0.88)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.32, 0.84, 0.36, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="UnitLuDatNung" type="Area2D"]
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_script")
+max_hp = 450
+cost = 50
+cooldown_time = 11.0
+display_name = "Lu Đất Nung"
+sprite_target_height = 84.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual"]
+position = Vector2(0, -2)
+scale = Vector2(0.041, 0.041)
+texture = ExtResource("2_tex")
+
+[node name="LadderVisual" type="Node2D" parent="."]
+visible = false
+position = Vector2(18, 2)
+
+[node name="RailLeft" type="Polygon2D" parent="LadderVisual"]
+color = Color(0.48, 0.28, 0.12, 1)
+polygon = PackedVector2Array(-6, -34, -1, -34, 14, 30, 9, 30)
+
+[node name="RailRight" type="Polygon2D" parent="LadderVisual"]
+color = Color(0.56, 0.34, 0.15, 1)
+polygon = PackedVector2Array(8, -34, 13, -34, 28, 30, 23, 30)
+
+[node name="Rung1" type="Polygon2D" parent="LadderVisual"]
+color = Color(0.68, 0.45, 0.22, 1)
+polygon = PackedVector2Array(-2, -24, 14, -24, 15, -19, -1, -19)
+
+[node name="Rung2" type="Polygon2D" parent="LadderVisual"]
+color = Color(0.68, 0.45, 0.22, 1)
+polygon = PackedVector2Array(2, -10, 18, -10, 19, -5, 3, -5)
+
+[node name="Rung3" type="Polygon2D" parent="LadderVisual"]
+color = Color(0.68, 0.45, 0.22, 1)
+polygon = PackedVector2Array(5, 4, 21, 4, 22, 9, 6, 9)
+
+[node name="Rung4" type="Polygon2D" parent="LadderVisual"]
+color = Color(0.68, 0.45, 0.22, 1)
+polygon = PackedVector2Array(8, 18, 24, 18, 25, 23, 9, 23)
+
+[node name="HpBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -30.0
+offset_top = -46.0
+offset_right = 30.0
+offset_bottom = -39.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+max_value = 450.0
+value = 450.0
+show_percentage = false

@@ -1,0 +1,66 @@
+{
+  "chapter": 1,
+  "level": 2,
+  "title": "Vỡ Bình Lập Hào",
+  "subtitle": "Dùng Bình Rượu Vỡ tạo Hào Rượu 20s làm chậm 50% & giảm 30% sát thương Zombie Vác Gỗ",
+  "is_tutorial": false,
+  "enable_upgrade": false,
+  "startup_delay": 14.0,
+  "starting_ngu_coc": 100,
+  "sky_drop_first_delay": 2.2,
+  "sky_drop_interval": 5.6,
+  "available_units": [
+    "chum_u_men",
+    "ruou_so_khai",
+    "lu_dat_nung",
+    "binh_ruou_vo"
+  ],
+  "feature_briefings": [
+    "binh_ruou_vo"
+  ],
+  "intro_dialogue": {
+    "enabled": true,
+    "speaker": "Thần Nông",
+    "text": "Màn 2 - Vỡ Bình Lập Hào: Bạn có 14 giây chuẩn bị để đặt Chum Ủ Men trước khi Zombie tới! Đặt Bình Rượu Vỡ (75 Ngũ Cốc, CD 15s) tạo vùng Hào Rượu 20s làm chậm 50% và giảm 30% sức đánh của Zombie Vác Gỗ!"
+  },
+  "waves": [
+    {
+      "name": "Đợt 1",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 0.0,
+      "spawn_interval": 8.5,
+      "zombies": [
+        { "type": "zombie_co_dai", "row": 2, "speed": 17.5, "hp": 125 },
+        { "type": "zombie_co_dai", "row": 1, "speed": 18.0, "hp": 125 }
+      ]
+    },
+    {
+      "name": "Đợt 2",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 8.0,
+      "spawn_interval": 6.2,
+      "zombies": [
+        { "type": "zombie_vac_go", "row": 3, "speed": 16.0, "hp": 280 },
+        { "type": "zombie_co_dai", "row": 0, "speed": 18.0, "hp": 125 },
+        { "type": "zombie_co_dai", "row": 4, "speed": 18.5, "hp": 125 },
+        { "type": "zombie_co_dai", "row": -1, "speed": 18.5, "hp": 125 }
+      ]
+    },
+    {
+      "name": "Đợt Cuối",
+      "is_final": true,
+      "banner": "ĐỢT TẤN CÔNG CUỐI CÙNG!",
+      "delay_before": 7.5,
+      "spawn_interval": 4.6,
+      "zombies": [
+        { "type": "zombie_vac_go", "row": 2, "speed": 16.0, "hp": 280 },
+        { "type": "zombie_co_dai", "row": 0, "speed": 18.5, "hp": 125 },
+        { "type": "zombie_co_dai", "row": 4, "speed": 18.5, "hp": 125 },
+        { "type": "zombie_vac_go", "row": 1, "speed": 16.0, "hp": 280 },
+        { "type": "zombie_co_dai", "row": 3, "speed": 18.5, "hp": 125 }
+      ]
+    }
+  ]
+}

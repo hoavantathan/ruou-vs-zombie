@@ -1,0 +1,87 @@
+{
+  "chapter": 1,
+  "level": 9,
+  "title": "Đấu Trùm: Tôn Tử Điều Binh",
+  "subtitle": "Tổng lực 5 hàng & quyết chiến Boss Đại Tướng Zombie Tôn Tử để hoàn thành Chương 1!",
+  "is_tutorial": false,
+  "enable_upgrade": true,
+  "startup_delay": 18.0,
+  "starting_ngu_coc": 200,
+  "sky_drop_first_delay": 2.0,
+  "sky_drop_interval": 4.9,
+  "available_units": [
+    "chum_u_men",
+    "ruou_so_khai",
+    "lu_dat_nung",
+    "binh_ruou_vo",
+    "gung_am",
+    "que_hoi",
+    "binh_ruou_tran_men"
+  ],
+  "intro_dialogue": {
+    "enabled": true,
+    "speaker": "CẢNH BÁO",
+    "text": "Màn 9 - Đấu Trùm Tôn Tử: Bạn có 18 giây chuẩn bị phòng tuyến! Ở Đợt Cuối, Boss Đại Tướng Zombie Tôn Tử (1250 HP) xuất trận hàng giữa — mỗi 12s hoặc tại mốc 75% và 40% máu sẽ phất quạt bày Bát Quái Trận gọi quân yểm trợ bao vây quanh thân!"
+  },
+  "waves": [
+    {
+      "name": "Đợt 1",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 0.0,
+      "spawn_interval": 7.5,
+      "zombies": [
+        { "type": "zombie_co_dai", "row": 2, "speed": 18.5, "hp": 125 },
+        { "type": "zombie_vac_go", "row": 1, "speed": 16.0, "hp": 280 },
+        { "type": "zombie_cung_thu", "row": 3, "speed": 18.0, "hp": 155 }
+      ]
+    },
+    {
+      "name": "Đợt 2",
+      "is_final": false,
+      "banner": "",
+      "delay_before": 7.5,
+      "spawn_interval": 5.4,
+      "zombies": [
+        { "type": "zombie_cam_khien", "row": 0, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_xe_thang", "row": 2, "speed": 17.5, "hp": 350 },
+        { "type": "zombie_ky_binh", "row": 4, "speed": 31.5, "hp": 185 },
+        { "type": "zombie_may_ban_da", "row": 1, "speed": 14.5, "hp": 290 },
+        { "type": "zombie_cung_thu", "row": 3, "speed": 18.0, "hp": 155 }
+      ]
+    },
+    {
+      "name": "Đợt 3",
+      "is_final": false,
+      "banner": "TỔNG CÔNG KÍCH 5 HÀNG!",
+      "delay_before": 7.5,
+      "spawn_interval": 4.8,
+      "zombies": [
+        { "type": "zombie_may_ban_da", "row": 0, "speed": 14.5, "hp": 290 },
+        { "type": "zombie_ky_binh", "row": 1, "speed": 32.0, "hp": 185 },
+        { "type": "zombie_cam_khien", "row": 2, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_cung_thu", "row": 3, "speed": 18.5, "hp": 155 },
+        { "type": "zombie_xe_thang", "row": 4, "speed": 17.5, "hp": 350 },
+        { "type": "zombie_vac_go", "row": 2, "speed": 16.5, "hp": 280 }
+      ]
+    },
+    {
+      "name": "Đợt Cuối - Boss Tôn Tử",
+      "is_final": true,
+      "banner": "ĐỢT TẤN CÔNG CUỐI CÙNG! TÔN TỬ XUẤT TRẬN!",
+      "delay_before": 8.0,
+      "spawn_interval": 3.8,
+      "zombies": [
+        { "type": "zombie_ton_tu", "row": 2, "speed": 13.5, "hp": 1250 },
+        { "type": "zombie_may_ban_da", "row": 0, "speed": 14.5, "hp": 290 },
+        { "type": "zombie_ky_binh", "row": 4, "speed": 32.0, "hp": 185 },
+        { "type": "zombie_cam_khien", "row": 1, "speed": 17.5, "hp": 200 },
+        { "type": "zombie_cung_thu", "row": 3, "speed": 18.5, "hp": 155 },
+        { "type": "zombie_xe_thang", "row": 4, "speed": 17.5, "hp": 350 },
+        { "type": "zombie_may_ban_da", "row": 3, "speed": 14.5, "hp": 290 },
+        { "type": "zombie_ky_binh", "row": 0, "speed": 32.0, "hp": 185 },
+        { "type": "zombie_vac_go", "row": -1, "speed": 16.5, "hp": 280 }
+      ]
+    }
+  ]
+}
