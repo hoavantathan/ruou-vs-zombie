@@ -17,8 +17,10 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+LocaleManager="*res://scripts/locale_manager.gd"
 AudioManager="*res://scripts/audio_manager.gd"
 GameProgress="*res://scripts/game_progress.gd"
+ChapterPackLoader="*res://scripts/chapter_pack_loader.gd"
 
 [display]
 

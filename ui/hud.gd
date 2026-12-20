@@ -11,6 +11,7 @@ signal upgrade_confirmed
 signal upgrade_closed
 signal discovery_closed
 signal pause_toggled(is_paused: bool)
+signal unit_select_started(selected_units: Array[String])
 
 const UNIT_COSTS: Dictionary = {
 	"chum_u_men": 50,
@@ -20,9 +21,16 @@ const UNIT_COSTS: Dictionary = {
 	"gung_am": 40,
 	"que_hoi": 60,
 	"binh_ruou_tran_men": 75,
+	"binh_mat_ong_hy_lap": 65,
+	"co_sao_macedonia": 85,
+	"linh_sparta": 75,
+	"binh_thanh_loc": 70,
+	"ruou_u_dat": 60,
+	"ruou_le_nghi": 85,
 }
 
 @onready var ngu_coc_label: Label = $Root/TopBar/BarContent/ResourceBox/VBox/HBox/NguCocLabel
+@onready var resource_title_label: Label = $Root/TopBar/BarContent/ResourceBox/VBox/TitleLabel
 
 @onready var btn_chum_u_men: Button = $Root/TopBar/BarContent/UnitButtons/BtnChumUMen
 @onready var btn_ruou_so_khai: Button = $Root/TopBar/BarContent/UnitButtons/BtnRuouSoKhai
@@ -31,7 +39,14 @@ const UNIT_COSTS: Dictionary = {
 @onready var btn_gung_am: Button = $Root/TopBar/BarContent/UnitButtons/BtnGungAm
 @onready var btn_que_hoi: Button = $Root/TopBar/BarContent/UnitButtons/BtnQueHoi
 @onready var btn_tran_men: Button = $Root/TopBar/BarContent/UnitButtons/BtnTranMen
+@onready var btn_mat_ong: Button = $Root/TopBar/BarContent/UnitButtons/BtnMatOngHyLap
+@onready var btn_macedonia: Button = $Root/TopBar/BarContent/UnitButtons/BtnCoSaoMacedonia
+@onready var btn_linh_sparta: Button = $Root/TopBar/BarContent/UnitButtons/BtnLinhSparta
+@onready var btn_binh_thanh_loc: Button = $Root/TopBar/BarContent/UnitButtons/BtnBinhThanhLoc
+@onready var btn_ruou_u_dat: Button = $Root/TopBar/BarContent/UnitButtons/BtnRuouUDat
+@onready var btn_ruou_le_nghi: Button = $Root/TopBar/BarContent/UnitButtons/BtnRuouLeNghi
 @onready var btn_shovel: Button = $Root/TopBar/BarContent/BtnShovel
+@onready var shovel_label: Label = $Root/TopBar/BarContent/BtnShovel/ShovelLayout/ShovelLabel
 @onready var shovel_lock: Label = $Root/TopBar/BarContent/BtnShovel/ShovelLock
 @onready var shovel_cursor: TextureRect = $Root/ShovelCursor
 
@@ -47,6 +62,9 @@ const UNIT_COSTS: Dictionary = {
 @onready var boss_bar_panel: PanelContainer = $Root/BossBarPanel
 @onready var boss_name_label: Label = $Root/BossBarPanel/Margin/VBox/BossNameLabel
 @onready var boss_hp_bar: ProgressBar = $Root/BossBarPanel/Margin/VBox/BossHpBar
+
+@onready var weather_badge: PanelContainer = $Root/WeatherBadge
+@onready var weather_label: Label = $Root/WeatherBadge/Margin/WeatherLabel
 
 @onready var upgrade_panel: PanelContainer = $Root/UpgradePanel
 @onready var upgrade_title_label: Label = $Root/UpgradePanel/Margin/VBox/UpgradeTitleLabel
@@ -69,13 +87,19 @@ const UNIT_COSTS: Dictionary = {
 @onready var menu_button: Button = $Root/OverlayPanel/EndBox/Margin/VBox/ButtonsRow/MenuButton
 @onready var discovery_popup: Control = $Root/DiscoveryPopup
 @onready var restart_confirm_overlay: ColorRect = $Root/RestartConfirmOverlay
+@onready var restart_confirm_title: Label = $Root/RestartConfirmOverlay/ConfirmBox/Margin/VBox/TitleLabel
+@onready var restart_confirm_desc: Label = $Root/RestartConfirmOverlay/ConfirmBox/Margin/VBox/DescLabel
 @onready var btn_confirm_restart: Button = $Root/RestartConfirmOverlay/ConfirmBox/Margin/VBox/ButtonsRow/BtnConfirmRestart
 @onready var btn_cancel_restart: Button = $Root/RestartConfirmOverlay/ConfirmBox/Margin/VBox/ButtonsRow/BtnCancelRestart
 @onready var pause_overlay: ColorRect = $Root/PauseOverlay
+@onready var pause_title_label: Label = $Root/PauseOverlay/PauseBox/Margin/VBox/TitleLabel
+@onready var pause_subtitle_label: Label = $Root/PauseOverlay/PauseBox/Margin/VBox/SubtitleLabel
 @onready var btn_pause_resume: Button = $Root/PauseOverlay/PauseBox/Margin/VBox/BtnPauseResume
 @onready var btn_pause_restart: Button = $Root/PauseOverlay/PauseBox/Margin/VBox/BtnPauseRestart
 @onready var btn_pause_mute: Button = $Root/PauseOverlay/PauseBox/Margin/VBox/BtnPauseMute
+@onready var btn_pause_lang: Button = $Root/PauseOverlay/PauseBox/Margin/VBox/BtnPauseLang
 @onready var btn_pause_menu: Button = $Root/PauseOverlay/PauseBox/Margin/VBox/BtnPauseMenu
+@onready var unit_select_overlay: ColorRect = $Root/UnitSelectOverlay
 
 var _unit_buttons: Dictionary = {}
 var _lock_badges: Dictionary = {}
@@ -96,6 +120,7 @@ func _ready() -> void:
 	card_pointer.visible = false
 	dialogue_box.visible = false
 	boss_bar_panel.visible = false
+	weather_badge.visible = false
 	upgrade_panel.visible = false
 	shovel_cursor.visible = false
 	restart_confirm_overlay.visible = false
@@ -108,6 +133,18 @@ func _ready() -> void:
 	_register_unit_card("gung_am", btn_gung_am)
 	_register_unit_card("que_hoi", btn_que_hoi)
 	_register_unit_card("binh_ruou_tran_men", btn_tran_men)
+	_register_unit_card("binh_mat_ong_hy_lap", btn_mat_ong)
+	var honey_icon: TextureRect = btn_mat_ong.get_node_or_null("CardLayout/TopRow/IconRect") as TextureRect
+	if honey_icon != null:
+		honey_icon.texture = SpriteUtils.get_honey_amphora_texture(96)
+	_register_unit_card("co_sao_macedonia", btn_macedonia)
+	var mac_icon: TextureRect = btn_macedonia.get_node_or_null("CardLayout/TopRow/IconRect") as TextureRect
+	if mac_icon != null:
+		mac_icon.texture = SpriteUtils.get_macedonia_emblem_texture(96)
+	_register_unit_card("linh_sparta", btn_linh_sparta)
+	_register_unit_card("binh_thanh_loc", btn_binh_thanh_loc)
+	_register_unit_card("ruou_u_dat", btn_ruou_u_dat)
+	_register_unit_card("ruou_le_nghi", btn_ruou_le_nghi)
 	if ResourceLoader.exists("res://assets/sprites/binh_ruou_tran_men.png"):
 		var tran_icon: TextureRect = btn_tran_men.get_node_or_null("CardLayout/TopRow/IconRect") as TextureRect
 		var loaded_tex: Resource = ResourceLoader.load("res://assets/sprites/binh_ruou_tran_men.png")
@@ -131,12 +168,18 @@ func _ready() -> void:
 	btn_pause_resume.pressed.connect(func() -> void: close_pause_menu(true))
 	btn_pause_restart.pressed.connect(_on_pause_restart_pressed)
 	btn_pause_mute.pressed.connect(_on_mute_button_pressed)
+	btn_pause_lang.pressed.connect(_on_pause_lang_pressed)
 	btn_pause_menu.pressed.connect(_on_pause_menu_pressed)
 	discovery_popup.all_closed.connect(func() -> void: discovery_closed.emit())
+	unit_select_overlay.battle_started.connect(func(chosen: Array[String]) -> void: unit_select_started.emit(chosen))
+	unit_select_overlay.back_to_menu.connect(func() -> void: menu_requested.emit())
 
 	if AudioManager != null:
 		AudioManager.mute_changed.connect(_on_audio_mute_changed)
-		_update_mute_button(AudioManager.is_muted)
+	if LocaleManager != null:
+		LocaleManager.language_changed.connect(_on_language_changed)
+
+	_apply_locale()
 
 
 func _register_unit_card(unit_id: String, button: Button) -> void:
@@ -153,6 +196,64 @@ func _register_unit_card(unit_id: String, button: Button) -> void:
 func _exit_tree() -> void:
 	if AudioManager != null and AudioManager.mute_changed.is_connected(_on_audio_mute_changed):
 		AudioManager.mute_changed.disconnect(_on_audio_mute_changed)
+	if LocaleManager != null and LocaleManager.language_changed.is_connected(_on_language_changed):
+		LocaleManager.language_changed.disconnect(_on_language_changed)
+
+
+func _on_pause_lang_pressed() -> void:
+	if LocaleManager != null:
+		LocaleManager.toggle_language()
+
+
+func _on_language_changed(_new_lang: String) -> void:
+	_apply_locale()
+
+
+func _apply_locale() -> void:
+	if LocaleManager == null:
+		return
+	resource_title_label.text = LocaleManager.t("ui.hud.resource_title")
+	shovel_label.text = LocaleManager.t("ui.hud.shovel_label")
+	shovel_lock.text = LocaleManager.t("ui.hud.lock_badge")
+	btn_shovel.tooltip_text = LocaleManager.t("ui.hud.shovel_tooltip")
+
+	for unit_id in _unit_buttons.keys():
+		var button: Button = _unit_buttons[unit_id]
+		var name_lbl: Label = button.get_node_or_null("CardLayout/NameLabel") as Label
+		var unit_name_key: String = "ch2.units.%s.name" % unit_id if LocaleManager.has_key("ch2.units.%s.name" % unit_id) else "ch1.units.%s.name" % unit_id
+		var unit_tip_key: String = "ch2.units.%s.tooltip" % unit_id if LocaleManager.has_key("ch2.units.%s.tooltip" % unit_id) else "ch1.units.%s.tooltip" % unit_id
+		if name_lbl != null:
+			name_lbl.text = LocaleManager.t(unit_name_key)
+		button.tooltip_text = LocaleManager.t(unit_tip_key)
+		var lock_lbl: Label = _lock_badges.get(unit_id, null)
+		if lock_lbl != null:
+			lock_lbl.text = LocaleManager.t("ui.hud.lock_badge")
+
+	btn_pause.text = LocaleManager.t("ui.hud.pause_btn")
+	btn_pause.tooltip_text = LocaleManager.t("ui.hud.pause_tooltip")
+	btn_mute.tooltip_text = LocaleManager.t("ui.hud.mute_tooltip")
+	btn_restart_top.text = LocaleManager.t("ui.hud.restart_btn")
+	btn_restart_top.tooltip_text = LocaleManager.t("ui.hud.restart_tooltip")
+	btn_menu.text = LocaleManager.t("ui.hud.menu_btn")
+	btn_menu.tooltip_text = LocaleManager.t("ui.hud.menu_tooltip")
+	continue_button.text = LocaleManager.t("ui.hud.continue_btn")
+
+	btn_close_upgrade.text = LocaleManager.t("ui.upgrade.close_btn")
+	menu_button.text = LocaleManager.t("ui.end.menu_btn")
+
+	restart_confirm_title.text = LocaleManager.t("ui.restart_confirm.title")
+	restart_confirm_desc.text = LocaleManager.t("ui.restart_confirm.desc")
+	btn_confirm_restart.text = LocaleManager.t("ui.restart_confirm.confirm")
+	btn_cancel_restart.text = LocaleManager.t("ui.restart_confirm.cancel")
+
+	pause_title_label.text = LocaleManager.t("ui.pause.title")
+	pause_subtitle_label.text = LocaleManager.t("ui.pause.subtitle")
+	btn_pause_resume.text = LocaleManager.t("ui.pause.resume")
+	btn_pause_restart.text = LocaleManager.t("ui.pause.restart")
+	btn_pause_lang.text = LocaleManager.t("ui.pause.lang_btn")
+	btn_pause_menu.text = LocaleManager.t("ui.pause.menu")
+
+	_update_mute_button(AudioManager.is_muted if AudioManager != null else false)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -160,14 +261,16 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		if event.keycode == KEY_M:
 			_on_mute_button_pressed()
 		elif event.keycode == KEY_P:
-			if not overlay_panel.visible and not discovery_popup.visible and not restart_confirm_overlay.visible:
+			if not overlay_panel.visible and not discovery_popup.visible and not restart_confirm_overlay.visible and not unit_select_overlay.visible:
 				toggle_pause_menu()
 				get_viewport().set_input_as_handled()
 		elif event.keycode == KEY_SPACE or event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
-			if dialogue_box.visible and continue_button.visible and not discovery_popup.visible and not pause_overlay.visible and not restart_confirm_overlay.visible and not overlay_panel.visible:
+			if dialogue_box.visible and continue_button.visible and not discovery_popup.visible and not pause_overlay.visible and not restart_confirm_overlay.visible and not overlay_panel.visible and not unit_select_overlay.visible:
 				dialogue_continue_pressed.emit()
 				get_viewport().set_input_as_handled()
 		elif event.keycode == KEY_ESCAPE:
+			if unit_select_overlay.visible:
+				return
 			if restart_confirm_overlay.visible:
 				_on_cancel_restart_pressed()
 				get_viewport().set_input_as_handled()
@@ -198,7 +301,7 @@ func _process(delta: float) -> void:
 	else:
 		card_pointer.visible = false
 
-	var show_shovel_cursor: bool = _is_shovel_active and not overlay_panel.visible and not discovery_popup.visible and not restart_confirm_overlay.visible and not pause_overlay.visible
+	var show_shovel_cursor: bool = _is_shovel_active and not overlay_panel.visible and not discovery_popup.visible and not restart_confirm_overlay.visible and not pause_overlay.visible and not unit_select_overlay.visible
 	shovel_cursor.visible = show_shovel_cursor
 	if show_shovel_cursor:
 		_shovel_pulse_time += delta * 6.0
@@ -329,7 +432,7 @@ func flash_card_ready(unit_id: String) -> void:
 
 
 func _on_restart_top_pressed() -> void:
-	if overlay_panel.visible or discovery_popup.visible or pause_overlay.visible:
+	if overlay_panel.visible or discovery_popup.visible or pause_overlay.visible or unit_select_overlay.visible:
 		return
 	_paused_before_restart_confirm = get_tree().paused
 	get_tree().paused = true
@@ -366,7 +469,7 @@ func toggle_pause_menu() -> void:
 
 
 func open_pause_menu() -> void:
-	if overlay_panel.visible or discovery_popup.visible or restart_confirm_overlay.visible or pause_overlay.visible:
+	if overlay_panel.visible or discovery_popup.visible or restart_confirm_overlay.visible or pause_overlay.visible or unit_select_overlay.visible:
 		return
 	pause_overlay.visible = true
 	get_tree().paused = true
@@ -409,17 +512,17 @@ func _on_audio_mute_changed(muted: bool) -> void:
 func _update_mute_button(muted: bool) -> void:
 	if btn_mute != null:
 		if muted:
-			btn_mute.text = "Âm: TẮT"
+			btn_mute.text = LocaleManager.t("ui.hud.mute_off")
 			btn_mute.modulate = Color(0.82, 0.55, 0.52, 0.95)
 		else:
-			btn_mute.text = "Âm: BẬT"
+			btn_mute.text = LocaleManager.t("ui.hud.mute_on")
 			btn_mute.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	if btn_pause_mute != null:
 		if muted:
-			btn_pause_mute.text = "Nhạc nền: ĐÃ TẮT"
+			btn_pause_mute.text = LocaleManager.t("ui.pause.mute_off")
 			btn_pause_mute.modulate = Color(0.92, 0.68, 0.65, 0.98)
 		else:
-			btn_pause_mute.text = "Nhạc nền: ĐANG BẬT"
+			btn_pause_mute.text = LocaleManager.t("ui.pause.mute_on")
 			btn_pause_mute.modulate = Color(1.0, 1.0, 1.0, 1.0)
 
 
@@ -438,10 +541,23 @@ func hide_boss_bar() -> void:
 	boss_bar_panel.visible = false
 
 
+func show_weather_badge(text: String, accent_color: Color = Color(0.92, 0.86, 0.62, 1.0)) -> void:
+	if text == "":
+		weather_badge.visible = false
+		return
+	weather_label.text = text
+	weather_label.modulate = accent_color
+	weather_badge.visible = true
+
+
+func hide_weather_badge() -> void:
+	weather_badge.visible = false
+
+
 func show_upgrade_popup(title: String, desc: String, cost: int, can_afford: bool, world_pos: Vector2) -> void:
 	upgrade_title_label.text = title
 	upgrade_desc_label.text = desc
-	btn_confirm_upgrade.text = "Nâng cấp (%d Ngũ Cốc)" % cost
+	btn_confirm_upgrade.text = LocaleManager.t("ui.upgrade.confirm_btn", {"cost": cost})
 	btn_confirm_upgrade.disabled = not can_afford
 	var px: float = clampf(world_pos.x - 140.0, 20.0, 1260.0 - 280.0)
 	var py: float = clampf(world_pos.y - 135.0, 96.0, 580.0 - 118.0)
@@ -451,12 +567,42 @@ func show_upgrade_popup(title: String, desc: String, cost: int, can_afford: bool
 
 func update_upgrade_affordability(cost: int, can_afford: bool) -> void:
 	if upgrade_panel.visible:
-		btn_confirm_upgrade.text = "Nâng cấp (%d Ngũ Cốc)" % cost
+		btn_confirm_upgrade.text = LocaleManager.t("ui.upgrade.confirm_btn", {"cost": cost})
 		btn_confirm_upgrade.disabled = not can_afford
 
 
 func hide_upgrade_popup() -> void:
 	upgrade_panel.visible = false
+
+
+func open_unit_select(
+	chapter_num: int,
+	level_num: int,
+	stage_title: String,
+	stage_subtitle: String,
+	unlocked_pool: Array[String],
+	recommended_units: Array[String],
+	enemy_types: Array[String]
+) -> void:
+	if unit_select_overlay != null and unit_select_overlay.has_method("open_selection"):
+		unit_select_overlay.open_selection(
+			chapter_num,
+			level_num,
+			stage_title,
+			stage_subtitle,
+			unlocked_pool,
+			recommended_units,
+			enemy_types
+		)
+
+
+func is_unit_select_open() -> bool:
+	return unit_select_overlay != null and unit_select_overlay.visible
+
+
+func close_unit_select() -> void:
+	if unit_select_overlay != null and unit_select_overlay.has_method("force_close"):
+		unit_select_overlay.force_close()
 
 
 func show_discovery(

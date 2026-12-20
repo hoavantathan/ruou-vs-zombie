@@ -51,6 +51,9 @@ func take_damage(amount: int, source_type: String = "melee") -> void:
 	# Nếu nằm trong Màn Sương Trần Men, giảm 60% sát thương đá ném / tên tầm xa
 	if (source_type == "boulder" or source_type == "arrow") and _is_protected_by_tran_men():
 		final_dmg = maxi(1, int(round(float(amount) * 0.4)))
+	# Nếu nằm trong Hào Quang Cờ Sao Macedonia (3x3), tăng kỷ luật giảm 30% mọi sát thương nhận vào
+	if _is_bolstered_by_macedonia():
+		final_dmg = maxi(1, int(round(float(final_dmg) * 0.7)))
 	current_hp = max(0, current_hp - final_dmg)
 	_update_hp_bar()
 	_play_hit_flash()
@@ -66,6 +69,18 @@ func _is_protected_by_tran_men() -> bool:
 		if not is_instance_valid(m) or m.is_dead:
 			continue
 		if absi(m.col - col) <= 1 and absi(m.row - row) <= 1:
+			return true
+	return false
+
+
+func _is_bolstered_by_macedonia() -> bool:
+	var standards: Array[Node] = get_tree().get_nodes_in_group("macedonia_units")
+	for s in standards:
+		if not is_instance_valid(s) or s.is_dead:
+			continue
+		if s.has_method("is_aura_active") and not s.is_aura_active():
+			continue
+		if absi(s.col - col) <= 1 and absi(s.row - row) <= 1:
 			return true
 	return false
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/chum_u_men.png" id="2_chum"]
@@ -9,6 +9,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/que_hoi.png" id="7_que"]
 [ext_resource type="PackedScene" path="res://ui/discovery_popup.tscn" id="8_discovery"]
 [ext_resource type="Texture2D" path="res://assets/sprites/xeng.png" id="9_xeng"]
+[ext_resource type="Texture2D" path="res://assets/sprites/linh_sparta.png" id="10_sparta"]
+[ext_resource type="Texture2D" path="res://assets/sprites/binh_thanh_loc.png" id="11_thanhloc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ruou_le_nghi.png" id="12_lenghi"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ruou_u_dat.png" id="13_udat"]
+[ext_resource type="PackedScene" path="res://ui/unit_select_overlay.tscn" id="14_unitselect"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
 bg_color = Color(0.14, 0.1, 0.07, 0.92)
@@ -914,6 +919,634 @@ text = "KHÓA"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="BtnMatOngHyLap" type="Button" parent="Root/TopBar/BarContent/UnitButtons"]
+visible = false
+custom_minimum_size = Vector2(88, 66)
+layout_mode = 2
+tooltip_text = "Bình Mật Ong Thanh Tỉnh (65 Ngũ Cốc, CD 13s) - Hồi máu 3x3 & làm dịu men say địch"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_card")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_card")
+
+[node name="CardLayout" type="VBoxContainer" parent="Root/TopBar/BarContent/UnitButtons/BtnMatOngHyLap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = -4.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="Root/TopBar/BarContent/UnitButtons/BtnMatOngHyLap/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="IconRect" type="TextureRect" parent="Root/TopBar/BarContent/UnitButtons/BtnMatOngHyLap/CardLayout/TopRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CostLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnMatOngHyLap/CardLayout/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.34, 1)
+theme_override_font_sizes/font_size = 15
+text = "65"
+
+[node name="NameLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnMatOngHyLap/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 10
+text = "Bình Mật Ong"
+horizontal_alignment = 1
+
+[node name="CooldownOverlay" type="ColorRect" parent="Root/TopBar/BarContent/UnitButtons/BtnMatOngHyLap"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.01, 0.74)
+
+[node name="CooldownLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnMatOngHyLap"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "13s"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockBadge" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnMatOngHyLap"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.56, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "KHÓA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnCoSaoMacedonia" type="Button" parent="Root/TopBar/BarContent/UnitButtons"]
+visible = false
+custom_minimum_size = Vector2(88, 66)
+layout_mode = 2
+tooltip_text = "Cờ Sao Macedonia (85 Ngũ Cốc, CD 14s) - Phá vỡ Dàn Đội Hình địch & tăng kỷ luật 3x3"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_card")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_card")
+
+[node name="CardLayout" type="VBoxContainer" parent="Root/TopBar/BarContent/UnitButtons/BtnCoSaoMacedonia"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = -4.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="Root/TopBar/BarContent/UnitButtons/BtnCoSaoMacedonia/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="IconRect" type="TextureRect" parent="Root/TopBar/BarContent/UnitButtons/BtnCoSaoMacedonia/CardLayout/TopRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CostLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnCoSaoMacedonia/CardLayout/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.34, 1)
+theme_override_font_sizes/font_size = 15
+text = "85"
+
+[node name="NameLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnCoSaoMacedonia/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "Cờ Macedonia"
+horizontal_alignment = 1
+
+[node name="CooldownOverlay" type="ColorRect" parent="Root/TopBar/BarContent/UnitButtons/BtnCoSaoMacedonia"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.01, 0.74)
+
+[node name="CooldownLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnCoSaoMacedonia"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "14s"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockBadge" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnCoSaoMacedonia"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.56, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "KHÓA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnLinhSparta" type="Button" parent="Root/TopBar/BarContent/UnitButtons"]
+visible = false
+custom_minimum_size = Vector2(88, 66)
+layout_mode = 2
+tooltip_text = "Lính Sparta (75 Ngũ Cốc, CD 10s) - Khiên đồng tuyến đầu, máu cao và phản kích"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_card")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_card")
+
+[node name="CardLayout" type="VBoxContainer" parent="Root/TopBar/BarContent/UnitButtons/BtnLinhSparta"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = -4.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="Root/TopBar/BarContent/UnitButtons/BtnLinhSparta/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="IconRect" type="TextureRect" parent="Root/TopBar/BarContent/UnitButtons/BtnLinhSparta/CardLayout/TopRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_sparta")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CostLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnLinhSparta/CardLayout/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.34, 1)
+theme_override_font_sizes/font_size = 15
+text = "75"
+
+[node name="NameLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnLinhSparta/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.82, 1)
+theme_override_font_sizes/font_size = 10
+text = "Lính Sparta"
+horizontal_alignment = 1
+
+[node name="CooldownOverlay" type="ColorRect" parent="Root/TopBar/BarContent/UnitButtons/BtnLinhSparta"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.01, 0.74)
+
+[node name="CooldownLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnLinhSparta"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "10s"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockBadge" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnLinhSparta"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.56, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "KHÓA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnBinhThanhLoc" type="Button" parent="Root/TopBar/BarContent/UnitButtons"]
+visible = false
+custom_minimum_size = Vector2(88, 66)
+layout_mode = 2
+tooltip_text = "Bình Thanh Lọc (70 Ngũ Cốc, CD 12s) - Phá đội hình Ba Tư, làm loãng men và hồi máu đồng minh"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_card")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_card")
+
+[node name="CardLayout" type="VBoxContainer" parent="Root/TopBar/BarContent/UnitButtons/BtnBinhThanhLoc"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = -4.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="Root/TopBar/BarContent/UnitButtons/BtnBinhThanhLoc/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="IconRect" type="TextureRect" parent="Root/TopBar/BarContent/UnitButtons/BtnBinhThanhLoc/CardLayout/TopRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("11_thanhloc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CostLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnBinhThanhLoc/CardLayout/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.68, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "70"
+
+[node name="NameLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnBinhThanhLoc/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.84, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "Bình Thanh Lọc"
+horizontal_alignment = 1
+
+[node name="CooldownOverlay" type="ColorRect" parent="Root/TopBar/BarContent/UnitButtons/BtnBinhThanhLoc"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.01, 0.74)
+
+[node name="CooldownLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnBinhThanhLoc"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "12s"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockBadge" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnBinhThanhLoc"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.56, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "KHÓA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnRuouUDat" type="Button" parent="Root/TopBar/BarContent/UnitButtons"]
+visible = false
+custom_minimum_size = Vector2(88, 66)
+layout_mode = 2
+tooltip_text = "Bẫy Rượu Ủ Đất (60 Ngũ Cốc, CD 14s) - Chôn ngầm, nổ lớn khắc chế Zombie Cưỡi Voi"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_card")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_card")
+
+[node name="CardLayout" type="VBoxContainer" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouUDat"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = -4.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouUDat/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="IconRect" type="TextureRect" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouUDat/CardLayout/TopRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("13_udat")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CostLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouUDat/CardLayout/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.34, 1)
+theme_override_font_sizes/font_size = 15
+text = "60"
+
+[node name="NameLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouUDat/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.76, 1)
+theme_override_font_sizes/font_size = 10
+text = "Rượu Ủ Đất"
+horizontal_alignment = 1
+
+[node name="CooldownOverlay" type="ColorRect" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouUDat"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.01, 0.74)
+
+[node name="CooldownLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouUDat"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "14s"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockBadge" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouUDat"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.56, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "KHÓA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnRuouLeNghi" type="Button" parent="Root/TopBar/BarContent/UnitButtons"]
+visible = false
+custom_minimum_size = Vector2(88, 66)
+layout_mode = 2
+tooltip_text = "Rượu Lễ Nghi (85 Ngũ Cốc, CD 14s) - Hào quang Macedonia tăng tốc đánh & kỷ luật 3x3"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_card")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_card")
+
+[node name="CardLayout" type="VBoxContainer" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouLeNghi"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = -4.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouLeNghi/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="IconRect" type="TextureRect" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouLeNghi/CardLayout/TopRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("12_lenghi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CostLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouLeNghi/CardLayout/TopRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.34, 1)
+theme_override_font_sizes/font_size = 15
+text = "85"
+
+[node name="NameLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouLeNghi/CardLayout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 10
+text = "Rượu Lễ Nghi"
+horizontal_alignment = 1
+
+[node name="CooldownOverlay" type="ColorRect" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouLeNghi"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.01, 0.74)
+
+[node name="CooldownLabel" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouLeNghi"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "14s"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockBadge" type="Label" parent="Root/TopBar/BarContent/UnitButtons/BtnRuouLeNghi"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.56, 0.95)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "KHÓA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="BtnShovel" type="Button" parent="Root/TopBar/BarContent"]
 custom_minimum_size = Vector2(56, 66)
 layout_mode = 2
@@ -1166,6 +1799,37 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 12
 text = "Đóng"
+
+[node name="WeatherBadge" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -362.0
+offset_top = 90.0
+offset_right = -12.0
+offset_bottom = 124.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_res")
+
+[node name="Margin" type="MarginContainer" parent="Root/WeatherBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 4
+
+[node name="WeatherLabel" type="Label" parent="Root/WeatherBadge/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.84, 1)
+theme_override_font_sizes/font_size = 13
+text = "Ban Đêm - Cơn Say Cuồng Loạn"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DialogueBox" type="PanelContainer" parent="Root"]
 layout_mode = 1
@@ -1427,10 +2091,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -216.0
-offset_top = -180.0
-offset_right = 216.0
-offset_bottom = 180.0
+offset_left = -224.0
+offset_top = -208.0
+offset_right = 224.0
+offset_bottom = 208.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_endbox")
@@ -1444,7 +2108,7 @@ theme_override_constants/margin_bottom = 24
 
 [node name="VBox" type="VBoxContainer" parent="Root/PauseOverlay/PauseBox/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 11
 alignment = 1
 
 [node name="TitleLabel" type="Label" parent="Root/PauseOverlay/PauseBox/Margin/VBox"]
@@ -1463,7 +2127,7 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="BtnPauseResume" type="Button" parent="Root/PauseOverlay/PauseBox/Margin/VBox"]
-custom_minimum_size = Vector2(300, 44)
+custom_minimum_size = Vector2(310, 42)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -1475,7 +2139,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_card_hover")
 text = "Tiếp tục"
 
 [node name="BtnPauseRestart" type="Button" parent="Root/PauseOverlay/PauseBox/Margin/VBox"]
-custom_minimum_size = Vector2(300, 44)
+custom_minimum_size = Vector2(310, 42)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -1487,7 +2151,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_card_hover")
 text = "Chơi lại màn"
 
 [node name="BtnPauseMute" type="Button" parent="Root/PauseOverlay/PauseBox/Margin/VBox"]
-custom_minimum_size = Vector2(300, 44)
+custom_minimum_size = Vector2(310, 42)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -1498,8 +2162,20 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_card_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_card_hover")
 text = "Nhạc nền: ĐANG BẬT"
 
+[node name="BtnPauseLang" type="Button" parent="Root/PauseOverlay/PauseBox/Margin/VBox"]
+custom_minimum_size = Vector2(310, 42)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.84, 0.96, 0.76, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_card")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_card_hover")
+text = "Ngôn ngữ: Tiếng Việt ([VI] / EN)"
+
 [node name="BtnPauseMenu" type="Button" parent="Root/PauseOverlay/PauseBox/Margin/VBox"]
-custom_minimum_size = Vector2(300, 44)
+custom_minimum_size = Vector2(310, 42)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -1509,6 +2185,9 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_card")
 theme_override_styles/hover = SubResource("StyleBoxFlat_card_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_card_hover")
 text = "Về chọn màn"
+
+[node name="UnitSelectOverlay" parent="Root" instance=ExtResource("14_unitselect")]
+layout_mode = 1
 
 [node name="ShovelCursor" type="TextureRect" parent="Root"]
 visible = false

@@ -106,5 +106,146 @@
     "is_sheet": true,
     "description": "Zombie Máy Bắn Đá - Dừng lại ở tầm xa ném đá tảng hình vòng cung gây sát thương lớn lên bình/chum và vùng lân cận!",
     "tip": "Khắc chế: Đặt Bình Rượu Trần Men để giảm 60% sát thương đá ném và làm chậm 50% tốc độ bắn của nó!"
+  },
+  "co_sao_macedonia": {
+    "name": "Cờ Sao Macedonia (Mặt Trời Vergina)",
+    "category": "Đơn vị mới",
+    "category_type": "unit",
+    "sprite": "",
+    "is_sheet": false,
+    "description": "Biểu tượng kỷ luật, gắn kết và bản lĩnh tỉnh táo của binh đoàn Macedonia! Tỏa hào quang 3x3 giúp đồng đội tăng +30% hỏa lực, giảm 30% sát thương nhận và định kỳ phát xung chấn phá vỡ Dàn Đội Hình của kẻ địch!",
+    "tip": "Mẹo: Giá 85 Ngũ Cốc, hồi chiêu 14 giây — đặt giữa đội hình để vừa bảo vệ binh sĩ vừa bẻ gãy đội hình Ba Tư!"
+  },
+  "zombie_ba_tu_doi_hinh": {
+    "name": "Chiến Binh Ba Tư Dàn Trận",
+    "category": "Kẻ địch mới",
+    "category_type": "enemy",
+    "sprite": "res://assets/sprites/zombie_cam_khien.png",
+    "is_sheet": true,
+    "description": "Chiến Binh Ba Tư Dàn Trận - Khi đi sát đồng đội cùng hàng hoặc hàng kề sẽ kích hoạt Dàn Đội Hình (dây liên kết ánh kim): giảm tới 40% sát thương nhận vào, kháng choáng và tăng tới +30% sức đánh!",
+    "tip": "Khắc chế: Dùng Cờ Sao Macedonia phát xung chấn phá vỡ đội hình, hoặc đổ Hào Rượu làm kẻ địch mất kỷ luật!"
+  },
+  "binh_mat_ong_hy_lap": {
+    "name": "Bình Mật Ong Thanh Tỉnh",
+    "category": "Đơn vị mới",
+    "category_type": "unit",
+    "sprite": "",
+    "is_sheet": false,
+    "description": "Biểu trưng cho sự điều độ & làm dịu men say! Định kỳ mỗi 4 giây hồi +28 HP cho đồng minh vùng 3x3 và làm dịu cơn cuồng nộ của kẻ địch gần đó (xóa buff tốc độ, làm chậm nhẹ 20%).",
+    "tip": "Mẹo: Giá 65 Ngũ Cốc, CD 13s — đặt phía sau Lu Đất Nung giúp hàng tuyến trước trụ vững trước đội hình Ba Tư!"
+  },
+  "zombie_bat_tu_ba_tu": {
+    "name": "Đội Quân Bất Tử Ba Tư",
+    "category": "Kẻ địch mới",
+    "category_type": "enemy",
+    "sprite": "res://assets/sprites/zombie_vac_go.png",
+    "is_sheet": true,
+    "description": "Binh chủng tinh nhuệ máu cao (320 HP) luôn kích hoạt Dàn Đội Hình! Nếu bị hạ khi vẫn còn giữ đội hình sẽ hô vang thúc quân tăng +25% tốc độ cho đồng đội xung quanh.",
+    "tip": "Khắc chế: Phá đội hình bằng Cờ Sao Macedonia hoặc Hào Rượu trước khi kết liễu, và dùng Bình Mật Ong xóa buff tốc độ!"
+  },
+  "zombie_tuong_ba_tu": {
+    "name": "Boss: Đại Tướng Ba Tư",
+    "category": "Kẻ địch mới",
+    "category_type": "boss",
+    "sprite": "res://assets/sprites/zombie_ton_tu.png",
+    "is_sheet": true,
+    "description": "Boss Chương 2 (1450 HP) — Chỉ huy tối cao của đội hình Ba Tư! Vừa hưởng Dàn Đội Hình, vừa định kỳ (và ở mốc 75%, 40% HP) triệu hồi cận vệ Ba Tư bao vây 4 hướng quanh thân!",
+    "tip": "Khắc chế: Giữ Cờ Sao Macedonia ngay gần tuyến giữa để liên tục phá đội hình Boss & cận vệ, kết hợp Bình Mật Ong và Rượu Gừng Bậc 2!"
+  },
+  "linh_sparta": {
+    "name": "Lính Sparta Chốt Hàng",
+    "category": "Chốt chặn Chương 2",
+    "category_type": "unit",
+    "sprite": "res://assets/sprites/linh_sparta.png",
+    "is_sheet": false,
+    "description": "Chiến binh Sparta khiên đồng đứng chốt sẵn ở mép trái mỗi hàng của Chương 2 (thay vai trò Xe Rượu Bảo Vệ Chương 1). Khi zombie lọt qua tuyến đầu, Lính Sparta sẽ lao thẳng phản kích quét sạch hàng đó!",
+    "tip": "Mẹo: Lính Sparta được bố trí sẵn miễn phí ở đầu cả 5 hàng — hãy giữ kỹ để làm tuyến phòng thủ khẩn cấp!"
+  },
+  "binh_thanh_loc": {
+    "name": "Bình Thanh Lọc Hy Lạp",
+    "category": "Đơn vị mới",
+    "category_type": "unit",
+    "sprite": "res://assets/sprites/binh_thanh_loc.png",
+    "is_sheet": false,
+    "description": "Pha từ ô liu, mật ong và nước suối trong — định kỳ phát xung làm loãng men say, phá tan liên kết Dàn Đội Hình Ba Tư, làm chậm 35% địch và hồi máu cho đồng minh 3x3!",
+    "tip": "Mẹo: Giá 70 Ngũ Cốc, hồi chiêu 12s — khắc tinh số 1 của Chiến Binh Ba Tư Dàn Trận!"
+  },
+  "ruou_u_dat": {
+    "name": "Bẫy Rượu Ủ Đất",
+    "category": "Bẫy đặc trị mới",
+    "category_type": "unit",
+    "sprite": "res://assets/sprites/ruou_u_dat.png",
+    "is_sheet": false,
+    "description": "Bình rượu ủ chôn ngầm dưới ô đất! Khi Zombie Cưỡi Voi giẫm lên sẽ kích hoạt nổ lớn: gây 560 sát thương, làm choáng 3 giây và PHÁ VỠ VĨNH VIỄN lớp giáp kháng hương liệu & đà càn quét của voi chiến!",
+    "tip": "Mẹo: Giá 60 Ngũ Cốc, hồi chiêu 14s — mang theo ở mọi màn có Zombie Cưỡi Voi (từ Màn 1–2) vì voi kháng mạnh Gừng/Quế!"
+  },
+  "ruou_le_nghi": {
+    "name": "Bình Rượu Lễ Nghi Macedonia",
+    "category": "Đơn vị mới",
+    "category_type": "unit",
+    "sprite": "res://assets/sprites/ruou_le_nghi.png",
+    "is_sheet": false,
+    "description": "Tỏa hào quang kỷ luật Macedonia 3x3 giúp đồng đội tăng +30% sát thương, tăng tốc độ bắn và giảm 30% sát thương nhận theo chu kỳ điều độ (8.5s hoạt động / 2.5s nghỉ tỉnh táo)!",
+    "tip": "Mẹo: Giá 85 Ngũ Cốc, hồi chiêu 14s — đặt giữa cụm Rượu Sơ Khai và Lính Sparta để nhân đôi sức phản công!"
+  },
+  "zombie_ba_tu": {
+    "name": "Chiến Binh Ba Tư Dàn Trận",
+    "category": "Kẻ địch mới",
+    "category_type": "enemy",
+    "sprite": "res://assets/sprites/zombie_ba_tu.png",
+    "is_sheet": false,
+    "is_multi_row": true,
+    "description": "Chiến binh Ba Tư khi đứng gần đồng đội sẽ kích hoạt vòng liên kết ánh kim (Dàn Đội Hình): tăng giáp mạnh, kháng choáng và tăng sức đánh!",
+    "tip": "Khắc chế: Dùng Bình Thanh Lọc hoặc Hào Rượu để phá vỡ liên kết Dàn Đội Hình của chúng!"
+  },
+  "zombie_cuoi_voi": {
+    "name": "Zombie Cưỡi Voi Ba Tư",
+    "category": "Kẻ địch mới",
+    "category_type": "enemy",
+    "sprite": "res://assets/sprites/zombie_cuoi_voi.png",
+    "is_sheet": false,
+    "is_multi_row": true,
+    "description": "Quái vật hạng nặng máu cực trâu (~860 HP) bọc giáp càn quét: KHÁNG MẠNH đạn hương liệu thông thường (chỉ nhận 30% sát thương từ Rượu Gừng / Quế Hồi, miễn thiêu đốt & hầu như miễn làm chậm) cho đến khi bị phá giáp!",
+    "tip": "Khắc chế đặc trị: Chôn Bẫy Rượu Ủ Đất trên đường đi để nổ gây 560 sát thương, làm choáng 3 giây và phá tan lớp giáp càn quét!"
+  },
+  "zombie_cuong_loan": {
+    "name": "Zombie Cuồng Loạn",
+    "category": "Kẻ địch mới",
+    "category_type": "enemy",
+    "sprite": "res://assets/sprites/zombie_cuong_loan.png",
+    "is_sheet": false,
+    "is_multi_row": true,
+    "description": "Say men điên cuồng — lao tới cực nhanh (~34 px/giây) và chém liên hoàn tốc độ cao, nhưng máu khá mỏng!",
+    "tip": "Khắc chế: Đặt Lính Sparta tuyến đầu chặn bước kết hợp Bình Thanh Lọc làm chậm để Rượu Sơ Khai hạ nhanh!"
+  },
+  "zombie_cam_giao": {
+    "name": "Zombie Cầm Giáo Dàn Trận",
+    "category": "Kẻ địch mới",
+    "category_type": "enemy",
+    "sprite": "res://assets/sprites/zombie_cam_giao.png",
+    "is_sheet": false,
+    "is_multi_row": true,
+    "description": "Chiến binh Phalanx cầm giáo dài & khiên đồng! Đâm giáo tầm xa hơn bộ binh thường và khi đứng trong đội hình sẽ tăng mạnh chống chịu (+14% kháng đạn thường cộng dồn cùng Dàn Đội Hình)!",
+    "tip": "Khắc chế: Dùng Bình Thanh Lọc hoặc Hào Rượu phá vỡ thế Phalanx để xóa giáp đội hình!"
+  },
+  "zombie_tuong_chi_huy": {
+    "name": "Zombie Tướng Chỉ Huy",
+    "category": "Thủ lĩnh đội hình",
+    "category_type": "enemy",
+    "sprite": "res://assets/sprites/zombie_tuong_chi_huy.png",
+    "is_sheet": false,
+    "is_multi_row": true,
+    "description": "Thủ lĩnh điều phối đội hình Ba Tư (~540 HP)! Khi xuất hiện sẽ giơ trượng tập hợp các zombie xung quanh vào đội hình phối hợp (tăng nhịp đánh, giữ cự ly đội hình) và gọi thêm quân nghe lệnh trên các hàng lân cận!",
+    "tip": "Khắc chế: Dùng Bình Thanh Lọc cắt đứt liên kết chỉ huy và dồn hỏa lực Rượu Lễ Nghi + Rượu Sơ Khai Bậc 2 hạ Tướng trước!"
+  },
+  "vua_darius": {
+    "name": "Boss: Vua Darius III",
+    "category": "Trùm cuối Chương 2",
+    "category_type": "boss",
+    "sprite": "res://assets/sprites/vua_darius.png",
+    "is_sheet": false,
+    "is_multi_row": true,
+    "description": "Hoàng đế Ba Tư siêu trâu (8500 HP) — Xuất hiện NGAY TỪ ĐẦU Màn 9 và trụ vững xuyên suốt 6 đợt! Giảm mạnh sát thương khi chốt hậu phương chỉ huy & còn Tướng/cận vệ, liên tục triệu hồi Zombie Tướng Chỉ Huy qua từng đợt trước khi thân chinh tổng tiến công ở Đợt Cuối!",
+    "tip": "Khắc chế: Dọn nhanh các Zombie Tướng Chỉ Huy để phá lá chắn hộ giá của Vua Darius III, kết hợp Bình Thanh Lọc, Rượu Lễ Nghi và Bẫy Rượu Ủ Đất!"
   }
 }

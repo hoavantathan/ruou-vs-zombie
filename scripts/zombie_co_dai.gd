@@ -23,6 +23,9 @@ const FALLBACK_SHEET_PATH: String = "res://assets/sprites/zombie_co_dai_sheet.pn
 @export var walk_tilt_degrees: float = 3.5
 @export var walk_bob_height: float = 3.0
 @export var walk_base_cadence: float = 3.8
+@export var formation_synergy_enabled: bool = false
+@export var multi_row_sheet: bool = false
+@export var is_heavy: bool = false
 
 var current_hp: int = 125
 var row: int = 0
@@ -55,6 +58,19 @@ var _burn_tick_damage: int = 6
 var _rally_timer: float = 0.0
 var _rally_multiplier: float = 1.0
 
+# Cơ chế Dàn Đội Hình Chương 2 (Formation Synergy: tăng phòng thủ, giảm choáng, tăng sức công khi đứng gần đồng đội)
+var _formation_allies: int = 0
+var _formation_neighbors: Array[Node2D] = []
+var _formation_check_timer: float = 0.0
+var _formation_broken_timer: float = 0.0
+var _command_order_timer: float = 0.0
+var _command_target_x: float = -1.0
+var _in_river: bool = false
+var _river_speed_mult: float = 1.0
+var _river_ripple_phase: float = 0.0
+var _formation_pulse: float = 0.0
+var _hurt_anim_timer: float = 0.0
+
 @onready var visual: Node2D = $Visual
 @onready var animated_sprite: AnimatedSprite2D = $Visual/AnimatedSprite2D
 @onready var hp_bar: ProgressBar = $HpBar
@@ -77,6 +93,10 @@ func _setup_animated_sprite() -> void:
 	var sheet: Texture2D = sprite_sheet
 	if sheet == null and ResourceLoader.exists(FALLBACK_SHEET_PATH):
 		sheet = ResourceLoader.load(FALLBACK_SHEET_PATH) as Texture2D
+
+	if multi_row_sheet:
+		_setup_multi_row_sprite(sheet)
+		return
 
 	var frames: Array[Texture2D] = SpriteUtils.extract_sheet_frames(sheet, h_frames, v_frames, 360)
 	if frames.is_empty():
@@ -115,6 +135,52 @@ func _setup_animated_sprite() -> void:
 	animated_sprite.play(&"walk")
 	if frames.size() > 1:
 		animated_sprite.frame = randi() % frames.size()
+
+
+func _setup_multi_row_sprite(sheet: Texture2D) -> void:
+	var row_names: Array[String] = ["walk", "attack", "hurt", "death"]
+	var anim_map: Dictionary = SpriteUtils.extract_multi_row_animations(sheet, row_names, 210)
+	var walk_frames: Array = anim_map.get("walk", [])
+	if walk_frames.is_empty():
+		return
+
+	var sprite_frames := SpriteFrames.new()
+	if sprite_frames.has_animation("default"):
+		sprite_frames.remove_animation("default")
+
+	var fps_map: Dictionary = {
+		"walk": walk_fps,
+		"attack": attack_fps,
+		"hurt": 7.0,
+		"death": 6.5,
+	}
+	var loop_map: Dictionary = {
+		"walk": true,
+		"attack": true,
+		"hurt": false,
+		"death": false,
+	}
+	for anim_name in row_names:
+		var list: Array = anim_map.get(anim_name, [])
+		if list.is_empty():
+			list = walk_frames
+		sprite_frames.add_animation(anim_name)
+		sprite_frames.set_animation_loop(anim_name, bool(loop_map.get(anim_name, true)))
+		sprite_frames.set_animation_speed(anim_name, float(fps_map.get(anim_name, 5.5)))
+		for tex in list:
+			sprite_frames.add_frame(anim_name, tex as Texture2D)
+
+	animated_sprite.sprite_frames = sprite_frames
+	var first_tex: Texture2D = walk_frames[0] as Texture2D
+	var frame_h: float = float(first_tex.get_height())
+	if frame_h > 0.0:
+		var s: float = sprite_target_height / frame_h
+		animated_sprite.scale = Vector2(s, s)
+	animated_sprite.position = Vector2(0.0, -sprite_target_height * 0.5 + 2.0)
+
+	animated_sprite.play(&"walk")
+	if walk_frames.size() > 1:
+		animated_sprite.frame = randi() % walk_frames.size()
 
 
 func setup(lane_row: int, start_pos: Vector2, custom_speed: float = -1.0, tutorial_hold_x: float = -1.0) -> void:
@@ -186,8 +252,61 @@ func apply_slow(multiplier: float, duration: float) -> void:
 func apply_stun(duration: float) -> void:
 	if is_dead:
 		return
+	var mult: float = 1.0
+	if is_heavy:
+		mult *= 0.25
+	if is_in_formation():
+		mult *= 0.4
+	if _in_river:
+		# Lực đẩy dòng sông giúp zombie tăng kháng choáng/đẩy lùi
+		mult *= 0.55
+	var effective_dur: float = duration * mult
+	_stun_timer = maxf(_stun_timer, effective_dur)
+	_refresh_tint_if_idle()
+
+
+func apply_trap_stun(duration: float) -> void:
+	if is_dead:
+		return
+	# Bẫy Bình Rượu Ủ Đất vượt qua kháng choáng của Voi Chiến / Boss
 	_stun_timer = maxf(_stun_timer, duration)
 	_refresh_tint_if_idle()
+
+
+func enable_formation_synergy() -> void:
+	formation_synergy_enabled = true
+	_formation_check_timer = 0.0
+
+
+func apply_formation_break(duration: float) -> void:
+	if is_dead:
+		return
+	_formation_broken_timer = maxf(_formation_broken_timer, duration)
+	_command_order_timer = 0.0
+	_command_target_x = -1.0
+	_formation_allies = 0
+	_formation_neighbors.clear()
+	_refresh_tint_if_idle()
+	queue_redraw()
+
+
+func apply_commander_order(duration: float = 6.5, align_x: float = -1.0) -> void:
+	if is_dead or _formation_broken_timer > 0.0 or is_drunk():
+		return
+	formation_synergy_enabled = true
+	_command_order_timer = maxf(_command_order_timer, duration)
+	if align_x > 0.0:
+		_command_target_x = align_x
+	_refresh_tint_if_idle()
+	queue_redraw()
+
+
+func is_under_command() -> bool:
+	return _command_order_timer > 0.0 and _formation_broken_timer <= 0.0 and not is_drunk()
+
+
+func is_in_formation() -> bool:
+	return formation_synergy_enabled and (_formation_allies > 0 or _command_order_timer > 0.0) and _formation_broken_timer <= 0.0 and not is_drunk()
 
 
 func apply_fire_burn(total_dmg: int, duration: float) -> void:
@@ -208,6 +327,14 @@ func apply_rally_boost(multiplier: float, duration: float) -> void:
 	_refresh_tint_if_idle()
 
 
+func clear_rally_boost() -> void:
+	if _rally_timer <= 0.0:
+		return
+	_rally_timer = 0.0
+	_rally_multiplier = 1.0
+	_refresh_tint_if_idle()
+
+
 func _refresh_tint_if_idle() -> void:
 	if animated_sprite != null and (_hit_tween == null or not _hit_tween.is_valid()):
 		animated_sprite.modulate = _get_effective_tint()
@@ -215,7 +342,8 @@ func _refresh_tint_if_idle() -> void:
 
 func _get_effective_speed() -> float:
 	var slow_factor: float = minf(_slow_multiplier, _hao_ruou_speed_mult)
-	return move_speed * slow_factor * _rally_multiplier
+	var river_mult: float = _river_speed_mult if _in_river else 1.0
+	return move_speed * slow_factor * _rally_multiplier * river_mult
 
 
 func _get_effective_tint() -> Color:
@@ -228,6 +356,8 @@ func _get_effective_tint() -> Color:
 		c = c * Color(1.24, 0.84, 0.68, 1.0)
 	if _rally_timer > 0.0:
 		c = c * Color(1.20, 0.90, 0.82, 1.0)
+	if is_in_formation():
+		c = c * Color(1.08, 1.03, 0.88, 1.0)
 	return c
 
 
@@ -289,8 +419,109 @@ func _update_status_effects(delta: float) -> void:
 		if _burn_timer <= 0.0:
 			_burn_timer = 0.0
 			tint_changed = true
+	if _command_order_timer > 0.0:
+		_command_order_timer = maxf(0.0, _command_order_timer - delta)
+		if _command_order_timer <= 0.0:
+			_command_target_x = -1.0
+			tint_changed = true
+			queue_redraw()
+	if _formation_broken_timer > 0.0:
+		_formation_broken_timer = maxf(0.0, _formation_broken_timer - delta)
+		if _formation_broken_timer <= 0.0:
+			tint_changed = true
+	if _hurt_anim_timer > 0.0:
+		_hurt_anim_timer = maxf(0.0, _hurt_anim_timer - delta)
+	var env: Node = get_tree().get_first_node_in_group("env_controller")
+	if env != null and env.has_method("is_x_in_river"):
+		var now_in_river: bool = bool(env.is_x_in_river(global_position.x))
+		if now_in_river != _in_river:
+			_in_river = now_in_river
+			queue_redraw()
+		if _in_river:
+			_river_speed_mult = float(env.get_river_speed_multiplier())
+			_river_ripple_phase += delta * 5.0
+			queue_redraw()
+		else:
+			_river_speed_mult = 1.0
+	else:
+		_in_river = false
+		_river_speed_mult = 1.0
+	if formation_synergy_enabled:
+		_update_formation_synergy(delta)
 	if tint_changed:
 		_refresh_tint_if_idle()
+
+
+func _update_formation_synergy(delta: float) -> void:
+	_formation_pulse += delta * 4.0
+	if _formation_pulse > TAU:
+		_formation_pulse -= TAU
+
+	_formation_check_timer -= delta
+	if _formation_check_timer <= 0.0:
+		_formation_check_timer = 0.25
+		var prev_allies: int = _formation_allies
+		_formation_neighbors.clear()
+		if _formation_broken_timer <= 0.0 and not is_drunk():
+			var zombies: Array[Node] = get_tree().get_nodes_in_group("zombies")
+			for z in zombies:
+				if not is_instance_valid(z) or z == self or z.is_dead:
+					continue
+				if not (z is Node2D):
+					continue
+				var z2d: Node2D = z as Node2D
+				var row_diff: int = absi(int(z.get("row")) - row)
+				if row_diff == 0 and absf(z2d.global_position.x - global_position.x) <= 98.0:
+					_formation_neighbors.append(z2d)
+				elif row_diff == 1 and global_position.distance_to(z2d.global_position) <= 116.0:
+					_formation_neighbors.append(z2d)
+		_formation_allies = mini(3, _formation_neighbors.size())
+		if prev_allies != _formation_allies:
+			_refresh_tint_if_idle()
+			queue_redraw()
+	elif is_in_formation():
+		queue_redraw()
+
+
+func _draw() -> void:
+	if is_dead:
+		return
+	var foot := Vector2(0.0, 32.0)
+	# Vẽ vòng sóng nước quanh chân khi lội qua dòng sông (Cột 6 & 7)
+	if _in_river:
+		var rp: float = 0.5 + 0.5 * sin(_river_ripple_phase)
+		var rpts := PackedVector2Array()
+		for i in range(13):
+			var ang: float = (TAU / 12.0) * float(i)
+			rpts.append(foot + Vector2(cos(ang) * (28.0 + rp * 6.0), sin(ang) * (10.0 + rp * 2.5)))
+		draw_polyline(rpts, Color(0.72, 0.94, 1.0, 0.72), 2.2, true)
+	if not is_in_formation():
+		return
+	var pulse: float = 0.5 + 0.5 * sin(_formation_pulse)
+	var r_x: float = 32.0 + pulse * 3.0
+	var r_y: float = 12.0 + pulse * 1.5
+	var ring_pts := PackedVector2Array()
+	for i in range(13):
+		var ang: float = (TAU / 12.0) * float(i)
+		ring_pts.append(foot + Vector2(cos(ang) * r_x, sin(ang) * r_y))
+	draw_polyline(ring_pts, Color(0.98, 0.78, 0.26, 0.65 + 0.2 * pulse), 2.2, true)
+
+	# Vẽ dây liên kết đội hình tới đồng đội đứng kề (chỉ vẽ 1 chiều theo instance_id để tránh trùng nét)
+	var my_id: int = get_instance_id()
+	for ally in _formation_neighbors:
+		if not is_instance_valid(ally) or ally.get("is_dead") == true:
+			continue
+		if ally.has_method("is_in_formation") and not ally.is_in_formation():
+			continue
+		if my_id < ally.get_instance_id():
+			var local_target: Vector2 = to_local(ally.global_position) + Vector2(0.0, 32.0)
+			draw_line(foot, local_target, Color(1.0, 0.64, 0.22, 0.52 + 0.18 * pulse), 2.5, true)
+			var mid: Vector2 = (foot + local_target) * 0.5
+			var diamond := PackedVector2Array([
+				mid + Vector2(0, -5), mid + Vector2(5, 0),
+				mid + Vector2(0, 5), mid + Vector2(-5, 0),
+			])
+			draw_colored_polygon(diamond, Color(1.0, 0.86, 0.34, 0.85))
 
 
 # Hook cho lớp con (ví dụ Zombie Xe Thang bắc thang lên Lu Đất Nung)
@@ -307,7 +538,7 @@ func _update_walk_state(delta: float) -> void:
 	var speed_ratio: float = clampf(effective_speed / 19.0, 0.45, 1.5)
 
 	if animated_sprite != null and animated_sprite.sprite_frames != null:
-		if animated_sprite.animation != &"walk" or not animated_sprite.is_playing():
+		if _hurt_anim_timer <= 0.0 and (animated_sprite.animation != &"walk" or not animated_sprite.is_playing()):
 			animated_sprite.play(&"walk")
 		animated_sprite.speed_scale = 0.45 if is_held else speed_ratio
 
@@ -346,7 +577,14 @@ func _update_walk_state(delta: float) -> void:
 		return
 
 	var stride_factor: float = 0.65 + 0.5498 * step_wave
-	global_position.x -= effective_speed * stride_factor * delta
+	var speed_step: float = effective_speed * stride_factor
+	if is_under_command() and _command_target_x > 0.0:
+		var dx_align: float = global_position.x - _command_target_x
+		if dx_align > 36.0:
+			speed_step *= 1.18
+		elif dx_align < -42.0:
+			speed_step *= 0.84
+	global_position.x -= speed_step * delta
 	if global_position.x <= house_boundary_x:
 		_reached_house = true
 		reached_house.emit()
@@ -372,14 +610,20 @@ func _update_attack_state(delta: float, target_unit: Area2D) -> void:
 	_chomp_phase += delta * 6.5
 
 	if animated_sprite != null and animated_sprite.sprite_frames != null:
-		if animated_sprite.animation != &"attack" or not animated_sprite.is_playing():
+		if _hurt_anim_timer <= 0.0 and (animated_sprite.animation != &"attack" or not animated_sprite.is_playing()):
 			animated_sprite.play(&"attack")
 		animated_sprite.speed_scale = 1.0
 
 	_attack_timer -= delta
 	if _attack_timer <= 0.0:
 		_attack_unit(target_unit)
-		_attack_timer = attack_interval
+		var cadence_mult: float = 0.84 if is_under_command() else 1.0
+		# Ban đêm: Zombie Cuồng Loạn & Chiến Binh Ba Tư hung hãn hơn (+15% tốc độ đánh nếu chưa bị Bình Thanh Lọc làm dịu)
+		if (is_in_group("berserker_zombies") or is_in_group("persian_formation")) and _formation_broken_timer <= 0.0 and not is_drunk():
+			var env: Node = get_tree().get_first_node_in_group("env_controller")
+			if env != null and env.has_method("get_night_attack_speed_multiplier"):
+				cadence_mult *= float(env.get_night_attack_speed_multiplier())
+		_attack_timer = maxf(0.42, attack_interval * cadence_mult)
 
 	var chomp_sin: float = sin(_chomp_phase)
 	var target_rot: float = deg_to_rad(-4.5 + 3.5 * chomp_sin - 5.5 * _bite_lunge)
@@ -417,7 +661,8 @@ func _find_blocking_unit() -> Area2D:
 
 
 func _compute_attack_damage(_unit: Area2D) -> int:
-	return maxi(1, int(round(float(attack_damage) * _hao_ruou_dmg_mult)))
+	var form_mult: float = (1.0 + minf(0.30, 0.12 * float(_formation_allies))) if is_in_formation() else 1.0
+	return maxi(1, int(round(float(attack_damage) * _hao_ruou_dmg_mult * form_mult)))
 
 
 func _attack_unit(unit: Area2D) -> void:
@@ -431,9 +676,18 @@ func _attack_unit(unit: Area2D) -> void:
 func take_damage(amount: int, _damage_type: String = "normal") -> void:
 	if is_dead:
 		return
-	current_hp = max(0, current_hp - amount)
+	var final_amount: int = amount
+	# Hiệu ứng Dàn Đội Hình: giảm sát thương nhận vào tới 40% khi đứng liền khối với đồng đội
+	if is_in_formation():
+		var reduction: float = minf(0.40, 0.18 * float(_formation_allies))
+		final_amount = maxi(1, int(round(float(amount) * (1.0 - reduction))))
+	current_hp = max(0, current_hp - final_amount)
 	_update_hp_bar()
 	_play_hit_flash()
+	if current_hp > 0 and multi_row_sheet and final_amount >= 28 and _hurt_anim_timer <= 0.0:
+		if animated_sprite != null and animated_sprite.sprite_frames != null and animated_sprite.sprite_frames.has_animation(&"hurt"):
+			_hurt_anim_timer = 0.28
+			animated_sprite.play(&"hurt")
 	if current_hp <= 0:
 		_die_normal()
 
@@ -465,12 +719,26 @@ func _die_normal() -> void:
 	monitoring = false
 	monitorable = false
 	_cancel_hit_tween()
-	if animated_sprite != null:
-		animated_sprite.stop()
-		animated_sprite.modulate = Color.WHITE
 	if hp_bar != null:
 		hp_bar.visible = false
 	died.emit()
+
+	if multi_row_sheet and animated_sprite != null and animated_sprite.sprite_frames != null and animated_sprite.sprite_frames.has_animation(&"death"):
+		animated_sprite.modulate = Color.WHITE
+		animated_sprite.speed_scale = 1.0
+		animated_sprite.play(&"death")
+		visual.rotation = 0.0
+		visual.position = _visual_base_pos
+		visual.scale = Vector2.ONE
+		var death_tw: Tween = create_tween()
+		death_tw.tween_interval(0.55)
+		death_tw.tween_property(visual, "modulate:a", 0.0, 0.30)
+		death_tw.finished.connect(queue_free)
+		return
+
+	if animated_sprite != null:
+		animated_sprite.stop()
+		animated_sprite.modulate = Color.WHITE
 
 	var tween: Tween = create_tween()
 	tween.set_parallel(true)

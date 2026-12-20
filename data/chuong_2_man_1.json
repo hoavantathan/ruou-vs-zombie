@@ -1,0 +1,81 @@
+{
+	"chapter": 2,
+	"level": 1,
+	"title": "Bờ Biển Aegean — Rút Lui Có Kỷ Luật",
+	"subtitle": "Đại quân Ba Tư và Voi Chiến ập tới áp đảo — Cầm cự giữ sự tỉnh táo rồi rút lui bảo toàn lực lượng",
+	"is_tutorial": false,
+	"enable_upgrade": true,
+	"enable_formation_synergy": true,
+	"starting_ngu_coc": 150,
+	"startup_delay": 18.0,
+	"sky_drop_first_delay": 2.0,
+	"sky_drop_interval": 5.5,
+	"available_units": [
+		"chum_u_men",
+		"ruou_so_khai",
+		"lu_dat_nung",
+		"binh_ruou_vo",
+		"ruou_u_dat",
+		"gung_am"
+	],
+	"feature_briefings": [],
+	"scripted_retreat": {
+		"enabled": true,
+		"trigger_wave_index": 2,
+		"trigger_after_defeated": 8,
+		"trigger_on_any_breach": true,
+		"banner_key": "ch2.banners.tactical_retreat",
+		"dialogue_speaker_key": "ui.speakers.alexander",
+		"dialogue_text_key": "ch2.levels.1.retreat_dialogue",
+		"end_title_key": "ch2.end.retreat_title",
+		"end_desc_key": "ch2.end.retreat_desc"
+	},
+	"intro_dialogue": {
+		"enabled": true,
+		"speaker": "Alexander",
+		"text": "Đại quân Ba Tư cuồng men đã đổ bộ cùng chiến tượng! Đừng ham say hay hoảng loạn — hãy lập tuyến giữ nhịp tỉnh táo, rồi rút lui có kỷ luật khi làn sóng áp đảo!"
+	},
+	"waves": [
+		{
+			"name": "Đợt 1 - Tiền Quân Ba Tư",
+			"is_final": false,
+			"banner": "",
+			"delay_before": 0.0,
+			"spawn_interval": 8.5,
+			"zombies": [
+				{"type": "zombie_ba_tu", "row": 2, "speed": 17.5, "hp": 220},
+				{"type": "zombie_ba_tu", "row": 1, "speed": 17.5, "hp": 220},
+				{"type": "zombie_ba_tu", "row": 3, "speed": 18.0, "hp": 225}
+			]
+		},
+		{
+			"name": "Đợt 2 - Vòng Liên Kết Dàn Trận",
+			"is_final": false,
+			"banner": "ĐỘI HÌNH BA TƯ ÁP ĐẢO!",
+			"delay_before": 10.5,
+			"spawn_interval": 6.8,
+			"zombies": [
+				{"type": "zombie_ba_tu", "row": 2, "speed": 18.0, "hp": 235},
+				{"type": "zombie_ba_tu", "row": 1, "speed": 18.0, "hp": 235},
+				{"type": "zombie_cuong_loan", "row": 3, "speed": 31.0, "hp": 110},
+				{"type": "zombie_ba_tu", "row": 0, "speed": 18.5, "hp": 240},
+				{"type": "zombie_ba_tu", "row": 4, "speed": 18.5, "hp": 240}
+			]
+		},
+		{
+			"name": "Đợt Cuối - Voi Chiến Càn Quét",
+			"is_final": true,
+			"banner": "VOI CHIẾN BA TƯ CÀN QUÉT!",
+			"delay_before": 10.0,
+			"spawn_interval": 4.2,
+			"zombies": [
+				{"type": "zombie_cuoi_voi", "row": 2, "speed": 13.5, "hp": 840},
+				{"type": "zombie_ba_tu", "row": 1, "speed": 18.5, "hp": 245},
+				{"type": "zombie_ba_tu", "row": 3, "speed": 18.5, "hp": 245},
+				{"type": "zombie_cuong_loan", "row": 0, "speed": 33.0, "hp": 115},
+				{"type": "zombie_cuong_loan", "row": 4, "speed": 33.0, "hp": 115},
+				{"type": "zombie_ba_tu", "row": 2, "speed": 19.0, "hp": 250}
+			]
+		}
+	]
+}

@@ -1,0 +1,105 @@
+{
+	"chapter": 2,
+	"level": 8,
+	"title": "Đêm Sương Mù Bến Issus",
+	"subtitle": "Đêm Trăng Sương Mù & Gió Lốc: Tầm nhìn hạn chế, các toán Cuồng Loạn & Song Tướng Chỉ Huy đột kích bất ngờ từ màn sương",
+	"background": "res://assets/sprites/bg_chuong_2_trang.png",
+	"river_cols": [5, 6],
+	"weather": "night_fog",
+	"stage_tactic": "fog_ambush",
+	"is_tutorial": false,
+	"enable_upgrade": true,
+	"enable_formation_synergy": true,
+	"starting_ngu_coc": 185,
+	"startup_delay": 21.0,
+	"sky_drop_first_delay": 2.0,
+	"sky_drop_interval": 5.0,
+	"available_units": [
+		"chum_u_men",
+		"ruou_so_khai",
+		"lu_dat_nung",
+		"binh_thanh_loc",
+		"ruou_u_dat",
+		"ruou_le_nghi"
+	],
+	"feature_briefings": [],
+	"intro_dialogue": {
+		"enabled": true,
+		"speaker": "Alexander",
+		"text": "Sương mù dày đặc và gió lốc che phủ bến sông đêm trước cổng Gaugamela! Nhiều toán Cuồng Loạn sẽ bất ngờ lao ra từ làn sương — hãy phủ kín hỏa lực cả 5 hàng và giữ vững bờ tây trước Song Tướng Chỉ Huy!"
+	},
+	"waves": [
+		{
+			"name": "Đợt 1 - Tiền Đạo Issus",
+			"is_final": false,
+			"banner": "",
+			"delay_before": 0.0,
+			"spawn_interval": 8.5,
+			"zombies": [
+				{"type": "zombie_cam_giao", "row": 1, "speed": 18.5, "hp": 290},
+				{"type": "zombie_ba_tu", "row": 3, "speed": 19.0, "hp": 265},
+				{"type": "zombie_cuong_loan", "row": 2, "speed": 35.0, "hp": 130},
+				{"type": "zombie_cuoi_voi", "row": 0, "speed": 13.8, "hp": 920},
+				{"type": "zombie_cung_thu", "row": 4, "speed": 18.0, "hp": 195}
+			]
+		},
+		{
+			"name": "Đợt 2 - Phá Vỡ Trận Đồ",
+			"is_final": false,
+			"banner": "PHÁ VỠ TRẬN ĐỒ BA TƯ!",
+			"delay_before": 11.5,
+			"spawn_interval": 6.0,
+			"zombies": [
+				{"type": "zombie_cam_giao", "row": 0, "speed": 19.0, "hp": 295},
+				{"type": "zombie_cam_giao", "row": 1, "speed": 19.0, "hp": 295},
+				{"type": "zombie_ba_tu", "row": 2, "speed": 19.0, "hp": 270},
+				{"type": "zombie_cuoi_voi", "row": 3, "speed": 13.8, "hp": 920},
+				{"type": "zombie_cuong_loan", "row": 4, "speed": 35.5, "hp": 130},
+				{"type": "zombie_may_ban_da", "row": 1, "speed": 15.0, "hp": 310},
+				{"type": "zombie_cuong_loan", "row": 2, "speed": 35.5, "hp": 130},
+				{"type": "zombie_cam_giao", "row": 4, "speed": 19.0, "hp": 295}
+			]
+		},
+		{
+			"name": "Đợt 3 - Áp Lực Công Thành",
+			"is_final": false,
+			"banner": "VOI CHIẾN BA TƯ CÀN QUÉT!",
+			"delay_before": 11.0,
+			"spawn_interval": 5.2,
+			"zombies": [
+				{"type": "zombie_cuoi_voi", "row": 1, "speed": 14.0, "hp": 940},
+				{"type": "zombie_cuoi_voi", "row": 4, "speed": 14.0, "hp": 940},
+				{"type": "zombie_cam_giao", "row": 0, "speed": 19.0, "hp": 300},
+				{"type": "zombie_ba_tu", "row": 2, "speed": 19.5, "hp": 275},
+				{"type": "zombie_cuong_loan", "row": 3, "speed": 36.0, "hp": 135},
+				{"type": "zombie_may_ban_da", "row": 3, "speed": 15.0, "hp": 320},
+				{"type": "zombie_cung_thu", "row": 0, "speed": 18.0, "hp": 200},
+				{"type": "zombie_cam_giao", "row": 2, "speed": 19.0, "hp": 300}
+			]
+		},
+		{
+			"name": "Đợt Cuối - Đại Quân Issus & Song Tướng Chỉ Huy",
+			"is_final": true,
+			"banner": "ĐẠI QUÂN BA TƯ TỔNG CÔNG KÍCH!",
+			"delay_before": 12.5,
+			"spawn_interval": 3.0,
+			"zombies": [
+				{"type": "zombie_tuong_chi_huy", "row": 1, "lock_row": true, "speed": 15.8, "hp": 1320, "command_dmg_reduction": 0.25, "bodyguard_count": 2, "command_types": ["zombie_cam_giao", "zombie_ba_tu", "zombie_cuong_loan", "zombie_cuoi_voi", "zombie_cung_thu"], "command_count": 3},
+				{"type": "zombie_cuoi_voi", "row": 0, "speed": 14.0, "hp": 950},
+				{"type": "zombie_cam_giao", "row": 2, "speed": 19.5, "hp": 305},
+				{"type": "zombie_tuong_chi_huy", "row": 3, "lock_row": true, "speed": 15.8, "hp": 1320, "command_dmg_reduction": 0.25, "bodyguard_count": 2, "command_types": ["zombie_cam_giao", "zombie_ba_tu", "zombie_cuong_loan", "zombie_cuoi_voi", "zombie_cung_thu"], "command_count": 3},
+				{"type": "zombie_cuoi_voi", "row": 4, "speed": 14.0, "hp": 950},
+				{"type": "zombie_cuong_loan", "row": 1, "speed": 36.5, "hp": 135},
+				{"type": "zombie_cuong_loan", "row": 3, "speed": 36.5, "hp": 135},
+				{"type": "zombie_may_ban_da", "row": 2, "speed": 15.0, "hp": 320},
+				{"type": "zombie_cam_giao", "row": 0, "speed": 19.5, "hp": 305},
+				{"type": "zombie_ba_tu", "row": 2, "speed": 20.0, "hp": 280},
+				{"type": "zombie_cam_giao", "row": 4, "speed": 19.5, "hp": 305},
+				{"type": "zombie_cung_thu", "row": 1, "speed": 18.0, "hp": 200},
+				{"type": "zombie_cung_thu", "row": 3, "speed": 18.0, "hp": 200},
+				{"type": "zombie_cuong_loan", "row": 0, "speed": 36.5, "hp": 135},
+				{"type": "zombie_cuoi_voi", "row": 2, "speed": 14.0, "hp": 960}
+			]
+		}
+	]
+}

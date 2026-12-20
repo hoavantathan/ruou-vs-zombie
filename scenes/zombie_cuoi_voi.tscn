@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/zombie_cuoi_voi.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/zombie_cuoi_voi.png" id="2_sheet"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(78, 84)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.14, 0.09, 0.09, 0.88)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.95, 0.48, 0.16, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="ZombieCuoiVoi" type="Area2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_script")
+max_hp = 860
+move_speed = 13.5
+attack_damage = 65
+attack_interval = 1.25
+sprite_sheet = ExtResource("2_sheet")
+walk_fps = 4.6
+attack_fps = 5.4
+sprite_target_height = 138.0
+walk_tilt_degrees = 2.0
+walk_bob_height = 2.2
+multi_row_sheet = true
+is_heavy = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Visual" type="Node2D" parent="."]
+position = Vector2(0, 38)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual"]
+position = Vector2(0, -66)
+
+[node name="HpBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -38.0
+offset_top = -94.0
+offset_right = 38.0
+offset_bottom = -86.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+max_value = 860.0
+value = 860.0
+show_percentage = false

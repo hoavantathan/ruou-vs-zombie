@@ -1,0 +1,91 @@
+{
+	"chapter": 2,
+	"level": 4,
+	"title": "Phá Vỡ Vòng Liên Kết Ba Tư",
+	"subtitle": "Tướng Chỉ Huy mở rộng điều phối Chiến Binh Ba Tư, Cầm Giáo và Cuồng Loạn ở Đợt Cuối",
+	"is_tutorial": false,
+	"enable_upgrade": true,
+	"enable_formation_synergy": true,
+	"starting_ngu_coc": 155,
+	"startup_delay": 20.0,
+	"sky_drop_first_delay": 2.0,
+	"sky_drop_interval": 5.5,
+	"available_units": [
+		"chum_u_men",
+		"ruou_so_khai",
+		"lu_dat_nung",
+		"binh_thanh_loc",
+		"ruou_u_dat",
+		"que_hoi"
+	],
+	"feature_briefings": [],
+	"intro_dialogue": {
+		"enabled": true,
+		"speaker": "Alexander",
+		"text": "Zombie Tướng Chỉ Huy nay đã điều phối cả Chiến Binh Ba Tư, Cầm Giáo lẫn Zombie Cuồng Loạn! Hãy đặt Bình Thanh Lọc phá đội hình và giữ sẵn Bẫy Rượu Ủ Đất đón Voi Chiến!"
+	},
+	"waves": [
+		{
+			"name": "Đợt 1 - Đội Hình Phalanx",
+			"is_final": false,
+			"banner": "",
+			"delay_before": 0.0,
+			"spawn_interval": 9.0,
+			"zombies": [
+				{"type": "zombie_cam_giao", "row": 1, "speed": 17.5, "hp": 265},
+				{"type": "zombie_ba_tu", "row": 2, "speed": 18.0, "hp": 240},
+				{"type": "zombie_cam_giao", "row": 3, "speed": 17.5, "hp": 265},
+				{"type": "zombie_cuong_loan", "row": 2, "speed": 33.0, "hp": 115}
+			]
+		},
+		{
+			"name": "Đợt 2 - Phá Vỡ Trận Đồ",
+			"is_final": false,
+			"banner": "PHÁ VỠ TRẬN ĐỒ BA TƯ!",
+			"delay_before": 11.5,
+			"spawn_interval": 6.8,
+			"zombies": [
+				{"type": "zombie_cam_giao", "row": 0, "speed": 18.0, "hp": 265},
+				{"type": "zombie_ba_tu", "row": 1, "speed": 18.5, "hp": 245},
+				{"type": "zombie_cam_giao", "row": 2, "speed": 18.0, "hp": 265},
+				{"type": "zombie_cung_thu", "row": 3, "speed": 17.5, "hp": 175},
+				{"type": "zombie_cuong_loan", "row": 4, "speed": 33.5, "hp": 120},
+				{"type": "zombie_ba_tu", "row": 3, "speed": 18.5, "hp": 245}
+			]
+		},
+		{
+			"name": "Đợt 3 - Áp Sát Cánh Trái Phải",
+			"is_final": false,
+			"banner": "",
+			"delay_before": 11.0,
+			"spawn_interval": 6.0,
+			"zombies": [
+				{"type": "zombie_cam_giao", "row": 1, "speed": 18.0, "hp": 270},
+				{"type": "zombie_ba_tu", "row": 2, "speed": 18.5, "hp": 250},
+				{"type": "zombie_cuoi_voi", "row": 3, "speed": 13.0, "hp": 840},
+				{"type": "zombie_cuong_loan", "row": 0, "speed": 34.0, "hp": 120},
+				{"type": "zombie_cam_giao", "row": 4, "speed": 18.0, "hp": 270},
+				{"type": "zombie_cung_thu", "row": 1, "speed": 17.5, "hp": 180}
+			]
+		},
+		{
+			"name": "Đợt Cuối - Tướng Chỉ Huy Dàn Trận Tổng Hợp",
+			"is_final": true,
+			"banner": "TƯỚNG CHỈ HUY TẬP HỢP ĐỘI HÌNH!",
+			"delay_before": 12.0,
+			"spawn_interval": 3.4,
+			"zombies": [
+				{"type": "zombie_tuong_chi_huy", "row": 2, "lock_row": true, "speed": 15.2, "hp": 920, "command_dmg_reduction": 0.18, "bodyguard_count": 2, "command_types": ["zombie_ba_tu", "zombie_cam_giao", "zombie_cuong_loan"], "command_count": 2},
+				{"type": "zombie_cam_giao", "row": 1, "speed": 18.5, "hp": 275},
+				{"type": "zombie_cam_giao", "row": 3, "speed": 18.5, "hp": 275},
+				{"type": "zombie_ba_tu", "row": 0, "speed": 19.0, "hp": 255},
+				{"type": "zombie_ba_tu", "row": 4, "speed": 19.0, "hp": 255},
+				{"type": "zombie_cuong_loan", "row": 1, "speed": 34.5, "hp": 120},
+				{"type": "zombie_cuong_loan", "row": 3, "speed": 34.5, "hp": 120},
+				{"type": "zombie_cuoi_voi", "row": 2, "speed": 13.0, "hp": 860},
+				{"type": "zombie_cung_thu", "row": 0, "speed": 17.5, "hp": 180},
+				{"type": "zombie_cam_giao", "row": 4, "speed": 18.5, "hp": 275}
+			]
+		}
+	]
+}

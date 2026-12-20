@@ -67,6 +67,10 @@ func _update_ranged_attack_state(delta: float) -> void:
 
 
 func _has_unit_in_shoot_range() -> bool:
+	var effective_range: float = shoot_range
+	var env: Node = get_tree().get_first_node_in_group("env_controller")
+	if env != null and env.has_method("get_archer_range_multiplier"):
+		effective_range *= float(env.get_archer_range_multiplier())
 	var units: Array[Node] = get_tree().get_nodes_in_group("units")
 	for unit in units:
 		if not is_instance_valid(unit) or unit.is_dead:
@@ -74,6 +78,6 @@ func _has_unit_in_shoot_range() -> bool:
 		if unit.row != row:
 			continue
 		var dist_x: float = global_position.x - unit.global_position.x
-		if dist_x >= 42.0 and dist_x <= shoot_range:
+		if dist_x >= 42.0 and dist_x <= effective_range:
 			return true
 	return false

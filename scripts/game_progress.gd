@@ -6,14 +6,49 @@ const SAVE_PATH: String = "user://save_progress.cfg"
 const DATA_DIR: String = "res://data/"
 const ENCYCLOPEDIA_PATH: String = "res://data/encyclopedia.json"
 const CHAPTER_1_LEVEL_COUNT: int = 9
+const CHAPTER_2_LEVEL_COUNT: int = 9
+const CHAPTER_LEVEL_COUNTS: Dictionary = {
+	1: CHAPTER_1_LEVEL_COUNT,
+	2: CHAPTER_2_LEVEL_COUNT,
+}
 
 var current_chapter: int = 1
 var current_level: int = 1
 var unlocked_max_level: int = 1
 var completed_levels: Array[int] = []
+var unlocked_by_chapter: Dictionary = {1: 1, 2: 1}
+var completed_by_chapter: Dictionary = {1: [], 2: []}
 var discovered_entries: Array[String] = []
 var chapter_2_unlocked: bool = false
+var chapter_3_unlocked: bool = false
 var intro_seen: bool = false
+var story_seen_chapters: Array[int] = []
+
+const CHAPTER_1_UNIT_UNLOCKS: Dictionary = {
+	1: ["chum_u_men", "ruou_so_khai", "lu_dat_nung"],
+	2: ["binh_ruou_vo"],
+	6: ["gung_am", "que_hoi"],
+	7: ["binh_ruou_tran_men"],
+}
+
+const CHAPTER_2_UNIT_UNLOCKS: Dictionary = {
+	1: ["ruou_u_dat"],
+	3: ["binh_thanh_loc"],
+	6: ["ruou_le_nghi"],
+}
+
+const ALL_SELECTABLE_UNITS = [
+	"chum_u_men",
+	"ruou_so_khai",
+	"lu_dat_nung",
+	"binh_ruou_vo",
+	"gung_am",
+	"que_hoi",
+	"binh_ruou_tran_men",
+	"ruou_u_dat",
+	"binh_thanh_loc",
+	"ruou_le_nghi",
+]
 
 var _level_cache: Dictionary = {}
 var _encyclopedia_cache: Dictionary = {}
@@ -23,31 +58,57 @@ func _ready() -> void:
 	load_progress()
 
 
+func get_chapter_level_count(chapter: int) -> int:
+	return int(CHAPTER_LEVEL_COUNTS.get(chapter, CHAPTER_1_LEVEL_COUNT))
+
+
 func load_progress() -> void:
 	unlocked_max_level = 1
 	completed_levels = []
+	unlocked_by_chapter = {1: 1, 2: 1}
+	completed_by_chapter = {1: [], 2: []}
 	discovered_entries = []
 	chapter_2_unlocked = false
+	chapter_3_unlocked = false
 	intro_seen = false
+	story_seen_chapters = []
 
 	var cfg := ConfigFile.new()
 	var err: Error = cfg.load(SAVE_PATH)
 	if err != OK:
 		return
 
-	unlocked_max_level = clampi(
-		int(cfg.get_value("chapter_1", "unlocked_max_level", 1)),
-		1,
-		CHAPTER_1_LEVEL_COUNT
-	)
+	for ch in CHAPTER_LEVEL_COUNTS.keys():
+		var ch_num: int = int(ch)
+		var max_count: int = get_chapter_level_count(ch_num)
+		var section: String = "chapter_%d" % ch_num
+		var ch_unlocked: int = clampi(int(cfg.get_value(section, "unlocked_max_level", 1)), 1, max_count)
+		unlocked_by_chapter[ch_num] = ch_unlocked
+
+		var ch_completed: Array[int] = []
+		var raw_completed: Variant = cfg.get_value(section, "completed_levels", [])
+		if raw_completed is Array:
+			for item in raw_completed:
+				var lvl: int = int(item)
+				if lvl >= 1 and lvl <= max_count and not ch_completed.has(lvl):
+					ch_completed.append(lvl)
+		ch_completed.sort()
+		completed_by_chapter[ch_num] = ch_completed
+
+	unlocked_max_level = int(unlocked_by_chapter.get(1, 1))
+	completed_levels.assign(completed_by_chapter.get(1, []))
+
 	chapter_2_unlocked = bool(cfg.get_value("progress", "chapter_2_unlocked", false))
+	chapter_3_unlocked = bool(cfg.get_value("progress", "chapter_3_unlocked", false))
 	intro_seen = bool(cfg.get_value("ui", "intro_seen", false))
-	var raw_completed: Variant = cfg.get_value("chapter_1", "completed_levels", [])
-	if raw_completed is Array:
-		for item in raw_completed:
-			var lvl: int = int(item)
-			if lvl >= 1 and lvl <= CHAPTER_1_LEVEL_COUNT and not completed_levels.has(lvl):
-				completed_levels.append(lvl)
+
+	var raw_story_seen: Variant = cfg.get_value("story", "seen_chapters", [])
+	if raw_story_seen is Array:
+		for ch_item in raw_story_seen:
+			var ch_id: int = int(ch_item)
+			if ch_id >= 1 and not story_seen_chapters.has(ch_id):
+				story_seen_chapters.append(ch_id)
+
 	var raw_discovered: Variant = cfg.get_value("encyclopedia", "discovered_entries", [])
 	if raw_discovered is Array:
 		for entry_item in raw_discovered:
@@ -56,15 +117,22 @@ func load_progress() -> void:
 				discovered_entries.append(eid)
 	if completed_levels.has(CHAPTER_1_LEVEL_COUNT):
 		chapter_2_unlocked = true
+	if is_level_completed(CHAPTER_2_LEVEL_COUNT, 2):
+		chapter_3_unlocked = true
 
 
 func save_progress() -> void:
 	var cfg := ConfigFile.new()
-	cfg.set_value("chapter_1", "unlocked_max_level", unlocked_max_level)
-	cfg.set_value("chapter_1", "completed_levels", completed_levels)
+	for ch in CHAPTER_LEVEL_COUNTS.keys():
+		var ch_num: int = int(ch)
+		var section: String = "chapter_%d" % ch_num
+		cfg.set_value(section, "unlocked_max_level", int(unlocked_by_chapter.get(ch_num, 1)))
+		cfg.set_value(section, "completed_levels", completed_by_chapter.get(ch_num, []))
 	cfg.set_value("encyclopedia", "discovered_entries", discovered_entries)
 	cfg.set_value("progress", "chapter_2_unlocked", chapter_2_unlocked)
+	cfg.set_value("progress", "chapter_3_unlocked", chapter_3_unlocked)
 	cfg.set_value("ui", "intro_seen", intro_seen)
+	cfg.set_value("story", "seen_chapters", story_seen_chapters)
 	var err: Error = cfg.save(SAVE_PATH)
 	if err != OK:
 		push_warning("GameProgress: Không thể lưu tiến độ vào %s (err=%d)" % [SAVE_PATH, err])
@@ -73,13 +141,57 @@ func save_progress() -> void:
 func reset_progress() -> void:
 	unlocked_max_level = 1
 	completed_levels = []
+	unlocked_by_chapter = {1: 1, 2: 1}
+	completed_by_chapter = {1: [], 2: []}
 	discovered_entries = []
 	chapter_2_unlocked = false
+	chapter_3_unlocked = false
 	intro_seen = false
+	story_seen_chapters = []
 	current_chapter = 1
 	current_level = 1
 	save_progress()
 	progress_changed.emit()
+
+
+func is_chapter_story_seen(chapter: int) -> bool:
+	return story_seen_chapters.has(chapter)
+
+
+func mark_chapter_story_seen(chapter: int) -> void:
+	if chapter < 1 or story_seen_chapters.has(chapter):
+		return
+	story_seen_chapters.append(chapter)
+	save_progress()
+
+
+func get_unlocked_units_for_stage(chapter: int, level: int, stage_available: Array[String]) -> Array[String]:
+	var unlocked_set: Dictionary = {}
+	var ch1_max_level: int = CHAPTER_1_LEVEL_COUNT if chapter >= 2 else maxi(level, get_unlocked_max_level(1))
+	for req_lvl in CHAPTER_1_UNIT_UNLOCKS.keys():
+		if int(req_lvl) <= ch1_max_level:
+			for uid in CHAPTER_1_UNIT_UNLOCKS[req_lvl]:
+				unlocked_set[str(uid)] = true
+
+	if chapter >= 2:
+		var ch2_max_level: int = maxi(level, get_unlocked_max_level(2))
+		for req_lvl in CHAPTER_2_UNIT_UNLOCKS.keys():
+			if int(req_lvl) <= ch2_max_level:
+				for uid in CHAPTER_2_UNIT_UNLOCKS[req_lvl]:
+					unlocked_set[str(uid)] = true
+
+	for uid in stage_available:
+		if uid != "" and uid != "linh_sparta":
+			unlocked_set[uid] = true
+
+	var ordered: Array[String] = []
+	for uid in ALL_SELECTABLE_UNITS:
+		if unlocked_set.has(uid):
+			ordered.append(str(uid))
+	for uid in stage_available:
+		if uid != "" and uid != "linh_sparta" and not ordered.has(uid):
+			ordered.append(uid)
+	return ordered
 
 
 func mark_intro_seen() -> void:
@@ -116,43 +228,67 @@ func load_encyclopedia() -> Dictionary:
 func get_encyclopedia_entry(entry_id: String) -> Dictionary:
 	var dict: Dictionary = load_encyclopedia()
 	if dict.has(entry_id) and dict[entry_id] is Dictionary:
-		return (dict[entry_id] as Dictionary).duplicate(true)
+		var result: Dictionary = (dict[entry_id] as Dictionary).duplicate(true)
+		result["id"] = entry_id
+		return result
 	return {}
 
 
-func is_level_unlocked(level: int) -> bool:
-	return level >= 1 and level <= unlocked_max_level
+func get_unlocked_max_level(chapter: int = 1) -> int:
+	return int(unlocked_by_chapter.get(chapter, 1))
 
 
-func is_level_completed(level: int) -> bool:
-	return completed_levels.has(level)
+func is_level_unlocked(level: int, chapter: int = 1) -> bool:
+	return level >= 1 and level <= get_unlocked_max_level(chapter)
 
 
-func get_completed_count() -> int:
-	return completed_levels.size()
+func is_level_completed(level: int, chapter: int = 1) -> bool:
+	var arr: Variant = completed_by_chapter.get(chapter, [])
+	return arr is Array and (arr as Array).has(level)
+
+
+func get_completed_count(chapter: int = 1) -> int:
+	var arr: Variant = completed_by_chapter.get(chapter, [])
+	return (arr as Array).size() if arr is Array else 0
 
 
 func select_level(chapter: int, level: int) -> void:
-	current_chapter = maxi(1, chapter)
-	current_level = clampi(level, 1, CHAPTER_1_LEVEL_COUNT)
+	current_chapter = clampi(chapter, 1, 2)
+	current_level = clampi(level, 1, get_chapter_level_count(current_chapter))
 
 
 func has_next_level(chapter: int, level: int) -> bool:
-	if chapter == 1:
-		return level < CHAPTER_1_LEVEL_COUNT
-	return false
+	return level < get_chapter_level_count(chapter)
 
 
 func mark_level_completed(chapter: int, level: int) -> void:
-	if chapter != 1:
+	if not CHAPTER_LEVEL_COUNTS.has(chapter):
 		return
-	if level >= 1 and level <= CHAPTER_1_LEVEL_COUNT and not completed_levels.has(level):
-		completed_levels.append(level)
-		completed_levels.sort()
-	if level < CHAPTER_1_LEVEL_COUNT:
-		unlocked_max_level = maxi(unlocked_max_level, level + 1)
-	else:
+	var max_count: int = get_chapter_level_count(chapter)
+	var ch_completed: Array[int] = []
+	var raw_arr: Variant = completed_by_chapter.get(chapter, [])
+	if raw_arr is Array:
+		for item in raw_arr:
+			var v: int = int(item)
+			if not ch_completed.has(v):
+				ch_completed.append(v)
+	if level >= 1 and level <= max_count and not ch_completed.has(level):
+		ch_completed.append(level)
+		ch_completed.sort()
+	completed_by_chapter[chapter] = ch_completed
+
+	var cur_unlocked: int = int(unlocked_by_chapter.get(chapter, 1))
+	if level < max_count:
+		unlocked_by_chapter[chapter] = maxi(cur_unlocked, level + 1)
+	elif chapter == 1:
 		chapter_2_unlocked = true
+	elif chapter == 2:
+		chapter_3_unlocked = true
+
+	if chapter == 1:
+		unlocked_max_level = int(unlocked_by_chapter.get(1, 1))
+		completed_levels.assign(ch_completed)
+
 	save_progress()
 	progress_changed.emit()
 
@@ -187,8 +323,8 @@ func _build_fallback_level(chapter: int, level: int) -> Dictionary:
 		"level": level,
 		"title": "Chương %d - Màn %d" % [chapter, level],
 		"subtitle": "Bảo vệ sân đình khỏi Zombie Cổ Đại",
-		"is_tutorial": level == 1,
-		"starting_ngu_coc": 0 if level == 1 else 100,
+		"is_tutorial": chapter == 1 and level == 1,
+		"starting_ngu_coc": 0 if (chapter == 1 and level == 1) else 100,
 		"sky_drop_first_delay": 3.5,
 		"sky_drop_interval": 6.0,
 		"available_units": ["chum_u_men", "ruou_so_khai", "lu_dat_nung"],

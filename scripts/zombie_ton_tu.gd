@@ -1,4 +1,5 @@
 extends ZombieCoDai
+class_name ZombieTonTu
 
 signal boss_hp_changed(current_hp: int, max_hp: int)
 signal boss_skill_bat_quai(boss_row: int, boss_pos: Vector2, is_milestone: bool)

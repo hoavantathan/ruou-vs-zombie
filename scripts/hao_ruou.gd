@@ -20,7 +20,11 @@ func setup(lane_row: int, world_pos: Vector2, life_seconds: float = 20.0) -> voi
 
 
 func _physics_process(delta: float) -> void:
-	_elapsed += delta
+	var decay_rate: float = 1.0
+	var env: Node = get_tree().get_first_node_in_group("env_controller")
+	if env != null and env.has_method("get_puddle_decay_rate"):
+		decay_rate = float(env.get_puddle_decay_rate())
+	_elapsed += delta * decay_rate
 	_pulse_time += delta * 3.5
 	_tick_timer -= delta
 

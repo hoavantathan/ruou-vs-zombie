@@ -31,11 +31,11 @@ func get_upgrade_cost() -> int:
 
 
 func get_upgrade_title() -> String:
-	return "Nâng cấp Chum Ủ Men (Bậc 2)"
+	return LocaleManager.t("ui.upgrade.chum_title")
 
 
 func get_upgrade_desc() -> String:
-	return "Sinh Ngũ Cốc nhanh gấp đôi!"
+	return LocaleManager.t("ui.upgrade.chum_desc")
 
 
 func apply_upgrade() -> bool:

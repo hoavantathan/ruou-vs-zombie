@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/unit_linh_sparta.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/linh_sparta.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(64, 76)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.14, 0.1, 0.08, 0.88)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.95, 0.78, 0.24, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="UnitLinhSparta" type="Area2D"]
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_script")
+max_hp = 680
+cost = 75
+cooldown_time = 10.0
+display_name = "Lính Spartan"
+sprite_target_height = 96.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual"]
+position = Vector2(0, -6)
+texture = ExtResource("2_tex")
+
+[node name="HpBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -30.0
+offset_top = -56.0
+offset_right = 30.0
+offset_bottom = -49.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+max_value = 680.0
+value = 680.0
+show_percentage = false

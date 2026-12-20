@@ -1,0 +1,151 @@
+{
+	"chapter": 2,
+	"level": 9,
+	"title": "Trận Quyết Chiến Gaugamela — Vua Darius III",
+	"subtitle": "Đại chiến 6 đợt chuyển pha động (Ban Ngày → Hoàng Hôn Mưa Giông → Đêm Tối Bão Táp): Vua Darius III (8500 HP) xuất trận ngay từ Đợt 1!",
+	"background": "res://assets/sprites/bg_chuong_2.png",
+	"river_cols": [],
+	"weather": "dynamic_gaugamela",
+	"stage_tactic": "gaugamela_dynamic",
+	"is_tutorial": false,
+	"enable_upgrade": true,
+	"enable_formation_synergy": true,
+	"starting_ngu_coc": 250,
+	"startup_delay": 22.0,
+	"sky_drop_first_delay": 1.8,
+	"sky_drop_interval": 4.8,
+	"available_units": [
+		"chum_u_men",
+		"ruou_so_khai",
+		"lu_dat_nung",
+		"binh_thanh_loc",
+		"ruou_u_dat",
+		"ruou_le_nghi"
+	],
+	"feature_briefings": [],
+	"intro_dialogue": {
+		"enabled": true,
+		"speaker": "Alexander",
+		"text": "Hôm nay là Trận Quyết Chiến Gaugamela! Trận đánh sẽ kéo dài từ ban ngày nắng ráo, chuyển sang hoàng hôn mưa giông rồi bùng nổ trong đêm tối bão táp — Vua Darius III (8500 HP) thân chinh ra trận ngay từ Đợt 1, hãy giữ vững sự tỉnh táo đến phút cuối!"
+	},
+	"waves": [
+		{
+			"name": "Đợt 1 - Vua Darius III Thân Chinh Giám Trận",
+			"is_final": false,
+			"banner": "VUA DARIUS III THÂN CHINH GIÁM TRẬN!",
+			"delay_before": 0.0,
+			"spawn_interval": 8.5,
+			"zombies": [
+				{"type": "vua_darius", "row": 2, "lock_row": true, "speed": 11.5, "hp": 8500, "supreme_commander": true, "hold_x": 940.0},
+				{"type": "zombie_cam_giao", "row": 1, "speed": 18.0, "hp": 285},
+				{"type": "zombie_ba_tu", "row": 3, "speed": 18.0, "hp": 265},
+				{"type": "zombie_cam_giao", "row": 0, "speed": 18.0, "hp": 285},
+				{"type": "zombie_ba_tu", "row": 4, "speed": 18.5, "hp": 265},
+				{"type": "zombie_cuong_loan", "row": 2, "speed": 34.5, "hp": 130}
+			]
+		},
+		{
+			"name": "Đợt 2 - Lệnh Triệu Hồi Tướng Chỉ Huy & Phalanx",
+			"is_final": false,
+			"banner": "ĐỢT PHẢN CÔNG MACEDONIA!",
+			"delay_before": 16.0,
+			"spawn_interval": 6.6,
+			"zombies": [
+				{"type": "zombie_cam_giao", "row": 0, "speed": 18.5, "hp": 290},
+				{"type": "zombie_ba_tu", "row": 1, "speed": 18.5, "hp": 270},
+				{"type": "zombie_cam_giao", "row": 2, "speed": 18.5, "hp": 290},
+				{"type": "zombie_cuoi_voi", "row": 1, "speed": 13.5, "hp": 940},
+				{"type": "zombie_cuong_loan", "row": 3, "speed": 35.0, "hp": 135},
+				{"type": "zombie_cung_thu", "row": 4, "speed": 18.0, "hp": 200},
+				{"type": "zombie_ba_tu", "row": 3, "speed": 19.0, "hp": 270},
+				{"type": "zombie_cam_giao", "row": 4, "speed": 18.5, "hp": 295}
+			]
+		},
+		{
+			"name": "Đợt 3 - Hoàng Hôn Mưa Giông & Chiến Tượng",
+			"is_final": false,
+			"banner": "HOÀNG HÔN MƯA GIÔNG — VOI CHIẾN CÀN QUÉT!",
+			"delay_before": 16.0,
+			"spawn_interval": 5.8,
+			"zombies": [
+				{"type": "zombie_cuoi_voi", "row": 0, "speed": 13.8, "hp": 950},
+				{"type": "zombie_cam_giao", "row": 1, "speed": 19.0, "hp": 300},
+				{"type": "zombie_cuoi_voi", "row": 3, "speed": 13.8, "hp": 950},
+				{"type": "zombie_cuong_loan", "row": 2, "speed": 35.5, "hp": 135},
+				{"type": "zombie_may_ban_da", "row": 4, "speed": 15.0, "hp": 325},
+				{"type": "zombie_cam_giao", "row": 2, "speed": 19.0, "hp": 300},
+				{"type": "zombie_cuong_loan", "row": 0, "speed": 35.5, "hp": 135},
+				{"type": "zombie_cung_thu", "row": 3, "speed": 18.0, "hp": 200},
+				{"type": "zombie_ba_tu", "row": 4, "speed": 19.0, "hp": 275}
+			]
+		},
+		{
+			"name": "Đợt 4 - Cơn Sóng Cuồng Loạn & Pháo Thạch",
+			"is_final": false,
+			"banner": "CƠN SÓNG CUỒNG LOẠN!",
+			"delay_before": 16.0,
+			"spawn_interval": 4.9,
+			"zombies": [
+				{"type": "zombie_cuong_loan", "row": 0, "speed": 36.0, "hp": 135},
+				{"type": "zombie_cuong_loan", "row": 1, "speed": 36.0, "hp": 135},
+				{"type": "zombie_cam_giao", "row": 2, "speed": 19.5, "hp": 305},
+				{"type": "zombie_cuong_loan", "row": 3, "speed": 36.0, "hp": 135},
+				{"type": "zombie_cuong_loan", "row": 4, "speed": 36.0, "hp": 135},
+				{"type": "zombie_cuoi_voi", "row": 2, "speed": 14.0, "hp": 960},
+				{"type": "zombie_may_ban_da", "row": 0, "speed": 15.0, "hp": 330},
+				{"type": "zombie_ba_tu", "row": 1, "speed": 19.5, "hp": 285},
+				{"type": "zombie_cam_giao", "row": 3, "speed": 19.5, "hp": 305},
+				{"type": "zombie_cung_thu", "row": 4, "speed": 18.0, "hp": 205}
+			]
+		},
+		{
+			"name": "Đợt 5 - Đêm Tối Bão Táp — Phá Vỡ Trận Đồ Hoàng Gia",
+			"is_final": false,
+			"banner": "ĐÊM TỐI BÃO TÁP — PHÁ VỠ TRẬN ĐỒ HOÀNG GIA!",
+			"delay_before": 16.0,
+			"spawn_interval": 4.1,
+			"zombies": [
+				{"type": "zombie_cuoi_voi", "row": 1, "speed": 14.0, "hp": 970},
+				{"type": "zombie_cam_giao", "row": 0, "speed": 19.5, "hp": 310},
+				{"type": "zombie_cuoi_voi", "row": 4, "speed": 14.0, "hp": 970},
+				{"type": "zombie_cuong_loan", "row": 2, "speed": 36.5, "hp": 140},
+				{"type": "zombie_ba_tu", "row": 3, "speed": 20.0, "hp": 290},
+				{"type": "zombie_may_ban_da", "row": 1, "speed": 15.0, "hp": 335},
+				{"type": "zombie_cam_giao", "row": 2, "speed": 19.5, "hp": 310},
+				{"type": "zombie_cung_thu", "row": 0, "speed": 18.5, "hp": 210},
+				{"type": "zombie_cuong_loan", "row": 3, "speed": 36.5, "hp": 140},
+				{"type": "zombie_cam_giao", "row": 4, "speed": 19.5, "hp": 310},
+				{"type": "zombie_ba_tu", "row": 1, "speed": 20.0, "hp": 290}
+			]
+		},
+		{
+			"name": "Đợt Cuối - Trận Quyết Chiến Gaugamela Tổng Lực",
+			"is_final": true,
+			"banner": "TRẬN QUYẾT CHIẾN GAUGAMELA — VUA DARIUS III XUẤT TRẬN!",
+			"delay_before": 17.0,
+			"spawn_interval": 2.9,
+			"zombies": [
+				{"type": "zombie_tuong_chi_huy", "row": 1, "lock_row": true, "speed": 15.8, "hp": 1360, "command_dmg_reduction": 0.25, "bodyguard_count": 2, "command_types": ["zombie_cam_giao", "zombie_ba_tu", "zombie_cuong_loan", "zombie_cuoi_voi"], "command_count": 3},
+				{"type": "zombie_tuong_chi_huy", "row": 3, "lock_row": true, "speed": 15.8, "hp": 1360, "command_dmg_reduction": 0.25, "bodyguard_count": 2, "command_types": ["zombie_cam_giao", "zombie_ba_tu", "zombie_cuong_loan", "zombie_cuoi_voi"], "command_count": 3},
+				{"type": "zombie_cuoi_voi", "row": 0, "speed": 14.0, "hp": 980},
+				{"type": "zombie_cuoi_voi", "row": 4, "speed": 14.0, "hp": 980},
+				{"type": "zombie_cam_giao", "row": 0, "speed": 20.0, "hp": 315},
+				{"type": "zombie_cam_giao", "row": 2, "speed": 20.0, "hp": 315},
+				{"type": "zombie_cam_giao", "row": 4, "speed": 20.0, "hp": 315},
+				{"type": "zombie_cuong_loan", "row": 1, "speed": 37.0, "hp": 140},
+				{"type": "zombie_cuong_loan", "row": 3, "speed": 37.0, "hp": 140},
+				{"type": "zombie_ba_tu", "row": 1, "speed": 20.0, "hp": 295},
+				{"type": "zombie_ba_tu", "row": 3, "speed": 20.0, "hp": 295},
+				{"type": "zombie_cung_thu", "row": 0, "speed": 18.5, "hp": 210},
+				{"type": "zombie_cung_thu", "row": 4, "speed": 18.5, "hp": 210},
+				{"type": "zombie_cuoi_voi", "row": 2, "speed": 14.0, "hp": 980},
+				{"type": "zombie_cuong_loan", "row": 0, "speed": 37.0, "hp": 140},
+				{"type": "zombie_cuong_loan", "row": 2, "speed": 37.0, "hp": 140},
+				{"type": "zombie_cuong_loan", "row": 4, "speed": 37.0, "hp": 140},
+				{"type": "zombie_may_ban_da", "row": 2, "speed": 15.0, "hp": 340},
+				{"type": "zombie_cam_giao", "row": 1, "speed": 20.0, "hp": 315},
+				{"type": "zombie_cam_giao", "row": 3, "speed": 20.0, "hp": 315}
+			]
+		}
+	]
+}

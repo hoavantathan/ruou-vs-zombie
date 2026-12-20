@@ -1,0 +1,58 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/zombie_tuong_chi_huy.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/zombie_tuong_chi_huy.png" id="2_sheet"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(60, 80)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.16, 0.06, 0.06, 0.92)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.95, 0.28, 0.22, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="ZombieTuongChiHuy" type="Area2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_script")
+max_hp = 540
+move_speed = 15.5
+attack_damage = 36
+attack_interval = 1.0
+sprite_sheet = ExtResource("2_sheet")
+walk_fps = 5.2
+attack_fps = 6.2
+sprite_target_height = 124.0
+formation_synergy_enabled = true
+multi_row_sheet = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Visual" type="Node2D" parent="."]
+position = Vector2(0, 38)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual"]
+position = Vector2(0, -60)
+
+[node name="HpBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -32.0
+offset_top = -82.0
+offset_right = 32.0
+offset_bottom = -74.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+max_value = 540.0
+value = 540.0
+show_percentage = false

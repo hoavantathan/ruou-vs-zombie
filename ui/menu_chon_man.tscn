@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://ui/menu_chon_man.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/bg_chuong_1.png" id="2_bg"]
+[ext_resource type="PackedScene" path="res://ui/story_intro_overlay.tscn" id="3_story"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.14, 0.1, 0.07, 0.9)
@@ -154,7 +155,7 @@ theme_override_font_sizes/font_size = 14
 text = "Chọn màn chơi từ Màn 1 đến Màn 9 để bảo vệ sân đình và đánh bại Đại Tướng Tôn Tử"
 
 [node name="BtnIntro" type="Button" parent="MainFrame/Margin/VBox/HeaderRow"]
-custom_minimum_size = Vector2(124, 46)
+custom_minimum_size = Vector2(114, 46)
 layout_mode = 2
 size_flags_vertical = 4
 tooltip_text = "Xem giới thiệu & ý nghĩa trò chơi"
@@ -166,6 +167,20 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
 text = "Giới thiệu"
+
+[node name="BtnLang" type="Button" parent="MainFrame/Margin/VBox/HeaderRow"]
+custom_minimum_size = Vector2(104, 46)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Chuyển đổi ngôn ngữ Tiếng Việt / English"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.84, 0.96, 0.76, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "[VI] / EN"
 
 [node name="BtnMute" type="Button" parent="MainFrame/Margin/VBox/HeaderRow"]
 custom_minimum_size = Vector2(108, 46)
@@ -181,12 +196,136 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
 text = "Âm: BẬT"
 
+[node name="ChapterRow" type="HBoxContainer" parent="MainFrame/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnChapter1" type="Button" parent="MainFrame/Margin/VBox/ChapterRow"]
+custom_minimum_size = Vector2(212, 38)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.62, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Chương 1: Trung Hoa Cổ Đại (9 màn)"
+
+[node name="BtnChapter2" type="Button" parent="MainFrame/Margin/VBox/ChapterRow"]
+custom_minimum_size = Vector2(218, 38)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.84, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Chương 2: Hy Lạp Cổ Đại (Mới)"
+
+[node name="BtnChapter3" type="Button" parent="MainFrame/Margin/VBox/ChapterRow"]
+custom_minimum_size = Vector2(226, 38)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.56, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Chương 3: Ai Cập (Pack)"
+
+[node name="BtnChapterStory" type="Button" parent="MainFrame/Margin/VBox/ChapterRow"]
+custom_minimum_size = Vector2(108, 38)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Cốt truyện"
+
+[node name="ChapterNoteLabel" type="Label" parent="MainFrame/Margin/VBox/ChapterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.88, 0.84, 0.72, 0.92)
+theme_override_font_sizes/font_size = 13
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 3
+
 [node name="LevelGrid" type="GridContainer" parent="MainFrame/Margin/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 14
 columns = 3
+
+[node name="Chapter3Panel" type="PanelContainer" parent="MainFrame/Margin/VBox"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_quote")
+
+[node name="Margin" type="MarginContainer" parent="MainFrame/Margin/VBox/Chapter3Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 28
+
+[node name="VBox" type="VBoxContainer" parent="MainFrame/Margin/VBox/Chapter3Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Ch3HeaderLabel" type="Label" parent="MainFrame/Margin/VBox/Chapter3Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_font_sizes/font_size = 24
+text = "CHƯƠNG 3: AI CẬP HẬU ALEXANDER — PHÁP SƯ IMHOTEP"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Ch3SummaryLabel" type="Label" parent="MainFrame/Margin/VBox/Chapter3Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 15
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Ch3StatusLabel" type="Label" parent="MainFrame/Margin/VBox/Chapter3Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.94, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Ch3ProgressBar" type="ProgressBar" parent="MainFrame/Margin/VBox/Chapter3Panel/Margin/VBox"]
+visible = false
+custom_minimum_size = Vector2(420, 18)
+layout_mode = 2
+size_flags_horizontal = 4
+max_value = 100.0
+
+[node name="BtnEnterCh3" type="Button" parent="MainFrame/Margin/VBox/Chapter3Panel/Margin/VBox"]
+custom_minimum_size = Vector2(280, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.88, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_start_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_start_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_start_btn_hover")
+text = "Nạp gói & Vào Chương 3"
 
 [node name="FooterRow" type="HBoxContainer" parent="MainFrame/Margin/VBox"]
 layout_mode = 2
@@ -248,13 +387,38 @@ theme_override_constants/margin_bottom = 22
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="BadgeLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox"]
+[node name="IntroHeaderRow" type="HBoxContainer" parent="IntroOverlay/IntroBox/Margin/VBox"]
 layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LeftSpacer" type="Control" parent="IntroOverlay/IntroBox/Margin/VBox/IntroHeaderRow"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BadgeLabel" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox/IntroHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.62, 0.94, 0.58, 1)
 theme_override_font_sizes/font_size = 13
 text = "★  LỜI MỞ ĐẦU & Ý NGHĨA TRÒ CHƠI  ★"
 horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="BtnIntroLang" type="Button" parent="IntroOverlay/IntroBox/Margin/VBox/IntroHeaderRow"]
+custom_minimum_size = Vector2(96, 30)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Chuyển đổi ngôn ngữ Tiếng Việt / English"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.84, 0.96, 0.76, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "[VI] / EN"
 
 [node name="IntroTitle" type="Label" parent="IntroOverlay/IntroBox/Margin/VBox"]
 layout_mode = 2
@@ -399,3 +563,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_start_btn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_start_btn_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_start_btn_hover")
 text = "Tiếp tục / Bắt đầu"
+
+[node name="StoryIntroOverlay" parent="." instance=ExtResource("3_story")]
+layout_mode = 1

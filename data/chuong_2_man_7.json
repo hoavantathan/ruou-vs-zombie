@@ -1,0 +1,102 @@
+{
+	"chapter": 2,
+	"level": 7,
+	"title": "Mưa Giông Sông Granicus",
+	"subtitle": "Mưa Giông Tầm Tã trên Sông: Giảm 20% tầm bắn Cung Thủ, nước mưa làm loãng bẫy để lâu — Địch khép chặt Phalanx Giáo áp sát bờ",
+	"background": "res://assets/sprites/bg_chuong_2_song.png",
+	"river_cols": [5, 6],
+	"weather": "rain_storm",
+	"stage_tactic": "storm_phalanx",
+	"is_tutorial": false,
+	"enable_upgrade": true,
+	"enable_formation_synergy": true,
+	"starting_ngu_coc": 175,
+	"startup_delay": 21.0,
+	"sky_drop_first_delay": 2.0,
+	"sky_drop_interval": 5.2,
+	"available_units": [
+		"chum_u_men",
+		"ruou_so_khai",
+		"lu_dat_nung",
+		"binh_thanh_loc",
+		"ruou_u_dat",
+		"ruou_le_nghi"
+	],
+	"feature_briefings": [],
+	"intro_dialogue": {
+		"enabled": true,
+		"speaker": "Alexander",
+		"text": "Mưa giông sấm chớp trút xuống sông Granicus! Trời mưa làm giảm 20% tầm bắn Cung Thủ nhưng cũng làm loãng bẫy rượu chôn quá lâu — hãy đặt Bẫy Rượu Ủ Đất đúng nhịp khi Voi Chiến và Phalanx Giáo áp sát bờ sông!"
+	},
+	"waves": [
+		{
+			"name": "Đợt 1 - Bờ Sông Thử Lửa",
+			"is_final": false,
+			"banner": "",
+			"delay_before": 0.0,
+			"spawn_interval": 8.6,
+			"zombies": [
+				{"type": "zombie_cam_giao", "row": 2, "speed": 18.5, "hp": 280},
+				{"type": "zombie_cuong_loan", "row": 0, "speed": 34.5, "hp": 125},
+				{"type": "zombie_ba_tu", "row": 4, "speed": 18.5, "hp": 255},
+				{"type": "zombie_cung_thu", "row": 1, "speed": 18.0, "hp": 185},
+				{"type": "zombie_cuoi_voi", "row": 3, "speed": 13.5, "hp": 880}
+			]
+		},
+		{
+			"name": "Đợt 2 - Vượt Sông Granicus",
+			"is_final": false,
+			"banner": "VƯỢT SÔNG GRANICUS — TỔNG TIẾN CÔNG!",
+			"delay_before": 11.5,
+			"spawn_interval": 6.2,
+			"zombies": [
+				{"type": "zombie_cam_giao", "row": 1, "speed": 18.5, "hp": 285},
+				{"type": "zombie_ba_tu", "row": 2, "speed": 19.0, "hp": 260},
+				{"type": "zombie_cuong_loan", "row": 3, "speed": 35.0, "hp": 125},
+				{"type": "zombie_cuoi_voi", "row": 0, "speed": 13.5, "hp": 900},
+				{"type": "zombie_cung_thu", "row": 4, "speed": 18.0, "hp": 190},
+				{"type": "zombie_cuong_loan", "row": 1, "speed": 35.0, "hp": 125},
+				{"type": "zombie_cam_giao", "row": 3, "speed": 18.5, "hp": 285}
+			]
+		},
+		{
+			"name": "Đợt 3 - Cơn Sóng Cuồng Loạn",
+			"is_final": false,
+			"banner": "CƠN SÓNG CUỒNG LOẠN!",
+			"delay_before": 11.0,
+			"spawn_interval": 5.4,
+			"zombies": [
+				{"type": "zombie_cuong_loan", "row": 0, "speed": 35.5, "hp": 130},
+				{"type": "zombie_cuong_loan", "row": 2, "speed": 35.5, "hp": 130},
+				{"type": "zombie_cuong_loan", "row": 4, "speed": 35.5, "hp": 130},
+				{"type": "zombie_cam_giao", "row": 1, "speed": 19.0, "hp": 290},
+				{"type": "zombie_cam_giao", "row": 3, "speed": 19.0, "hp": 290},
+				{"type": "zombie_cuoi_voi", "row": 2, "speed": 13.5, "hp": 900},
+				{"type": "zombie_cung_thu", "row": 0, "speed": 18.0, "hp": 190},
+				{"type": "zombie_ba_tu", "row": 4, "speed": 19.0, "hp": 265}
+			]
+		},
+		{
+			"name": "Đợt Cuối - Song Tướng Chỉ Huy Granicus",
+			"is_final": true,
+			"banner": "TƯỚNG CHỈ HUY TẬP HỢP ĐỘI HÌNH!",
+			"delay_before": 12.5,
+			"spawn_interval": 3.1,
+			"zombies": [
+				{"type": "zombie_tuong_chi_huy", "row": 1, "lock_row": true, "speed": 15.5, "hp": 1200, "command_dmg_reduction": 0.22, "bodyguard_count": 2, "command_types": ["zombie_cam_giao", "zombie_ba_tu", "zombie_cuong_loan", "zombie_cuoi_voi"], "command_count": 3},
+				{"type": "zombie_cuoi_voi", "row": 2, "speed": 13.8, "hp": 920},
+				{"type": "zombie_cam_giao", "row": 0, "speed": 19.0, "hp": 295},
+				{"type": "zombie_tuong_chi_huy", "row": 3, "lock_row": true, "speed": 15.5, "hp": 1200, "command_dmg_reduction": 0.22, "bodyguard_count": 2, "command_types": ["zombie_cam_giao", "zombie_ba_tu", "zombie_cuong_loan", "zombie_cuoi_voi"], "command_count": 3},
+				{"type": "zombie_ba_tu", "row": 4, "speed": 19.5, "hp": 270},
+				{"type": "zombie_cuong_loan", "row": 0, "speed": 36.0, "hp": 130},
+				{"type": "zombie_cuong_loan", "row": 2, "speed": 36.0, "hp": 130},
+				{"type": "zombie_cuong_loan", "row": 4, "speed": 36.0, "hp": 130},
+				{"type": "zombie_cung_thu", "row": 1, "speed": 18.0, "hp": 195},
+				{"type": "zombie_cung_thu", "row": 3, "speed": 18.0, "hp": 195},
+				{"type": "zombie_cuoi_voi", "row": 1, "speed": 13.8, "hp": 920},
+				{"type": "zombie_cam_giao", "row": 2, "speed": 19.0, "hp": 295},
+				{"type": "zombie_ba_tu", "row": 3, "speed": 19.5, "hp": 270}
+			]
+		}
+	]
+}

@@ -3,6 +3,7 @@ extends Control
 signal all_closed
 
 var _queue: Array[Dictionary] = []
+var _current_payload: Dictionary = {}
 var _is_showing: bool = false
 var _has_spot: bool = false
 var _spot_pos: Vector2 = Vector2.ZERO
@@ -24,11 +25,20 @@ func _ready() -> void:
 	visible = false
 	confirm_button.pressed.connect(_on_confirm_pressed)
 	spot_layer.draw.connect(_on_spot_layer_draw)
+	if LocaleManager != null:
+		LocaleManager.language_changed.connect(_on_language_changed)
 
 
 func _exit_tree() -> void:
 	if _is_showing and AudioManager != null:
 		AudioManager.set_bgm_ducked(false)
+	if LocaleManager != null and LocaleManager.language_changed.is_connected(_on_language_changed):
+		LocaleManager.language_changed.disconnect(_on_language_changed)
+
+
+func _on_language_changed(_new_lang: String) -> void:
+	if _is_showing and not _current_payload.is_empty():
+		_render_payload(_current_payload)
 
 
 func _process(delta: float) -> void:
@@ -87,26 +97,13 @@ func _show_next() -> void:
 		return
 
 	var payload: Dictionary = _queue.pop_front()
+	_current_payload = payload
 	var entry: Dictionary = payload.get("entry", {})
 	_has_spot = bool(payload.get("has_spot", false))
 	_spot_pos = payload.get("spot_pos", Vector2.ZERO)
 	_pulse_time = 0.0
 
-	var cat: String = str(entry.get("category", "Khám phá mới"))
-	var cat_type: String = str(entry.get("category_type", "unit"))
-	if cat_type == "enemy" or cat_type == "boss":
-		category_label.text = "⚠  %s  ⚠" % cat.to_upper()
-		category_label.add_theme_color_override("font_color", Color(1.0, 0.42, 0.34, 1.0))
-	else:
-		category_label.text = "★  %s  ★" % cat.to_upper()
-		category_label.add_theme_color_override("font_color", Color(0.56, 0.96, 0.58, 1.0))
-
-	title_label.text = str(entry.get("name", ""))
-	desc_label.text = str(entry.get("description", ""))
-	var tip_text: String = str(entry.get("tip", ""))
-	tip_label.text = tip_text
-	tip_label.visible = tip_text != ""
-
+	_render_payload(payload)
 	artwork_rect.texture = _load_entry_texture(entry)
 
 	if not _is_showing:
@@ -117,10 +114,6 @@ func _show_next() -> void:
 		if AudioManager != null:
 			AudioManager.set_bgm_ducked(true)
 
-	var final_btn_text: String = str(payload.get("confirm_text", ""))
-	if final_btn_text == "":
-		final_btn_text = "Đã hiểu / Tiếp tục"
-	confirm_button.text = final_btn_text if _queue.is_empty() else "Tiếp theo (%d còn lại)" % _queue.size()
 	spot_layer.queue_redraw()
 
 	# Hiệu ứng bật thẻ bài mượt mà (Tween tuân theo pause_mode của node khi tạo với set_pause_mode)
@@ -133,13 +126,57 @@ func _show_next() -> void:
 	tween.tween_property(card_panel, "modulate:a", 1.0, 0.18)
 
 
+func _render_payload(payload: Dictionary) -> void:
+	var entry: Dictionary = payload.get("entry", {})
+	var entry_id: String = str(entry.get("id", ""))
+	var base_key: String = ""
+	if entry_id != "":
+		if LocaleManager.has_key("ch2.encyclopedia.%s.name" % entry_id):
+			base_key = "ch2.encyclopedia.%s" % entry_id
+		elif LocaleManager.has_key("ch1.encyclopedia.%s.name" % entry_id):
+			base_key = "ch1.encyclopedia.%s" % entry_id
+
+	var default_cat: String = str(entry.get("category", LocaleManager.t("ui.discovery.default_category")))
+	var cat: String = LocaleManager.t_or("%s.category" % base_key, default_cat) if base_key != "" else default_cat
+	var cat_type: String = str(entry.get("category_type", "unit"))
+	if cat_type == "enemy" or cat_type == "boss":
+		category_label.text = "⚠  %s  ⚠" % cat.to_upper()
+		category_label.add_theme_color_override("font_color", Color(1.0, 0.42, 0.34, 1.0))
+	else:
+		category_label.text = "★  %s  ★" % cat.to_upper()
+		category_label.add_theme_color_override("font_color", Color(0.56, 0.96, 0.58, 1.0))
+
+	title_label.text = LocaleManager.t_or("%s.name" % base_key, str(entry.get("name", ""))) if base_key != "" else str(entry.get("name", ""))
+	desc_label.text = LocaleManager.t_or("%s.description" % base_key, str(entry.get("description", ""))) if base_key != "" else str(entry.get("description", ""))
+	var tip_text: String = LocaleManager.t_or("%s.tip" % base_key, str(entry.get("tip", ""))) if base_key != "" else str(entry.get("tip", ""))
+	tip_label.text = tip_text
+	tip_label.visible = tip_text != ""
+
+	var confirm_key_or_text: String = str(payload.get("confirm_text", ""))
+	var final_btn_text: String = LocaleManager.t("ui.discovery.confirm_continue")
+	if confirm_key_or_text != "":
+		final_btn_text = LocaleManager.t(confirm_key_or_text) if LocaleManager.has_key(confirm_key_or_text) else confirm_key_or_text
+	confirm_button.text = final_btn_text if _queue.is_empty() else LocaleManager.t("ui.discovery.next_remaining", {"count": _queue.size()})
+
+
 func _load_entry_texture(entry: Dictionary) -> Texture2D:
+	var entry_id: String = str(entry.get("id", ""))
+	if entry_id == "co_sao_macedonia":
+		return SpriteUtils.get_macedonia_emblem_texture(160)
+	if entry_id == "binh_mat_ong_hy_lap":
+		return SpriteUtils.get_honey_amphora_texture(160)
 	var sprite_path: String = str(entry.get("sprite", ""))
 	if sprite_path == "" or not ResourceLoader.exists(sprite_path):
 		return null
 	var tex: Texture2D = ResourceLoader.load(sprite_path) as Texture2D
 	if tex == null:
 		return null
+	var is_multi_row: bool = bool(entry.get("is_multi_row", false))
+	if is_multi_row:
+		var anims: Dictionary = SpriteUtils.extract_multi_row_animations(tex, ["walk", "attack", "hurt", "death"], 240)
+		var walk_frames: Variant = anims.get("walk", [])
+		if walk_frames is Array and not (walk_frames as Array).is_empty():
+			return (walk_frames as Array)[0] as Texture2D
 	var is_sheet: bool = bool(entry.get("is_sheet", false))
 	if is_sheet:
 		var frames: Array[Texture2D] = SpriteUtils.extract_sheet_frames(tex, 4, 1, 300)

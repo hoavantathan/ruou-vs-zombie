@@ -1,0 +1,88 @@
+{
+	"chapter": 2,
+	"level": 2,
+	"title": "Hẻm Núi Hẹp — Giữ Nhịp Chỉnh Đốn",
+	"subtitle": "Dùng Bẫy Rượu Ủ Đất phá giáp Zombie Cưỡi Voi và cầm chân đoàn quân Ba Tư tại hẻm núi",
+	"is_tutorial": false,
+	"enable_upgrade": true,
+	"enable_formation_synergy": true,
+	"starting_ngu_coc": 150,
+	"startup_delay": 19.0,
+	"sky_drop_first_delay": 2.0,
+	"sky_drop_interval": 5.5,
+	"available_units": [
+		"chum_u_men",
+		"ruou_so_khai",
+		"lu_dat_nung",
+		"binh_ruou_vo",
+		"ruou_u_dat",
+		"que_hoi"
+	],
+	"feature_briefings": [
+		"ruou_u_dat"
+	],
+	"intro_dialogue": {
+		"enabled": true,
+		"speaker": "Alexander",
+		"text": "Lính Sparta đã đứng chốt sẵn ở đầu mỗi hàng! Hãy chôn Bẫy Rượu Ủ Đất đón đường Zombie Cưỡi Voi — chúng kháng mạnh hương liệu Gừng/Quế nhưng sẽ bị phá giáp và choáng nặng khi giẫm trúng bẫy đất!"
+	},
+	"waves": [
+		{
+			"name": "Đợt 1 - Thăm Dò",
+			"is_final": false,
+			"banner": "",
+			"delay_before": 0.0,
+			"spawn_interval": 9.0,
+			"zombies": [
+				{"type": "zombie_ba_tu", "row": 2, "speed": 17.5, "hp": 225},
+				{"type": "zombie_cuong_loan", "row": 1, "speed": 31.0, "hp": 110},
+				{"type": "zombie_ba_tu", "row": 3, "speed": 18.0, "hp": 230}
+			]
+		},
+		{
+			"name": "Đợt 2 - Cơn Sóng Cuồng Loạn",
+			"is_final": false,
+			"banner": "CƠN SÓNG CUỒNG LOẠN!",
+			"delay_before": 11.0,
+			"spawn_interval": 7.0,
+			"zombies": [
+				{"type": "zombie_cuong_loan", "row": 0, "speed": 32.0, "hp": 110},
+				{"type": "zombie_ba_tu", "row": 2, "speed": 18.0, "hp": 235},
+				{"type": "zombie_ba_tu", "row": 3, "speed": 18.0, "hp": 235},
+				{"type": "zombie_cuong_loan", "row": 4, "speed": 32.5, "hp": 115},
+				{"type": "zombie_ba_tu", "row": 1, "speed": 18.5, "hp": 240}
+			]
+		},
+		{
+			"name": "Đợt 3 - Áp Lực Hẻm Núi",
+			"is_final": false,
+			"banner": "",
+			"delay_before": 10.5,
+			"spawn_interval": 6.2,
+			"zombies": [
+				{"type": "zombie_ba_tu", "row": 1, "speed": 18.5, "hp": 240},
+				{"type": "zombie_ba_tu", "row": 2, "speed": 18.5, "hp": 240},
+				{"type": "zombie_cung_thu", "row": 3, "speed": 17.5, "hp": 165},
+				{"type": "zombie_cuong_loan", "row": 0, "speed": 33.0, "hp": 115},
+				{"type": "zombie_ba_tu", "row": 4, "speed": 18.5, "hp": 240}
+			]
+		},
+		{
+			"name": "Đợt Cuối - Đột Phá Hẻm Núi",
+			"is_final": true,
+			"banner": "VOI CHIẾN BA TƯ CÀN QUÉT!",
+			"delay_before": 11.0,
+			"spawn_interval": 3.8,
+			"zombies": [
+				{"type": "zombie_cuoi_voi", "row": 2, "speed": 13.0, "hp": 800},
+				{"type": "zombie_ba_tu", "row": 1, "speed": 18.5, "hp": 245},
+				{"type": "zombie_ba_tu", "row": 3, "speed": 18.5, "hp": 245},
+				{"type": "zombie_cuong_loan", "row": 0, "speed": 33.0, "hp": 115},
+				{"type": "zombie_cuong_loan", "row": 4, "speed": 33.0, "hp": 115},
+				{"type": "zombie_ba_tu", "row": 2, "speed": 19.0, "hp": 245},
+				{"type": "zombie_cung_thu", "row": 1, "speed": 17.5, "hp": 170},
+				{"type": "zombie_ba_tu", "row": 3, "speed": 19.0, "hp": 250}
+			]
+		}
+	]
+}

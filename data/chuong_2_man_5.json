@@ -1,0 +1,96 @@
+{
+	"chapter": 2,
+	"level": 5,
+	"title": "Bến Sông Ban Ngày — Bẫy Đất Phá Voi",
+	"subtitle": "Địa hình Vượt Sông (Cột 6-7): Chỉ chôn Bẫy Rượu Ủ Đất dưới đáy sông, dàn tuyến giữ bờ tây trước Tướng Chỉ Huy & Voi Chiến",
+	"background": "res://assets/sprites/bg_chuong_2_song.png",
+	"river_cols": [5, 6],
+	"weather": "river_day",
+	"stage_tactic": "river_fords",
+	"is_tutorial": false,
+	"enable_upgrade": true,
+	"enable_formation_synergy": true,
+	"starting_ngu_coc": 160,
+	"startup_delay": 20.0,
+	"sky_drop_first_delay": 2.0,
+	"sky_drop_interval": 5.4,
+	"available_units": [
+		"chum_u_men",
+		"ruou_so_khai",
+		"lu_dat_nung",
+		"binh_thanh_loc",
+		"ruou_u_dat",
+		"gung_am"
+	],
+	"feature_briefings": [],
+	"intro_dialogue": {
+		"enabled": true,
+		"speaker": "Alexander",
+		"text": "Quân Ba Tư đang dồn hàng dọc vượt bến sông cạn (Cột 6-7)! Mặt nước không thể đặt bình rượu thường, nhưng bạn có thể chôn Bẫy Rượu Ủ Đất dưới đáy sông để chặn Voi Chiến trước khi chúng bước lên bờ càn quét!"
+	},
+	"waves": [
+		{
+			"name": "Đợt 1 - Voi Chiến & Giáo Dài",
+			"is_final": false,
+			"banner": "",
+			"delay_before": 0.0,
+			"spawn_interval": 9.2,
+			"zombies": [
+				{"type": "zombie_cam_giao", "row": 1, "speed": 18.0, "hp": 270},
+				{"type": "zombie_cuoi_voi", "row": 2, "speed": 13.0, "hp": 860},
+				{"type": "zombie_ba_tu", "row": 3, "speed": 18.0, "hp": 245},
+				{"type": "zombie_cuong_loan", "row": 0, "speed": 33.5, "hp": 120}
+			]
+		},
+		{
+			"name": "Đợt 2 - Gọng Kìm Chiến Tượng",
+			"is_final": false,
+			"banner": "VOI CHIẾN BA TƯ CÀN QUÉT!",
+			"delay_before": 11.5,
+			"spawn_interval": 6.8,
+			"zombies": [
+				{"type": "zombie_cuoi_voi", "row": 1, "speed": 13.2, "hp": 860},
+				{"type": "zombie_cam_giao", "row": 2, "speed": 18.0, "hp": 270},
+				{"type": "zombie_cuong_loan", "row": 4, "speed": 34.0, "hp": 120},
+				{"type": "zombie_cuoi_voi", "row": 3, "speed": 13.2, "hp": 860},
+				{"type": "zombie_ba_tu", "row": 0, "speed": 18.5, "hp": 245},
+				{"type": "zombie_cung_thu", "row": 2, "speed": 17.5, "hp": 180}
+			]
+		},
+		{
+			"name": "Đợt 3 - Hộ Tống Phalanx",
+			"is_final": false,
+			"banner": "",
+			"delay_before": 11.0,
+			"spawn_interval": 6.0,
+			"zombies": [
+				{"type": "zombie_cam_giao", "row": 0, "speed": 18.5, "hp": 275},
+				{"type": "zombie_ba_tu", "row": 1, "speed": 18.5, "hp": 250},
+				{"type": "zombie_cuoi_voi", "row": 4, "speed": 13.2, "hp": 870},
+				{"type": "zombie_cuong_loan", "row": 2, "speed": 34.5, "hp": 120},
+				{"type": "zombie_cam_giao", "row": 3, "speed": 18.5, "hp": 275},
+				{"type": "zombie_cuong_loan", "row": 1, "speed": 34.5, "hp": 120}
+			]
+		},
+		{
+			"name": "Đợt Cuối - Tướng Chỉ Huy & Đoàn Voi Càn Quét",
+			"is_final": true,
+			"banner": "TƯỚNG CHỈ HUY TẬP HỢP ĐỘI HÌNH!",
+			"delay_before": 12.0,
+			"spawn_interval": 3.4,
+			"zombies": [
+				{"type": "zombie_tuong_chi_huy", "row": 2, "lock_row": true, "speed": 15.4, "hp": 1020, "command_dmg_reduction": 0.20, "bodyguard_count": 2, "command_types": ["zombie_cam_giao", "zombie_ba_tu", "zombie_cuoi_voi"], "command_count": 2},
+				{"type": "zombie_cuoi_voi", "row": 1, "speed": 13.5, "hp": 880},
+				{"type": "zombie_cam_giao", "row": 0, "speed": 18.5, "hp": 280},
+				{"type": "zombie_cuoi_voi", "row": 3, "speed": 13.5, "hp": 880},
+				{"type": "zombie_ba_tu", "row": 2, "speed": 19.0, "hp": 255},
+				{"type": "zombie_cuong_loan", "row": 4, "speed": 35.0, "hp": 125},
+				{"type": "zombie_cam_giao", "row": 1, "speed": 18.5, "hp": 280},
+				{"type": "zombie_cuoi_voi", "row": 2, "speed": 13.5, "hp": 880},
+				{"type": "zombie_cuong_loan", "row": 0, "speed": 35.0, "hp": 125},
+				{"type": "zombie_cung_thu", "row": 3, "speed": 18.0, "hp": 185},
+				{"type": "zombie_cam_giao", "row": 4, "speed": 18.5, "hp": 280}
+			]
+		}
+	]
+}

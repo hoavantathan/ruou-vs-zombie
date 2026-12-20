@@ -1,0 +1,1190 @@
+{
+  "vi": {
+    "ui": {
+      "lang_tooltip": "Chuyển đổi ngôn ngữ Tiếng Việt / English",
+      "menu": {
+        "title": "CHƯƠNG 1: LÒ RƯỢU CỔ ĐẠI",
+        "subtitle": "Chọn màn chơi từ Màn 1 đến Màn 9 để bảo vệ sân đình và đánh bại Đại Tướng Tôn Tử",
+        "chapter_1_tab": "Chương 1: Trung Hoa Cổ Đại (9 màn)",
+        "chapter_2_tab": "Chương 2: Hy Lạp Cổ Đại (9 màn)",
+        "story_btn": "Cốt truyện",
+        "story_tooltip": "Xem lại câu chuyện dẫn nhập của chương hiện tại",
+        "intro_btn": "Giới thiệu",
+        "intro_tooltip": "Xem giới thiệu, ý nghĩa trò chơi & cam kết quyền riêng tư",
+        "mute_on": "Âm: BẬT",
+        "mute_off": "Âm: TẮT",
+        "mute_tooltip": "Bật/Tắt nhạc nền (Phím M)",
+        "progress": "Tiến độ Chương 1: {done} / {total} màn đã hoàn thành  |  Mở khóa đến Màn {max}{suffix}",
+        "progress_chapter": "Tiến độ Chương {chapter}: {done} / {total} màn đã hoàn thành  |  Mở khóa đến Màn {max}{suffix}",
+        "chapter_2_unlocked": "  |  ★ CHƯƠNG 2 ĐÃ MỞ KHÓA!",
+        "chapter_3_unlocked": "  |  ★ CHƯƠNG 3 ĐÃ MỞ KHÓA!",
+        "reset_btn": "Đặt lại tiến độ",
+        "reset_confirm": "Bấm lại để xác nhận",
+        "level_label": "MÀN {num}{tag}",
+        "tutorial_tag": " (HƯỚNG DẪN)",
+        "status_completed": "★ ĐÃ QUA",
+        "status_ready": "▶ SẴN SÀNG",
+        "status_locked": "KHÓA",
+        "locked_hint": "Hoàn thành Màn {prev} để mở khóa màn chơi này.",
+        "level_meta": "{waves} đợt  •  {zombies} Zombie"
+      },
+      "hud": {
+        "resource_title": "Ngũ Cốc",
+        "shovel_label": "Xẻng",
+        "shovel_tooltip": "Xẻng (Đào bỏ đơn vị, hoàn trả 30% Ngũ Cốc gốc)",
+        "lock_badge": "KHÓA",
+        "pause_btn": "Tạm dừng",
+        "pause_tooltip": "Tạm dừng trò chơi (Esc / P)",
+        "mute_on": "Âm: BẬT",
+        "mute_off": "Âm: TẮT",
+        "mute_tooltip": "Bật/Tắt nhạc nền (Phím M)",
+        "restart_btn": "Chơi lại",
+        "restart_tooltip": "Chơi lại màn chơi hiện tại",
+        "menu_btn": "Menu",
+        "menu_tooltip": "Quay lại Menu Chọn Màn",
+        "continue_btn": "Tiếp tục",
+        "header_status": "Chương {chapter} - Màn {level}  |  Zombie: {defeated} / {total}",
+        "caption_intro_briefing": "{title}  |  Bấm Tiếp tục để xem hướng dẫn cơ chế",
+        "caption_intro_read": "{title}  |  Đọc hướng dẫn để bắt đầu chuẩn bị",
+        "caption_briefing_open": "{title}  |  Xem hướng dẫn cơ chế mới...",
+        "caption_grace": "Chuẩn bị đội hình ({sec}s) — Đặt Chum Ủ Men!",
+        "caption_wave_upgrade": "{title} | Đợt {wave}/{total} (Bấm Chum/Rượu Nâng Cấp)",
+        "caption_wave": "{title}  |  Đợt {wave} / {total}"
+      },
+      "pause": {
+        "title": "TẠM DỪNG",
+        "subtitle": "Nhấn Esc hoặc P để quay lại trận đấu",
+        "resume": "Tiếp tục",
+        "restart": "Chơi lại màn",
+        "mute_on": "Nhạc nền: ĐANG BẬT",
+        "mute_off": "Nhạc nền: ĐÃ TẮT",
+        "lang_btn": "Ngôn ngữ: Tiếng Việt ([VI] / EN)",
+        "menu": "Về chọn màn"
+      },
+      "restart_confirm": {
+        "title": "Chơi lại màn hiện tại?",
+        "desc": "Toàn bộ sân đấu sẽ đặt lại về đầu màn (tiến độ mở khóa vẫn giữ nguyên).",
+        "confirm": "Chơi lại ngay",
+        "cancel": "Tiếp tục chơi"
+      },
+      "upgrade": {
+        "confirm_btn": "Nâng cấp ({cost} Ngũ Cốc)",
+        "close_btn": "Đóng",
+        "success_banner": "NÂNG CẤP THÀNH CÔNG!",
+        "chum_title": "Nâng cấp Chum Ủ Men (Bậc 2)",
+        "chum_desc": "Sinh Ngũ Cốc nhanh gấp đôi (mỗi 4.2s) và hồi đầy độ bền!",
+        "ruou_title": "Nâng cấp {name} (Bậc 2)",
+        "ruou_desc": "Bắn 2 giọt rượu liên tiếp mỗi nhịp và tăng sát thương!"
+      },
+      "fusion": {
+        "need_ruou_banner": "Hãy thả lên bình Rượu Sơ Khai!",
+        "already_fused_banner": "Bình này đã phối hương liệu rồi!",
+        "ginger_success": "PHỐI THÀNH CÔNG: RƯỢU GỪNG!",
+        "spice_success": "PHỐI THÀNH CÔNG: RƯỢU QUẾ HỒI!"
+      },
+      "discovery": {
+        "confirm_continue": "Đã hiểu / Tiếp tục",
+        "confirm_start": "Đã hiểu / Bắt đầu",
+        "next_remaining": "Tiếp theo ({count} còn lại)",
+        "default_category": "Khám phá mới"
+      },
+      "end": {
+        "win_title": "CHÚC MỪNG!",
+        "win_ch1_title": "CHIẾN THẮNG CHƯƠNG 1!",
+        "win_tutorial_desc": "Bạn đã hoàn thành Màn Hướng Dẫn Chương 1! Màn {next} đã được mở khóa.",
+        "win_level_desc": "Bạn đã vượt qua Chương {chapter} - Màn {level} ({title})! Màn {next} đã được mở khóa.",
+        "win_ch1_desc": "Xuất sắc! Bạn đã đánh bại Đại Tướng Zombie Tôn Tử, hoàn thành Chương 1 và MỞ KHÓA CHƯƠNG 2!",
+        "next_level_btn": "Tiếp tục sang Màn {next}",
+        "restart_btn": "Chơi lại",
+        "restart_level_btn": "Chơi lại màn",
+        "restart_tutorial_btn": "Thử lại hướng dẫn",
+        "menu_btn": "Menu Chọn Màn",
+        "lose_title": "THẤT BẠI!",
+        "lose_tutorial_desc": "Zombie Cổ Đại đã vượt qua Xe Bảo Vệ và tràn vào nhà! Hãy thử lại hướng dẫn.",
+        "lose_level_desc": "Zombie Cổ Đại đã vượt qua phòng tuyến ở Chương {chapter} - Màn {level}! Hãy thử lại nhé."
+      },
+      "banners": {
+        "final_wave": "ĐỢT TẤN CÔNG CUỐI CÙNG!",
+        "big_wave": "ĐỢT TẤN CÔNG LỚN!",
+        "stone_wave": "PHÁO THẠCH TẤN CÔNG!",
+        "siege_5_lanes": "TỔNG CÔNG THÀNH 5 HÀNG!",
+        "assault_5_lanes": "TỔNG CÔNG KÍCH 5 HÀNG!",
+        "boss_final_wave": "ĐỢT TẤN CÔNG CUỐI CÙNG! TÔN TỬ XUẤT TRẬN!",
+        "cart_launched": "XE RƯỢU BẢO VỆ XUẤT KÍCH!",
+        "boss_rally_push": "BÁT QUÁI TRẬN: THÚC QUÂN TIẾN CÔNG!",
+        "boss_bat_quai_milestone": "BÁT QUÁI ĐẠI TRẬN! TÔN TỬ ĐIỀU {count} QUÂN YỂM TRỢ!",
+        "boss_bat_quai": "BÁT QUÁI TRẬN: TRIỆU HỒI {count} BINH SĨ YỂM TRỢ!",
+        "boss_speed_boost": "BÁT QUÁI TRẬN: TỐC CHIẾN (+35% TỐC ĐỘ)!"
+      },
+      "speakers": {
+        "than_nong": "Thần Nông",
+        "alert": "CẢNH BÁO",
+        "alexander": "Alexander"
+      },
+      "select": {
+        "stage_header": "CHƯƠNG {chapter} - MÀN {level}: {title}",
+        "back_menu": "Về chọn màn",
+        "enemies_header": "KẺ ĐỊCH SẼ XUẤT HIỆN TRONG MÀN NÀY:",
+        "loadout_header": "KHAY ĐƠN VỊ MANG THEO TRẬN (Tối đa 6 — Bấm vào thẻ để bỏ ra):",
+        "loadout_count": "Đã chọn: {count} / {max}",
+        "vault_header": "KHO RƯỢU & ĐƠN VỊ ĐÃ MỞ KHÓA (Di chuột để xem công dụng & khắc chế, bấm để chọn):",
+        "hover_hint": "Mẹo: Trỏ chuột lên bất kỳ đơn vị nào để xem chi phí Ngũ Cốc, thời gian hồi và khắc chế.",
+        "hover_hint_ch2": "Mẹo Chương 2: Tối đa 1 Hương Liệu (Gừng hoặc Quế, hoặc không chọn) — Hãy mang Bẫy Rượu Ủ Đất để trị Voi Chiến!",
+        "ch2_spice_rule": "⚠ Chương 2: Chỉ chọn tối đa {max} Hương Liệu (Gừng hoặc Quế, hoặc 0) — Đang chọn: {used}/{max}",
+        "spice_locked_tag": "✕ Tối đa 1",
+        "spice_blocked_tooltip": "⚠ Đã khóa: Ở Chương 2 chỉ được mang tối đa 1 loại Hương Liệu (Gừng Ấm hoặc Quế Hồi). Hãy bỏ Hương Liệu đang chọn nếu muốn đổi!",
+        "recommended_btn": "Đội hình gợi ý",
+        "start_btn": "BẮT ĐẦU TRẬN",
+        "empty_slot": "Ô trống #{num}",
+        "tooltip_stats": "Chi phí: {cost} Ngũ Cốc  |  Hồi chiêu: {cd}s"
+      }
+    },
+    "story": {
+      "skip_btn": "Bỏ qua",
+      "continue_btn": "Tiếp tục",
+      "ch1": {
+        "badge": "★  CÂU CHUYỆN MỞ ĐẦU — CHƯƠNG 1: TRUNG HOA CỔ ĐẠI  ★",
+        "title": "NGÔI LÀNG TRONG CƠN MÊ CUỒNG RƯỢU",
+        "quote": "\"Khi cơn say che mờ lý trí, chỉ sự tỉnh táo và chừng mực mới cứu lấy mùa màng bình yên!\"",
+        "body": "[fill]Từ thuở xa xưa, ngôi làng nông nghiệp thanh bình bên chân núi luôn rộn rã tiếng gặt lúa và mùa màng bội thu. Thế nhưng một ngày nọ, làn sương mê cuồng rượu bất ngờ tràn xuống, biến đám khách ham say thành thảm họa [b]Zombie Cổ Đại[/b] mất hết lý trí, lũ lượt kéo đến tàn phá ruộng đồng.\n\nTheo lời chỉ dẫn của [b]Thần Nông[/b], bạn sẽ vận dụng bí quyết ủ men truyền thống và các vị thảo mộc ấm áp như Gừng Ấm, Quế Hồi để thanh lọc làn sương mê, khiến kẻ đắm chìm trong hơi men phải loạng choạng gục ngã — đồng thời giữ vững sự tỉnh táo tuyệt đối cho bản thân và ngôi làng![/fill]",
+        "theme": "Thông điệp Chương 1: Đẩy lùi tác hại rượu bia — Dùng trí tuệ, thảo mộc và sự tỉnh táo để bảo vệ cuộc sống."
+      },
+      "ch2": {
+        "badge": "★  CÂU CHUYỆN MỞ ĐẦU — CHƯƠNG 2: HY LẠP CỔ ĐẠI  ★",
+        "title": "ĐẠI QUÂN BA TƯ & KHÍ PHÁCH MACEDONIA",
+        "quote": "\"Kỷ luật thép, đầu óc tỉnh táo và sự điều độ sẽ đánh bại mọi cơn cuồng say!\"",
+        "body": "[fill]Cơn sóng cuồng men lan sang tận vùng Địa Trung Hải! [b]Đại quân Ba Tư cuồng men[/b] dưới trướng Vua Darius III cùng những binh đoàn Dàn Đội Hình và Voi Chiến khổng lồ bất ngờ ập tới, khiến các thành bang Hy Lạp thất thủ ở những trận đầu.\n\nTrước thế áp đảo, [b]Alexander Đại đế[/b] cùng [b]Binh đoàn Macedonia[/b] và các chiến binh [b]Sparta[/b] đã lập lời thề: giữ vững kỷ luật, sự tỉnh táo và nhịp điều độ tuyệt đối. Từ cuộc rút lui có trật tự ban đầu, liên minh Hy Lạp sẽ từng bước thanh lọc men say, bẻ gãy voi chiến và phản công mở rộng bờ cõi cho đến trận quyết chiến Gaugamela![/fill]",
+        "theme": "Thông điệp Chương 2: Kỷ luật, gắn kết và sự điều độ tỉnh táo tạo nên sức mạnh chiến thắng bền vững."
+      }
+    },
+    "info": {
+      "badge": "★  LỜI MỞ ĐẦU & Ý NGHĨA TRÒ CHƠI  ★",
+      "title": "BIA VS. ZOMBIE — GIỮ VỮNG TỈNH TÁO",
+      "quote": "\"Đẩy lùi tác hại của rượu bia — Giữ sự tỉnh táo, chừng mực và bản lĩnh trước men say!\"",
+      "story": "[fill][b]• Truyền thuyết cổ trang hài hước:[/b] Lũ Zombie ham say kéo đến quấy phá mùa màng vì mê đắm hơi men. Theo lời dặn của Thần Nông, bạn chỉ dùng chum men làm kế \"dĩ độc công độc\" — khiến kẻ sa đà vào men say phải đi loạng choạng, giảm sức lực và bắn tên lệch hướng![/fill]",
+      "core_message": "[fill][b]• Ý nghĩa cốt lõi:[/b] Trò chơi gửi gắm thông điệp tích cực về phòng chống tác hại rượu bia trong đời sống. Để men rượu chi phối sẽ làm suy giảm thể lực, sự tỉnh táo và độ chính xác — ngược lại, người giữ thành chiến thắng nhờ đầu óc sáng suốt, kỷ luật và biết điểm dừng.[/fill]",
+      "closing": "Hãy giữ vững bản lĩnh tỉnh táo để bảo vệ sân đình và những mùa màng bình yên!",
+      "disclaimer": "[fill][b]Tuyên bố miễn trách nhiệm:[/b] Đây là trò chơi hư cấu mang tính giải trí và tuyên truyền tích cực về việc phòng chống tác hại rượu bia, hoàn toàn không cổ vũ hay khuyến khích sử dụng đồ uống có cồn. Mọi nhân vật, bối cảnh và tình tiết cổ trang đều là sáng tác hư cấu phục vụ lối chơi.[/fill]",
+      "privacy": "[fill][b]Cam kết quyền riêng tư:[/b] Trò chơi không thu thập, lưu trữ hay gửi bất kỳ dữ liệu cá nhân nào của người chơi lên máy chủ ngoài. Tiến trình chơi chỉ được lưu cục bộ trên thiết bị / trình duyệt của bạn.[/fill]",
+      "continue_btn": "Tiếp tục / Bắt đầu"
+    },
+    "ch1": {
+      "chapter_title": "CHƯƠNG 1: LÒ RƯỢU CỔ ĐẠI",
+      "menu_subtitle": "Chọn màn chơi từ Màn 1 đến Màn 9 để bảo vệ sân đình và đánh bại Đại Tướng Tôn Tử",
+      "boss_name": "ĐẠI TƯỚNG ZOMBIE TÔN TỬ",
+      "units": {
+        "chum_u_men": {
+          "name": "Chum Ủ Men",
+          "tooltip": "Chum Ủ Men (50 Ngũ Cốc) - Sinh Ngũ Cốc định kỳ",
+          "detail": "Sản sinh +25 Ngũ Cốc định kỳ để xây dựng kinh tế. Có thể nâng cấp Bậc 2 (75 Ngũ Cốc) để sinh Ngũ Cốc nhanh gấp đôi!"
+        },
+        "ruou_so_khai": {
+          "name": "Rượu Sơ Khai",
+          "tooltip": "Rượu Sơ Khai (100 Ngũ Cốc) - Bắn giọt rượu tầm xa",
+          "detail": "Bắn giọt rượu dọc hàng ngang tiêu diệt zombie. Có thể nâng cấp Bậc 2 (bắn 2 phát liên tiếp) và phối Hương Liệu (Gừng Ấm / Quế Hồi)."
+        },
+        "lu_dat_nung": {
+          "name": "Lu Đất Nung",
+          "tooltip": "Lu Đất Nung (50 Ngũ Cốc) - Máu cao, chặn zombie",
+          "detail": "Chướng ngại phòng thủ máu cao (420 HP) giúp chặn bước zombie cho tuyến sau xả hỏa lực. Dễ bị Zombie Vác Gỗ húc nhanh gấp 3 lần."
+        },
+        "binh_ruou_vo": {
+          "name": "Bình Rượu Vỡ",
+          "tooltip": "Bình Rượu Vỡ (75 Ngũ Cốc, CD 15s) - Tạo Hào Rượu 20s làm chậm 50% & giảm 30% sát thương",
+          "detail": "Đổ tràn tạo vùng Hào Men 20s (tự lan sang ô trước nếu trống): làm chậm 50%, giảm 30% sát thương, khiến Cung Thủ bắn lệch và phá Dàn Đội Hình!"
+        },
+        "gung_am": {
+          "name": "Gừng Ấm",
+          "tooltip": "Gừng Ấm (40 Ngũ Cốc, CD 10s) - Phối lên Rượu Sơ Khai tạo Rượu Gừng (+50% sát thương & lửa)",
+          "detail": "Thẻ Hương Liệu (Fusion): thả trực tiếp lên bình Rượu Sơ Khai để biến thành Rượu Gừng bắn đạn lửa (+50% sát thương, thiêu đốt và xuyên khiên)!"
+        },
+        "que_hoi": {
+          "name": "Quế Hồi",
+          "tooltip": "Quế Hồi (60 Ngũ Cốc, CD 15s) - Phối lên Rượu Sơ Khai tạo Rượu Quế Hồi (làm chậm/choáng diện rộng)",
+          "detail": "Thẻ Hương Liệu (Fusion): thả trực tiếp lên bình Rượu Sơ Khai để biến thành Rượu Quế Hồi gây làm chậm và choáng nhẹ diện rộng, khắc chế Kỵ Binh & đám đông!"
+        },
+        "binh_ruou_tran_men": {
+          "name": "Bình Trần Men",
+          "tooltip": "Bình Rượu Trần Men (75 Ngũ Cốc, CD 12s) - Tỏa sương bảo vệ 3x3, giảm 60% sát thương đá ném & làm chậm Máy Bắn Đá",
+          "detail": "Tỏa làn sương bảo vệ vùng 3x3 giúp giảm 60% sát thương đá ném/tên tầm xa và giảm 50% tốc độ bắn của Zombie Máy Bắn Đá!"
+        },
+        "ruou_gung": {
+          "name": "Rượu Gừng"
+        },
+        "ruou_que_hoi": {
+          "name": "Rượu Quế Hồi"
+        }
+      },
+      "enemies": {
+        "zombie_co_dai": "Zombie Cổ Đại",
+        "zombie_vac_go": "Zombie Vác Gỗ",
+        "zombie_cung_thu": "Zombie Cung Thủ",
+        "zombie_xe_thang": "Zombie Xe Thang",
+        "zombie_cam_khien": "Zombie Cầm Khiên",
+        "zombie_ky_binh": "Zombie Kỵ Binh",
+        "zombie_may_ban_da": "Máy Bắn Đá",
+        "zombie_ton_tu": "Boss Tôn Tử"
+      },
+      "tutorial": {
+        "step0_dialogue": "Zombie đang kéo đến quấy phá mùa màng! Trước tiên, hãy bấm nhặt các Hạt Ngũ Cốc vàng rơi xuống để tích lũy nguyên liệu nấu rượu!",
+        "step1_dialogue": "Tốt lắm! Giờ hãy bấm vào thẻ Chum Ủ Men (50 Ngũ Cốc) và đặt nó vào ô đất được đánh dấu ở hàng 3 cột 1 để tự sản sinh ngũ cốc liên tục!",
+        "step2_dialogue": "Xuất sắc! Chum Ủ Men đã bắt đầu ủ men. Hãy nhặt thêm Hạt Ngũ Cốc cho đủ 100 Ngũ Cốc để chuẩn bị ứng chiến!",
+        "step2_alert": "Một Zombie Cổ Đại đang xuất hiện ở hàng 3! Hãy đặt Rượu Sơ Khai (100 Ngũ Cốc) cùng hàng để bắn hạ nó!",
+        "step3_dialogue": "Khi zombie quá đông, hãy đặt Lu Đất Nung (50 Ngũ Cốc) phía trước để chặn chúng! Nếu zombie lọt qua, Xe Rượu Bảo Vệ ở đầu hàng sẽ lao ra nghiền nát chúng khẩn cấp!",
+        "step4_dialogue": "Đợt tấn công cuối cùng đang kéo tới trên nhiều hàng! Hãy tự do bố trí đơn vị phòng thủ để đẩy lùi toàn bộ Zombie Cổ Đại!",
+        "caption_0": "Hướng dẫn 1/5: Nhặt Hạt Ngũ Cốc vàng (đủ 50)",
+        "caption_1": "Hướng dẫn 2/5: Đặt Chum Ủ Men ở hàng 3 cột 1",
+        "caption_2": "Hướng dẫn 3/5: Tích 100 Ngũ Cốc & đặt Rượu Sơ Khai",
+        "caption_3": "Hướng dẫn 4/5: Chặn bằng Lu Đất Nung & Xe Bảo Vệ",
+        "caption_4": "Hướng dẫn 5/5: Đợt tấn công cuối cùng!",
+        "caption_5": "Hoàn thành Màn Hướng Dẫn Chương 1!"
+      },
+      "levels": {
+        "1": {
+          "title": "Hướng Dẫn Khởi Nghiệp",
+          "subtitle": "Làm quen Ngũ Cốc, Chum Ủ Men, Rượu Sơ Khai, Lu Đất Nung và Xe Bảo Vệ",
+          "intro_text": "Zombie đang kéo đến quấy phá mùa màng! Trước tiên, hãy bấm nhặt các Hạt Ngũ Cốc vàng rơi xuống để tích lũy nguyên liệu nấu rượu!"
+        },
+        "2": {
+          "title": "Vỡ Bình Lập Hào",
+          "subtitle": "Dùng Bình Rượu Vỡ tạo Hào Rượu 20s làm chậm 50% & giảm 30% sát thương Zombie Vác Gỗ",
+          "intro_text": "Màn 2 - Vỡ Bình Lập Hào: Bạn có 14 giây chuẩn bị để đặt Chum Ủ Men trước khi Zombie tới! Đặt Bình Rượu Vỡ (75 Ngũ Cốc, CD 15s) tạo vùng Hào Rượu 20s làm chậm 50% và giảm 30% sức đánh của Zombie Vác Gỗ!"
+        },
+        "3": {
+          "title": "Mưa Tên Trên Thành",
+          "subtitle": "Zombie Cung Thủ dừng cách 3 ô bắn tên tầm xa — dùng Hào Rượu khiến chúng say men!",
+          "intro_text": "Màn 3 - Mưa Tên Trên Thành: Tranh thủ 15 giây đầu xây dựng kinh tế nhé! Zombie Cung Thủ sẽ dừng cách 3 ô bắn tên tầm xa — hãy đổ Bình Rượu Vỡ dưới chân chúng để gây say men (giảm 50% tốc độ bắn và hay bắn lệch)!"
+        },
+        "4": {
+          "title": "Thang Mây Vượt Rào & Nâng Cấp",
+          "subtitle": "Mở khóa Nâng Cấp Chum Ủ Men & Rượu Sơ Khai — hạ Zombie Xe Thang trước khi nó bắc thang!",
+          "intro_text": "Màn 4 - Thang Mây Vượt Rào: Bạn có 15 giây chuẩn bị! Bấm vào Chum Ủ Men (75) hoặc Rượu Sơ Khai (100) đã đặt để NÂNG CẤP. Hãy hạ Zombie Xe Thang trước khi nó dựng thang vượt qua phòng tuyến!"
+        },
+        "5": {
+          "title": "Lá Chắn Thiết Giáp",
+          "subtitle": "Zombie Cầm Khiên xuất trận! Giảm sát thương đạn thường — hãy nâng cấp hỏa lực & đổ Hào Rượu!",
+          "intro_text": "Màn 5 - Lá Chắn Thiết Giáp: Bạn có 15 giây khởi động! Zombie Cầm Khiên dùng khiên sắt chặn hơn nửa sát thương đạn thường. Hãy nâng cấp Rượu Sơ Khai Bậc 2 kết hợp Hào Rượu để phá vỡ tuyến khiên của chúng!"
+        },
+        "6": {
+          "title": "Thiết Kỵ & Phối Hương Liệu",
+          "subtitle": "Mở khóa Gừng Ấm & Quế Hồi (Fusion) để chặn đứng Zombie Kỵ Binh phi nước đại!",
+          "intro_text": "Màn 6 - Thiết Kỵ & Phối Hương Liệu: Bạn có 16 giây khởi động! Thả Gừng Ấm (40) hoặc Quế Hồi (60) lên Rượu Sơ Khai để tạo Rượu Gừng (xuyên khiên & lửa) và Rượu Quế Hồi (làm chậm diện rộng) chặn Zombie Kỵ Binh!"
+        },
+        "7": {
+          "title": "Công Thành Pháo Thạch",
+          "subtitle": "Zombie Máy Bắn Đá ném đá tầm xa — mở khóa Bình Rượu Trần Men tỏa sương bảo vệ đội hình!",
+          "intro_text": "Màn 7 - Công Thành Pháo Thạch: Bạn có 16 giây chuẩn bị! Zombie Máy Bắn Đá đứng từ xa ném đá tảng phá bình rượu. Hãy đặt Bình Rượu Trần Men (75) giữa đội hình để tỏa sương giảm 60% sát thương đá và làm chậm nhịp bắn của nó!"
+        },
+        "8": {
+          "title": "Đại Chiến Công Thành",
+          "subtitle": "Hợp binh công thành tổng hợp mọi binh chủng — vận dụng Nâng Cấp, Fusion & Trần Men để giữ thành!",
+          "intro_text": "Màn 8 - Đại Chiến Công Thành: Bạn có 17 giây lập trận! Quân công thành phối hợp đủ Kỵ Binh, Cầm Khiên, Xe Thang, Cung Thủ và Máy Bắn Đá trên cả 5 hàng. Hãy kết hợp Nâng Cấp, Rượu Gừng, Rượu Quế Hồi và Bình Rượu Trần Men!"
+        },
+        "9": {
+          "title": "Đấu Trùm: Tôn Tử Điều Binh",
+          "subtitle": "Tổng lực 5 hàng & quyết chiến Boss Đại Tướng Zombie Tôn Tử để hoàn thành Chương 1!",
+          "intro_text": "Màn 9 - Đấu Trùm Tôn Tử: Bạn có 18 giây chuẩn bị phòng tuyến! Ở Đợt Cuối, Boss Đại Tướng Zombie Tôn Tử (1250 HP) xuất trận hàng giữa — mỗi 12s hoặc tại mốc 75% và 40% máu sẽ phất quạt bày Bát Quái Trận gọi quân yểm trợ bao vây quanh thân!"
+        }
+      },
+      "encyclopedia": {
+        "binh_ruou_vo": {
+          "name": "Bình Rượu Vỡ (Hào Men)",
+          "category": "Cơ chế mới",
+          "description": "Chọn thẻ Bình Rượu Vỡ và đặt lên ô đất trống để đổ tràn tạo vùng Hào Men tồn tại 20 giây: làm chậm 50% tốc độ, giảm 30% sát thương đánh và khiến zombie đi loạng choạng!",
+          "tip": "Mẹo: Nếu ô phía trước cũng trống, Hào Men sẽ tự lan thêm sang ô đó. Giá 75 Ngũ Cốc, hồi chiêu 15 giây."
+        },
+        "nang_cap_ky_thuat": {
+          "name": "Nâng Cấp Chum & Bình Rượu (Cấp 2)",
+          "category": "Tính năng mới",
+          "description": "Từ Màn 4 trở đi, hãy bấm trực tiếp vào Chum Ủ Men hoặc Rượu Sơ Khai đã đặt trên sân (khi không cầm thẻ) để mở bảng Nâng Cấp lên Bậc 2!",
+          "tip": "Chum Ủ Men Bậc 2 (75 Ngũ Cốc): sinh Ngũ Cốc nhanh gấp đôi • Rượu Sơ Khai Bậc 2 (100 Ngũ Cốc): bắn 2 giọt rượu liên tiếp tăng mạnh hỏa lực!"
+        },
+        "gung_am": {
+          "name": "Phối Hương Liệu: Gừng Ấm (Fusion)",
+          "category": "Tính năng mới",
+          "description": "Chọn thẻ Gừng Ấm (40 Ngũ Cốc) rồi bấm thả trực tiếp vào bình Rượu Sơ Khai đã đặt trên sân để phối thành Rượu Gừng bắn đạn lửa (+50% sát thương & thiêu đốt, xuyên khiên)!",
+          "tip": "Mẹo: Ô chứa Rượu Sơ Khai hợp lệ sẽ phát sáng gợi ý khi bạn cầm thẻ Hương Liệu. Hồi chiêu 10 giây."
+        },
+        "que_hoi": {
+          "name": "Phối Hương Liệu: Quế Hồi (Fusion)",
+          "category": "Tính năng mới",
+          "description": "Chọn thẻ Quế Hồi (60 Ngũ Cốc) rồi bấm thả trực tiếp vào bình Rượu Sơ Khai đã đặt trên sân để phối thành Rượu Quế Hồi bắn đạn làm chậm & choáng nhẹ diện rộng!",
+          "tip": "Mẹo: Phối hợp Rượu Quế Hồi giữ chân đám đông/Kỵ Binh cùng Rượu Gừng dồn sát thương là combo cực mạnh!"
+        },
+        "binh_ruou_tran_men": {
+          "name": "Bình Rượu Trần Men",
+          "category": "Đơn vị mới",
+          "description": "Bình Rượu Trần Men - Tỏa làn sương bảo vệ vùng 3x3 giúp giảm 60% sát thương đá ném/tên tầm xa và làm chậm 50% nhịp bắn của Zombie Máy Bắn Đá!",
+          "tip": "Mẹo: Giá 75 Ngũ Cốc, CD 12s — đặt ở giữa đội hình để che chắn toàn bộ Chum Ủ Men và Rượu Sơ Khai!"
+        },
+        "zombie_vac_go": {
+          "name": "Zombie Vác Gỗ",
+          "category": "Kẻ địch mới",
+          "description": "Zombie Vác Gỗ - Có lớp gỗ che chắn phía trước, máu cao và húc vỡ Lu Đất Nung nhanh gấp 3 lần!",
+          "tip": "Khắc chế: Đổ Bình Rượu Vỡ phía trước để làm chậm 50% và giảm 30% sát thương húc Lu."
+        },
+        "zombie_cung_thu": {
+          "name": "Zombie Cung Thủ",
+          "category": "Kẻ địch mới",
+          "description": "Zombie Cung Thủ - Đứng từ xa bắn tên vào bình rượu. Dùng Lu Đất Nung chắn trước hoặc Hào Rượu làm say khiến chúng bắn lệch!",
+          "tip": "Khắc chế: Khi dính Hào Rượu, Cung Thủ bị say men — giảm 50% tốc độ bắn và thường xuyên bắn vọt lên trời!"
+        },
+        "zombie_xe_thang": {
+          "name": "Zombie Đẩy Xe Thang",
+          "category": "Kẻ địch mới",
+          "description": "Zombie Đẩy Xe Thang - Khi chạm đơn vị phòng thủ sẽ dựng xe thang tại chỗ để thả quân vượt sang phía sau và mở đường cho zombie đi sau trèo qua!",
+          "tip": "Khắc chế: Nâng cấp Rượu Sơ Khai Bậc 2 hoặc dồn hỏa lực tiêu diệt trước khi xe thang dựng xong!"
+        },
+        "zombie_cam_khien": {
+          "name": "Zombie Cầm Khiên",
+          "category": "Kẻ địch mới",
+          "description": "Zombie Cầm Khiên - Giơ khiên mây bọc sắt giảm sát thương đạn thường (chỉ nhận ~45% sát thương) cho tới khi bị phá khiên!",
+          "tip": "Khắc chế: Dùng Rượu Gừng (lửa), Rượu Quế Hồi hoặc Hào Rượu để xuyên khiên gây 100% sát thương!"
+        },
+        "zombie_ky_binh": {
+          "name": "Zombie Kỵ Binh",
+          "category": "Kẻ địch mới",
+          "description": "Zombie Kỵ Binh - Cưỡi chiến mã phi nước đại rất nhanh (~31 px/giây), dễ dàng xuyên thủng hàng phòng ngự sơ hở!",
+          "tip": "Khắc chế: Đổ Bình Rượu Vỡ (Hào Rượu) trước mặt để ngựa trượt chân, giảm tốc sâu và loạng choạng!"
+        },
+        "zombie_may_ban_da": {
+          "name": "Zombie Máy Bắn Đá",
+          "category": "Kẻ địch mới",
+          "description": "Zombie Máy Bắn Đá - Dừng lại ở tầm xa ném đá tảng hình vòng cung gây sát thương lớn lên bình/chum và vùng lân cận!",
+          "tip": "Khắc chế: Đặt Bình Rượu Trần Men để giảm 60% sát thương đá ném và làm chậm 50% tốc độ bắn của nó!"
+        },
+        "zombie_ton_tu": {
+          "name": "Boss: Zombie Tôn Tử",
+          "category": "Kẻ địch mới",
+          "description": "Boss: Zombie Tôn Tử (1250 HP) - Bậc thầy binh pháp! Định kỳ và tại mốc 75%, 40% máu sẽ phất quạt bày Bát Quái Trận triệu hồi quân yểm trợ xung quanh (trên, dưới, trước, sau) và giảm 25% sát thương khi còn quân hộ vệ!",
+          "tip": "Khắc chế: Dùng Rượu Quế Hồi + Hào Rượu dọn nhanh binh sĩ yểm trợ để phá giáp hộ thân, rồi dồn Rượu Gừng Bậc 2 hạ gục Boss!"
+        }
+      }
+    },
+    "ch2": {
+      "chapter_title": "CHƯƠNG 2: HY LẠP CỔ ĐẠI",
+      "boss_name": "VUA DARIUS III",
+      "menu_subtitle": "9 màn theo 3 giai đoạn: Rút lui có kỷ luật → Hy Lạp vùng lên → Macedonia phản công Gaugamela",
+      "menu_arc_note": "Mới: Lính Sparta (Chốt hàng) • Bẫy Rượu Ủ Đất • Bình Thanh Lọc • Rượu Lễ Nghi • Vua Darius III",
+      "coming_soon": "Chương 3 sẽ tiếp tục hành trình mới trong bản cập nhật tới.",
+      "weather": {
+        "day_clear": "☀ Ban Ngày — Trời Quang Tầm Nhìn Rõ",
+        "river_day": "🌊 Ban Ngày — Vượt Bến Sông Cạn",
+        "night_moon": "🌙 Ban Đêm — Cơn Say Cuồng Loạn (+15% Tốc Đánh)",
+        "rain_storm": "⛈ Mưa Giông — Trơn Trượt (-20% Tầm Cung)",
+        "night_fog": "🌫 Đêm Sương Mù — Gió Lốc Đột Kích",
+        "dusk_storm": "🌦 Hoàng Hôn Mưa Giông — Đất Trơn Trượt",
+        "night_tempest": "⚡ Đêm Tối Bão Táp — Cơn Say Cực Đại"
+      },
+      "banners": {
+        "river_place_only_trap": "Mặt sông chỉ chôn được Bẫy Rượu Ủ Đất!",
+        "phase_dusk_storm": "HOÀNG HÔN MƯA GIÔNG — VOI CHIẾN CÀN QUÉT!",
+        "phase_night_tempest": "ĐÊM TỐI BÃO TÁP — PHÁ VỠ TRẬN ĐỒ HOÀNG GIA!",
+        "spartan_charge": "LÍNH SPARTA PHẢN KÍCH QUÉT SẠCH HÀNG!",
+        "tactical_retreat": "RÚT LUI CHIẾN THUẬT — BẢO TOÀN LỰC LƯỢNG!",
+        "persian_surge": "ĐỘI HÌNH BA TƯ ÁP ĐẢO!",
+        "macedonian_push": "ĐỢT PHẢN CÔNG MACEDONIA!",
+        "persian_grand_assault": "ĐẠI QUÂN BA TƯ TỔNG CÔNG KÍCH!",
+        "immortals_march": "ĐỘI QUÂN BẤT TỬ XUẤT TRẬN!",
+        "break_formation": "PHÁ VỠ TRẬN ĐỒ BA TƯ!",
+        "granicus_assault": "VƯỢT SÔNG GRANICUS — TỔNG TIẾN CÔNG!",
+        "ch2_boss_final": "ĐỢT CUỐI! ĐẠI TƯỚNG BA TƯ XUẤT TRẬN!",
+        "darius_final": "TRẬN QUYẾT CHIẾN GAUGAMELA — VUA DARIUS III XUẤT TRẬN!",
+        "darius_opening": "VUA DARIUS III THÂN CHINH GIÁM TRẬN NGAY TỪ ĐẦU!",
+        "commander_final": "ĐỢT CUỐI! TƯỚNG CHỈ HUY TẬP HỢP ĐỘI HÌNH!",
+        "commander_assemble": "TƯỚNG CHỈ HUY ĐIỀU {count} QUÂN XẾP ĐỘI HÌNH!",
+        "commander_rally": "TƯỚNG CHỈ HUY HÔ LỆNH TỔNG TẤN CÔNG!",
+        "darius_call_commander": "VUA DARIUS III TRIỆU HỒI {count} TƯỚNG CHỈ HUY!",
+        "darius_final_march": "VUA DARIUS III THÂN CHINH TỔNG TIẾN CÔNG!",
+        "darius_royal_order": "HOÀNG LỆNH DARIUS: TOÀN QUÂN DÀN ĐỘI HÌNH!",
+        "elephant_charge": "VOI CHIẾN BA TƯ CÀN QUÉT!",
+        "frenzy_rush": "CƠN SÓNG CUỒNG LOẠN!",
+        "boss_formation_milestone": "HOÀNG GIA BA TƯ! VUA DARIUS III TRIỆU HỒI {count} CẬN VỆ!",
+        "boss_formation": "TRẬN ĐỒ DARIUS: TRIỆU HỒI {count} QUÂN VIỆN BINH!"
+      },
+      "end": {
+        "retreat_title": "RÚT LUI CÓ KỶ LUẬT THÀNH CÔNG!",
+        "retreat_desc": "Đoàn voi chiến và đội hình Ba Tư quá áp đảo — Alexander lệnh rút lui có kỷ luật để bảo toàn lực lượng, giữ vững sự tỉnh táo và củng cố phòng tuyến ở Màn {next}!",
+        "prologue_win_title": "ĐẠI THẮNG GAUGAMELA — HOÀN THÀNH CHƯƠNG 2!",
+        "prologue_win_desc": "Huy hoàng! Bằng kỷ luật thép, sự tỉnh táo điều độ cùng Binh đoàn Macedonia và Lính Sparta, bạn đã đánh bại Boss Vua Darius III, hoàn thành trọn bộ 9 màn Chương 2 và MỞ KHÓA CHƯƠNG 3!"
+      },
+      "units": {
+        "binh_mat_ong_hy_lap": {
+          "name": "Bình Mật Ong",
+          "tooltip": "Bình Mật Ong Thanh Tỉnh (65 Ngũ Cốc, CD 13s) - Hồi +28 HP vùng 3x3 & làm dịu cơn say địch",
+          "detail": "Hồi +28 HP định kỳ cho đồng minh vùng 3x3 và xóa buff tốc độ cơn say của kẻ địch gần đó."
+        },
+        "co_sao_macedonia": {
+          "name": "Cờ Macedonia",
+          "tooltip": "Cờ Sao Macedonia (85 Ngũ Cốc, CD 14s) - Hào quang kỷ luật 3x3 (+30% hỏa lực, -30% sát thương) & xung chấn phá Dàn Đội Hình địch",
+          "detail": "Hào quang kỷ luật 3x3 tăng +30% sát thương, giảm 30% sát thương nhận và phát xung chấn phá Dàn Đội Hình địch."
+        },
+        "linh_sparta": {
+          "name": "Lính Sparta",
+          "tooltip": "Lính Sparta - Chiến binh khiên đồng đứng chốt sẵn ở đầu mỗi hàng Chương 2",
+          "detail": "Đứng chốt sẵn ở mép trái cả 5 hàng của Chương 2 (thay Xe Rượu Bảo Vệ Chương 1). Khi zombie lọt qua tuyến đầu, Lính Sparta sẽ lao lên phản kích quét sạch toàn bộ hàng!"
+        },
+        "binh_thanh_loc": {
+          "name": "Bình Thanh Lọc",
+          "tooltip": "Bình Thanh Lọc (70 Ngũ Cốc, CD 12s) - Phá Dàn Đội Hình Ba Tư, làm chậm 35% & hồi máu 3x3",
+          "detail": "Pha từ ô liu, mật ong và nước suối trong: mỗi 3.4s phát xung thanh lọc phá vỡ liên kết Dàn Đội Hình Ba Tư (3.6s), làm chậm 35% địch và hồi +20 HP cho đồng đội 3x3!"
+        },
+        "ruou_u_dat": {
+          "name": "Rượu Ủ Đất",
+          "tooltip": "Bẫy Rượu Ủ Đất (60 Ngũ Cốc, CD 14s) - Bẫy chôn ngầm chuyên trị Zombie Cưỡi Voi (560 sát thương, choáng 3s & phá giáp kháng hương liệu)",
+          "detail": "Bẫy bình rượu ủ chôn ngầm dưới ô đất: khi Zombie Cưỡi Voi giẫm lên sẽ nổ lớn gây 560 sát thương, làm choáng 3s và PHÁ VỠ VĨNH VIỄN lớp giáp kháng Gừng/Quế của voi chiến (240 sát thương lên zombie thường)!"
+        },
+        "ruou_le_nghi": {
+          "name": "Rượu Lễ Nghi",
+          "tooltip": "Rượu Lễ Nghi Macedonia (85 Ngũ Cốc, CD 14s) - Buff 3x3 tăng tốc bắn, +30% sát thương & giảm 30% sát thương nhận theo nhịp điều độ",
+          "detail": "Hào quang kỷ luật Macedonia vùng 3x3: tăng +30% sát thương, bắn nhanh hơn 22% và giảm 30% sát thương nhận theo chu kỳ điều độ (8.5s tăng cường / 2.5s nghỉ tỉnh táo)!"
+        }
+      },
+      "enemies": {
+        "zombie_ba_tu": "Chiến Binh Ba Tư",
+        "zombie_cam_giao": "Zombie Cầm Giáo",
+        "zombie_tuong_chi_huy": "Tướng Chỉ Huy",
+        "zombie_cuoi_voi": "Zombie Cưỡi Voi",
+        "zombie_cuong_loan": "Zombie Cuồng Loạn",
+        "vua_darius": "Boss Vua Darius III",
+        "zombie_ba_tu_doi_hinh": "Ba Tư Dàn Trận",
+        "zombie_bat_tu_ba_tu": "Quân Bất Tử",
+        "zombie_tuong_ba_tu": "Đại Tướng Ba Tư"
+      },
+      "levels": {
+        "1": {
+          "title": "Bờ Biển Aegean — Rút Lui Có Kỷ Luật",
+          "subtitle": "Đại quân Ba Tư và Voi Chiến ập tới áp đảo — Cầm cự giữ sự tỉnh táo rồi rút lui bảo toàn lực lượng",
+          "intro_text": "Đại quân Ba Tư cuồng men đã đổ bộ cùng chiến tượng! Đừng ham say hay hoảng loạn — hãy lập tuyến giữ nhịp tỉnh táo, rồi rút lui có kỷ luật khi làn sóng áp đảo!",
+          "retreat_dialogue": "Alexander: \"Đoàn voi chiến và đội hình Ba Tư quá dày đặc! Giữ vững kỷ luật, không sa vào hỗn loạn — toàn quân rút lui có trật tự về hẻm núi để chuẩn bị phản công!\""
+        },
+        "2": {
+          "title": "Hẻm Núi Hẹp — Giữ Nhịp Chỉnh Đốn",
+          "subtitle": "Dùng Bẫy Rượu Ủ Đất phá giáp Zombie Cưỡi Voi và cầm chân đoàn quân Ba Tư tại hẻm núi",
+          "intro_text": "Lính Sparta đã đứng chốt sẵn ở đầu mỗi hàng! Hãy chôn Bẫy Rượu Ủ Đất đón đường Zombie Cưỡi Voi — chúng kháng mạnh hương liệu Gừng/Quế nhưng sẽ bị phá giáp và choáng nặng khi giẫm trúng bẫy đất!"
+        },
+        "3": {
+          "title": "Suối Nguồn Thanh Lọc — Hy Lạp Vùng Lên",
+          "subtitle": "Mở khóa Bình Thanh Lọc phá đội hình Zombie Cầm Giáo & Tướng Chỉ Huy ở Đợt Cuối",
+          "intro_text": "Các thành bang Hy Lạp đã vùng lên! Quân Ba Tư bắt đầu tung Zombie Cầm Giáo dàn hàng Phalanx, và ở Đợt Cuối một Zombie Tướng Chỉ Huy sẽ xuất trận tập hợp chúng. Hãy dùng Bình Thanh Lọc phá vỡ đội hình!"
+        },
+        "4": {
+          "title": "Phá Vỡ Vòng Liên Kết Ba Tư",
+          "subtitle": "Tướng Chỉ Huy mở rộng điều phối Chiến Binh Ba Tư, Cầm Giáo và Cuồng Loạn ở Đợt Cuối",
+          "intro_text": "Zombie Tướng Chỉ Huy nay đã điều phối cả Chiến Binh Ba Tư, Cầm Giáo lẫn Zombie Cuồng Loạn! Hãy đặt Bình Thanh Lọc phá đội hình và giữ sẵn Bẫy Rượu Ủ Đất đón Voi Chiến!"
+        },
+        "5": {
+          "title": "Bến Sông Ban Ngày — Bẫy Đất Phá Voi",
+          "subtitle": "Địa hình Vượt Sông (Cột 6-7): Chỉ chôn Bẫy Rượu Ủ Đất dưới đáy sông, dàn tuyến giữ bờ tây trước Tướng Chỉ Huy & Voi Chiến",
+          "intro_text": "Quân Ba Tư đang dồn hàng dọc vượt bến sông cạn (Cột 6-7)! Mặt nước không thể đặt bình rượu thường, nhưng bạn có thể chôn Bẫy Rượu Ủ Đất dưới đáy sông để chặn Voi Chiến trước khi chúng bước lên bờ càn quét!"
+        },
+        "6": {
+          "title": "Đêm Trăng Vượt Sông — Lễ Nghi Macedonia",
+          "subtitle": "Ban Đêm (Cơn Say Cuồng Loạn): Địch vượt sông âm thầm và đánh nhanh hơn 15% — Dùng Bình Thanh Lọc & Rượu Lễ Nghi giữ bến",
+          "intro_text": "Dưới ánh trăng đêm bên bờ sông, quân Ba Tư bơi ngầm vượt dòng nhanh hơn và cơn say cuồng khiến chúng đánh nhanh hơn 15%! Hãy dùng Bình Thanh Lọc làm dịu men đêm và Rượu Lễ Nghi giữ vững kỷ luật binh đoàn Macedonia!"
+        },
+        "7": {
+          "title": "Mưa Giông Sông Granicus",
+          "subtitle": "Mưa Giông Tầm Tã trên Sông: Giảm 20% tầm bắn Cung Thủ, nước mưa làm loãng bẫy để lâu — Địch khép chặt Phalanx Giáo áp sát bờ",
+          "intro_text": "Mưa giông sấm chớp trút xuống sông Granicus! Trời mưa làm giảm 20% tầm bắn Cung Thủ nhưng cũng làm loãng bẫy rượu chôn quá lâu — hãy đặt Bẫy Rượu Ủ Đất đúng nhịp khi Voi Chiến và Phalanx Giáo áp sát bờ sông!"
+        },
+        "8": {
+          "title": "Đêm Sương Mù Bến Issus",
+          "subtitle": "Đêm Trăng Sương Mù & Gió Lốc: Tầm nhìn hạn chế, các toán Cuồng Loạn & Song Tướng Chỉ Huy đột kích bất ngờ từ màn sương",
+          "intro_text": "Sương mù dày đặc và gió lốc che phủ bến sông đêm trước cổng Gaugamela! Nhiều toán Cuồng Loạn sẽ bất ngờ lao ra từ làn sương — hãy phủ kín hỏa lực cả 5 hàng và giữ vững bờ tây trước Song Tướng Chỉ Huy!"
+        },
+        "9": {
+          "title": "Trận Quyết Chiến Gaugamela — Vua Darius III",
+          "subtitle": "Đại chiến 6 đợt chuyển pha động (Ban Ngày → Hoàng Hôn Mưa Giông → Đêm Tối Bão Táp): Vua Darius III (8500 HP) xuất trận ngay từ Đợt 1!",
+          "intro_text": "Hôm nay là Trận Quyết Chiến Gaugamela! Trận đánh sẽ kéo dài từ ban ngày nắng ráo, chuyển sang hoàng hôn mưa giông rồi bùng nổ trong đêm tối bão táp — Vua Darius III (8500 HP) thân chinh ra trận ngay từ Đợt 1, hãy giữ vững sự tỉnh táo đến phút cuối!"
+        }
+      },
+      "encyclopedia": {
+        "binh_mat_ong_hy_lap": {
+          "name": "Bình Mật Ong Thanh Tỉnh",
+          "category": "Đơn vị mới",
+          "description": "Biểu trưng cho sự điều độ & làm dịu men say của người Hy Lạp cổ đại! Định kỳ mỗi 4 giây hồi +28 HP cho đồng minh vùng 3x3 và làm dịu cơn cuồng nộ của kẻ địch gần đó.",
+          "tip": "Mẹo: Giá 65 Ngũ Cốc, hồi chiêu 13 giây — đặt sau tuyến trước giúp đồng minh trụ cực bền!"
+        },
+        "co_sao_macedonia": {
+          "name": "Cờ Sao Macedonia (Mặt Trời Vergina)",
+          "category": "Đơn vị mới",
+          "description": "Biểu tượng kỷ luật, gắn kết và bản lĩnh tỉnh táo của binh đoàn Macedonia! Tỏa hào quang 3x3 giúp đồng đội +30% hỏa lực, -30% sát thương nhận và phá vỡ Dàn Đội Hình địch!",
+          "tip": "Mẹo: Giá 85 Ngũ Cốc, hồi chiêu 14 giây — sức mạnh đến từ kỷ luật và sự tỉnh táo!"
+        },
+        "linh_sparta": {
+          "name": "Lính Sparta Chốt Hàng",
+          "category": "Chốt chặn Chương 2",
+          "description": "Chiến binh Sparta khiên đồng đứng chốt sẵn ở mép trái cả 5 hàng của Chương 2 (thay vai trò Xe Rượu Bảo Vệ Chương 1). Khi zombie lọt qua tuyến đầu, Lính Sparta sẽ lao lên phản kích quét sạch hàng đó!",
+          "tip": "Mẹo: Lính Sparta được bố trí sẵn ở đầu mỗi hàng — hãy bảo toàn tuyến phòng thủ phía trước để giữ lực lượng dự bị này!"
+        },
+        "binh_thanh_loc": {
+          "name": "Bình Thanh Lọc Hy Lạp",
+          "category": "Đơn vị mới",
+          "description": "Pha từ ô liu, mật ong và nước suối trong — phát xung thanh lọc phá vỡ liên kết Dàn Đội Hình Ba Tư, làm chậm 35% địch và hồi +20 HP cho đồng đội vùng 3x3!",
+          "tip": "Mẹo: Giá 70 Ngũ Cốc, hồi chiêu 12s — khắc tinh của Chiến Binh Ba Tư Dàn Trận!"
+        },
+        "ruou_u_dat": {
+          "name": "Bẫy Rượu Ủ Đất",
+          "category": "Bẫy đặc trị mới",
+          "description": "Bình rượu ủ chôn ngầm dưới ô đất! Khi Zombie Cưỡi Voi giẫm lên sẽ nổ lớn gây 560 sát thương, choáng 3 giây và PHÁ VỠ VĨNH VIỄN lớp giáp kháng hương liệu & đà càn quét của voi chiến!",
+          "tip": "Mẹo: Giá 60 Ngũ Cốc, hồi chiêu 14s — luôn mang theo ở các màn có Zombie Cưỡi Voi vì voi kháng mạnh Gừng/Quế!"
+        },
+        "ruou_le_nghi": {
+          "name": "Bình Rượu Lễ Nghi Macedonia",
+          "category": "Đơn vị mới",
+          "description": "Hào quang kỷ luật Macedonia 3x3 tăng +30% sát thương, tốc độ bắn và giảm 30% sát thương nhận theo chu kỳ điều độ (8.5s hoạt động / 2.5s nghỉ tỉnh táo)!",
+          "tip": "Mẹo: Giá 85 Ngũ Cốc, hồi chiêu 14s — đặt giữa đội hình để tăng mạnh sức phản công!"
+        },
+        "zombie_ba_tu": {
+          "name": "Chiến Binh Ba Tư Dàn Trận",
+          "category": "Kẻ địch mới",
+          "description": "Khi đứng kề đồng đội cùng hàng hoặc hàng liền kề sẽ kích hoạt Dàn Đội Hình (vòng khiên & dây liên kết ánh kim): tăng giáp mạnh, kháng choáng và tăng sức đánh!",
+          "tip": "Khắc chế: Dùng Bình Thanh Lọc phát xung thanh lọc hoặc đổ Hào Rượu để cắt đứt liên kết!"
+        },
+        "zombie_cuoi_voi": {
+          "name": "Zombie Cưỡi Voi Ba Tư",
+          "category": "Kẻ địch mới",
+          "description": "Voi chiến hạng nặng máu cực trâu (~860 HP) bọc giáp càn quét: KHÁNG MẠNH hương liệu thông thường (chỉ nhận 30% sát thương từ Rượu Gừng/Quế Hồi, miễn thiêu đốt & hầu như miễn làm chậm) cho đến khi bị phá giáp!",
+          "tip": "Khắc chế đặc trị: Chôn Bẫy Rượu Ủ Đất đón đường để nổ gây 560 sát thương, choáng 3 giây và phá tan lớp giáp càn quét!"
+        },
+        "zombie_cuong_loan": {
+          "name": "Zombie Cuồng Loạn",
+          "category": "Kẻ địch mới",
+          "description": "Say men điên cuồng — lao tới cực nhanh (~34 px/giây) và chém liên hoàn tốc độ cao, nhưng máu mỏng!",
+          "tip": "Khắc chế: Đặt Lính Sparta tuyến đầu chặn lại kết hợp Bình Thanh Lọc làm chậm để tiêu diệt nhanh!"
+        },
+        "zombie_cam_giao": {
+          "name": "Zombie Cầm Giáo Dàn Trận",
+          "category": "Kẻ địch mới",
+          "description": "Chiến binh Phalanx cầm giáo dài & khiên đồng! Đâm giáo tầm xa hơn bộ binh thường và khi đứng trong đội hình sẽ tăng mạnh chống chịu (+14% kháng đạn thường cộng dồn cùng Dàn Đội Hình)!",
+          "tip": "Khắc chế: Dùng Bình Thanh Lọc hoặc Hào Rượu phá vỡ thế Phalanx để xóa giáp đội hình!"
+        },
+        "zombie_tuong_chi_huy": {
+          "name": "Zombie Tướng Chỉ Huy",
+          "category": "Thủ lĩnh đội hình",
+          "description": "Thủ lĩnh điều phối đội hình Ba Tư (~540 HP)! Khi xuất hiện sẽ giơ trượng tập hợp các zombie xung quanh vào đội hình phối hợp (tăng nhịp đánh, giữ cự ly đội hình) và gọi thêm quân nghe lệnh trên các hàng lân cận!",
+          "tip": "Khắc chế: Dùng Bình Thanh Lọc cắt đứt liên kết chỉ huy và dồn hỏa lực hạ Tướng Chỉ Huy trước!"
+        },
+        "vua_darius": {
+          "name": "Boss: Vua Darius III",
+          "category": "Trùm cuối Chương 2",
+          "description": "Hoàng đế Ba Tư siêu trâu (8500 HP) — Xuất hiện NGAY TỪ ĐẦU Màn 9 và trụ vững xuyên suốt 6 đợt! Giảm mạnh sát thương khi chốt hậu phương chỉ huy & còn Tướng/cận vệ, liên tục triệu hồi Zombie Tướng Chỉ Huy qua từng đợt trước khi thân chinh tổng tiến công ở Đợt Cuối!",
+          "tip": "Khắc chế: Dọn nhanh các Zombie Tướng Chỉ Huy để phá lá chắn hộ giá của Vua Darius III, kết hợp Bình Thanh Lọc, Rượu Lễ Nghi và Bẫy Rượu Ủ Đất!"
+        },
+        "zombie_ba_tu_doi_hinh": {
+          "name": "Chiến Binh Ba Tư Dàn Trận",
+          "category": "Kẻ địch mới",
+          "description": "Khi đứng kề đồng đội sẽ kích hoạt Dàn Đội Hình giảm sát thương nhận và tăng sức đánh!",
+          "tip": "Khắc chế: Dùng Bình Thanh Lọc hoặc Hào Rượu phá vỡ liên kết!"
+        },
+        "zombie_bat_tu_ba_tu": {
+          "name": "Đội Quân Bất Tử Ba Tư",
+          "category": "Kẻ địch mới",
+          "description": "Binh chủng tinh nhuệ máu cao luôn kích hoạt Dàn Đội Hình!",
+          "tip": "Khắc chế: Phá đội hình bằng Bình Thanh Lọc trước khi kết liễu!"
+        },
+        "zombie_tuong_ba_tu": {
+          "name": "Boss: Đại Tướng Ba Tư",
+          "category": "Kẻ địch mới",
+          "description": "Tổng chỉ huy đội hình Ba Tư triệu hồi cận vệ 4 hướng!",
+          "tip": "Khắc chế: Phá đội hình liên tục bằng Bình Thanh Lọc!"
+        }
+      }
+    }
+  },
+  "en": {
+    "ui": {
+      "lang_tooltip": "Switch language Vietnamese / English",
+      "menu": {
+        "title": "CHAPTER 1: ANCIENT BREWERY",
+        "subtitle": "Select Stage 1 to Stage 9 to defend the courtyard and defeat General Sun Tzu",
+        "chapter_1_tab": "Ch. 1: Ancient China (9 Stages)",
+        "chapter_2_tab": "Ch. 2: Ancient Greece (9 Stages)",
+        "story_btn": "Story",
+        "story_tooltip": "Replay the opening story of the selected chapter",
+        "intro_btn": "About",
+        "intro_tooltip": "View game introduction, core message & privacy notice",
+        "mute_on": "BGM: ON",
+        "mute_off": "BGM: OFF",
+        "mute_tooltip": "Toggle background music (Key M)",
+        "progress": "Chapter 1 Progress: {done} / {total} cleared  |  Unlocked up to Stage {max}{suffix}",
+        "progress_chapter": "Chapter {chapter} Progress: {done} / {total} cleared  |  Unlocked up to Stage {max}{suffix}",
+        "chapter_2_unlocked": "  |  ★ CHAPTER 2 UNLOCKED!",
+        "chapter_3_unlocked": "  |  ★ CHAPTER 3 UNLOCKED!",
+        "reset_btn": "Reset Progress",
+        "reset_confirm": "Click again to confirm",
+        "level_label": "STAGE {num}{tag}",
+        "tutorial_tag": " (TUTORIAL)",
+        "status_completed": "★ CLEARED",
+        "status_ready": "▶ READY",
+        "status_locked": "LOCKED",
+        "locked_hint": "Complete Stage {prev} to unlock this stage.",
+        "level_meta": "{waves} waves  •  {zombies} Zombies"
+      },
+      "hud": {
+        "resource_title": "Grain",
+        "shovel_label": "Shovel",
+        "shovel_tooltip": "Shovel (Remove a unit and refund 30% of its base Grain cost)",
+        "lock_badge": "LOCKED",
+        "pause_btn": "Pause",
+        "pause_tooltip": "Pause game (Esc / P)",
+        "mute_on": "BGM: ON",
+        "mute_off": "BGM: OFF",
+        "mute_tooltip": "Toggle background music (Key M)",
+        "restart_btn": "Restart",
+        "restart_tooltip": "Restart current stage",
+        "menu_btn": "Menu",
+        "menu_tooltip": "Return to Stage Select",
+        "continue_btn": "Continue",
+        "header_status": "Ch. {chapter} - Stage {level}  |  Zombies: {defeated} / {total}",
+        "caption_intro_briefing": "{title}  |  Click Continue to view mechanic guide",
+        "caption_intro_read": "{title}  |  Read the briefing to start preparing",
+        "caption_briefing_open": "{title}  |  Reviewing new mechanic...",
+        "caption_grace": "Prepare your defense ({sec}s) — Place Ferment Jars!",
+        "caption_wave_upgrade": "{title} | Wave {wave}/{total} (Click Jar/Brew to Upgrade)",
+        "caption_wave": "{title}  |  Wave {wave} / {total}"
+      },
+      "pause": {
+        "title": "PAUSED",
+        "subtitle": "Press Esc or P to resume battle",
+        "resume": "Resume",
+        "restart": "Restart Stage",
+        "mute_on": "Music: ON",
+        "mute_off": "Music: OFF",
+        "lang_btn": "Language: English (VI / [EN])",
+        "menu": "Stage Select"
+      },
+      "restart_confirm": {
+        "title": "Restart current stage?",
+        "desc": "The battlefield will reset to the beginning (your unlock progress stays safe).",
+        "confirm": "Restart Now",
+        "cancel": "Keep Playing"
+      },
+      "upgrade": {
+        "confirm_btn": "Upgrade ({cost} Grain)",
+        "close_btn": "Close",
+        "success_banner": "UPGRADE COMPLETE!",
+        "chum_title": "Upgrade Ferment Jar (Tier 2)",
+        "chum_desc": "Doubles Grain production speed (every 4.2s) and restores full HP!",
+        "ruou_title": "Upgrade {name} (Tier 2)",
+        "ruou_desc": "Fires 2 brew drops in rapid succession with increased damage!"
+      },
+      "fusion": {
+        "need_ruou_banner": "Drop onto a Primal Brew jar!",
+        "already_fused_banner": "This jar is already infused!",
+        "ginger_success": "FUSION SUCCESS: GINGER BREW!",
+        "spice_success": "FUSION SUCCESS: CINNAMON ANISE BREW!"
+      },
+      "discovery": {
+        "confirm_continue": "Got It / Continue",
+        "confirm_start": "Got It / Start",
+        "next_remaining": "Next ({count} left)",
+        "default_category": "New Discovery"
+      },
+      "end": {
+        "win_title": "VICTORY!",
+        "win_ch1_title": "CHAPTER 1 CLEARED!",
+        "win_tutorial_desc": "You completed the Chapter 1 Tutorial! Stage {next} is now unlocked.",
+        "win_level_desc": "You cleared Chapter {chapter} - Stage {level} ({title})! Stage {next} is now unlocked.",
+        "win_ch1_desc": "Outstanding! You defeated General Sun Tzu, completed Chapter 1, and UNLOCKED CHAPTER 2!",
+        "next_level_btn": "Continue to Stage {next}",
+        "restart_btn": "Replay",
+        "restart_level_btn": "Retry Stage",
+        "restart_tutorial_btn": "Retry Tutorial",
+        "menu_btn": "Stage Select",
+        "lose_title": "DEFEAT!",
+        "lose_tutorial_desc": "Ancient Zombies broke past the Emergency Cart into your home! Try the tutorial again.",
+        "lose_level_desc": "Ancient Zombies breached your defense in Chapter {chapter} - Stage {level}! Try again."
+      },
+      "banners": {
+        "final_wave": "FINAL WAVE APPROACHING!",
+        "big_wave": "HUGE WAVE APPROACHING!",
+        "stone_wave": "CATAPULT SIEGE WAVE!",
+        "siege_5_lanes": "ALL-OUT 5-LANE SIEGE!",
+        "assault_5_lanes": "5-LANE GRAND ASSAULT!",
+        "boss_final_wave": "FINAL WAVE! GENERAL SUN TZU ENTERS!",
+        "cart_launched": "EMERGENCY CART LAUNCHED!",
+        "boss_rally_push": "BAGUA FORMATION: ADVANCE!",
+        "boss_bat_quai_milestone": "GRAND BAGUA FORMATION! SUN TZU SUMMONS {count} ESCORTS!",
+        "boss_bat_quai": "BAGUA FORMATION: {count} ESCORTS SUMMONED!",
+        "boss_speed_boost": "BAGUA FORMATION: SWIFT MARCH (+35% SPEED)!"
+      },
+      "speakers": {
+        "than_nong": "Shennong",
+        "alert": "ALERT",
+        "alexander": "Alexander"
+      },
+      "select": {
+        "stage_header": "CHAPTER {chapter} - STAGE {level}: {title}",
+        "back_menu": "Stage Select",
+        "enemies_header": "ENEMIES APPEARING IN THIS STAGE:",
+        "loadout_header": "BATTLE LOADOUT TRAY (Max 6 — Click a card to remove):",
+        "loadout_count": "Selected: {count} / {max}",
+        "vault_header": "UNLOCKED BREW & UNIT VAULT (Hover for stats & counters, click to select):",
+        "hover_hint": "Tip: Hover over any icon to inspect Grain cost, cooldown, and tactical counters.",
+        "hover_hint_ch2": "Ch. 2 Tip: Max 1 Spice unit (Ginger OR Anise, or none) — Bring Buried Clay Trap to counter War Elephants!",
+        "ch2_spice_rule": "⚠ Ch. 2 Rule: Max {max} Spice unit (Ginger OR Anise, or none) — Selected: {used}/{max}",
+        "spice_locked_tag": "✕ Max 1",
+        "spice_blocked_tooltip": "⚠ Locked: Chapter 2 allows at most 1 Spice unit (Warm Ginger OR Anise Spice). Remove your selected Spice first to switch!",
+        "recommended_btn": "Recommended",
+        "start_btn": "START BATTLE",
+        "empty_slot": "Empty Slot #{num}",
+        "tooltip_stats": "Cost: {cost} Grain  |  Cooldown: {cd}s"
+      }
+    },
+    "story": {
+      "skip_btn": "Skip",
+      "continue_btn": "Continue",
+      "ch1": {
+        "badge": "★  CHAPTER 1 OPENING STORY — ANCIENT CHINA  ★",
+        "title": "THE VILLAGE UNDER THE DRUNKEN FOG",
+        "quote": "\"When intoxication clouds reason, only sobriety and moderation can save the harvest!\"",
+        "body": "[fill]Long ago, a peaceful farming village nestled beneath the hills thrived on golden grain harvests. One fateful dusk, a frenzied alcohol mist swept through the valley, turning reckless revelers into mindless [b]Ancient Zombies[/b] marching straight for the granaries.\n\nGuided by [b]Shennong[/b], you harness traditional fermentation jars and warming herbs like Warm Ginger and Cinnamon Anise to purify the haze — turning the zombies' own intoxication against them while upholding clear-headed sobriety to defend the village![/fill]",
+        "theme": "Chapter 1 Message: Push back against alcohol harm — triumph through clarity, herbs, and self-control."
+      },
+      "ch2": {
+        "badge": "★  CHAPTER 2 OPENING STORY — ANCIENT GREECE  ★",
+        "title": "THE PERSIAN INVASION & MACEDONIAN DISCIPLINE",
+        "quote": "\"Steel discipline, clear minds, and moderation will shatter every frenzied tide!\"",
+        "body": "[fill]The wave of drunken frenzy reaches the Mediterranean! Under King Darius III, the [b]frenzied Persian army[/b] — backed by linked Formation Warriors and towering War Elephants — overwhelms the Greek frontier in the opening clashes.\n\nFacing impossible odds, [b]Alexander the Great[/b], the [b]Macedonian Phalanx[/b], and the [b]Spartan[/b] shieldbearers swear an oath of discipline, sobriety, and moderation. From an orderly tactical retreat, the united Greek city-states rise to purify the mist, halt the war elephants, and counterattack all the way to Gaugamela![/fill]",
+        "theme": "Chapter 2 Message: Unity, discipline, and sober moderation build lasting strength and victory."
+      }
+    },
+    "info": {
+      "badge": "★  INTRODUCTION & CORE MESSAGE  ★",
+      "title": "BIA VS. ZOMBIE — STAY SHARP & SOBER",
+      "quote": "\"Push back against alcohol harm — keep a clear mind, moderation, and self-control!\"",
+      "story": "[fill][b]• Humorous Ancient Legend:[/b] Tipsy Zombies march on the harvest, lured by intoxicating fumes. Guided by Shennong, you turn fermentation against them — making those who succumb to drink stagger, lose strength, and fire arrows wildly off target![/fill]",
+      "core_message": "[fill][b]• Core Message:[/b] Beneath its lighthearted historical comedy, this game promotes awareness against alcohol harm in everyday life. Giving in to alcohol erodes stamina, clarity, and accuracy — true defenders triumph through sobriety, discipline, and knowing when to stop.[/fill]",
+      "closing": "Stay clear-headed and disciplined to protect the courtyard and peaceful harvests!",
+      "disclaimer": "[fill][b]Disclaimer:[/b] This is a fictional strategy game created for entertainment and positive awareness against alcohol harm. It does not promote or encourage alcohol consumption. All historical names, characters, and settings are fictionalized for gameplay.[/fill]",
+      "privacy": "[fill][b]Privacy Notice:[/b] This game does not collect, store, or transmit any personal player data to external servers. Your stage progress and settings are stored strictly locally on your device or browser storage.[/fill]",
+      "continue_btn": "Continue / Start"
+    },
+    "ch1": {
+      "chapter_title": "CHAPTER 1: ANCIENT BREWERY",
+      "menu_subtitle": "Select Stage 1 to Stage 9 to defend the courtyard and defeat General Sun Tzu",
+      "boss_name": "GENERAL SUN TZU ZOMBIE",
+      "units": {
+        "chum_u_men": {
+          "name": "Ferment Jar",
+          "tooltip": "Ferment Jar (50 Grain) - Periodically produces Grain",
+          "detail": "Generates +25 Grain periodically to fund your defense. Can be upgraded to Tier 2 (75 Grain) for double Grain speed!"
+        },
+        "ruou_so_khai": {
+          "name": "Primal Brew",
+          "tooltip": "Primal Brew (100 Grain) - Fires brew drops down its lane",
+          "detail": "Fires steady brew drops along its lane. Upgrade to Tier 2 for double volleys, or fuse with Warm Ginger / Anise Spice!"
+        },
+        "lu_dat_nung": {
+          "name": "Clay Urn",
+          "tooltip": "Clay Urn (50 Grain) - High HP wall that blocks zombies",
+          "detail": "Sturdy 420 HP defensive wall that holds zombies back while ranged units fire. Vulnerable to Log-Bearer Zombies (3x smash damage)."
+        },
+        "binh_ruou_vo": {
+          "name": "Broken Jar",
+          "tooltip": "Broken Jar (75 Grain, 15s CD) - Spills a 20s Brew Moat (-50% speed, -30% dmg)",
+          "detail": "Spills a 20s Brew Moat (spreads forward if empty): slows zombies by 50%, cuts damage by 30%, makes Archers miss, and disrupts Formation Synergy!"
+        },
+        "gung_am": {
+          "name": "Warm Ginger",
+          "tooltip": "Warm Ginger (40 Grain, 10s CD) - Fuse onto Primal Brew for Ginger Brew (+50% dmg & fire)",
+          "detail": "Spice Fusion card: drop onto a placed Primal Brew to forge Ginger Brew — firing fiery shots (+50% dmg, burn DoT, pierces shields)!"
+        },
+        "que_hoi": {
+          "name": "Anise Spice",
+          "tooltip": "Cinnamon Anise (60 Grain, 15s CD) - Fuse onto Primal Brew for AOE slow & stun",
+          "detail": "Spice Fusion card: drop onto a placed Primal Brew to forge Anise Brew — dealing AOE slow and brief stun to halt Cavalry & crowds!"
+        },
+        "binh_ruou_tran_men": {
+          "name": "Mist Jar",
+          "tooltip": "Aged Mist Jar (75 Grain, 12s CD) - 3x3 mist cuts boulder/arrow dmg by 60% & slows Catapults",
+          "detail": "Projects a 3x3 protective mist that cuts incoming boulder & arrow damage by 60% and slows Catapult Zombie firing speed by 50%!"
+        },
+        "ruou_gung": {
+          "name": "Ginger Brew"
+        },
+        "ruou_que_hoi": {
+          "name": "Anise Brew"
+        }
+      },
+      "enemies": {
+        "zombie_co_dai": "Ancient Zombie",
+        "zombie_vac_go": "Log-Bearer Zombie",
+        "zombie_cung_thu": "Archer Zombie",
+        "zombie_xe_thang": "Ladder Cart",
+        "zombie_cam_khien": "Shield Zombie",
+        "zombie_ky_binh": "Cavalry Zombie",
+        "zombie_may_ban_da": "Catapult Zombie",
+        "zombie_ton_tu": "Boss Sun Tzu"
+      },
+      "tutorial": {
+        "step0_dialogue": "Zombies are marching to ruin the harvest! First, click the falling golden Grain kernels to gather brewing resources!",
+        "step1_dialogue": "Well done! Now select the Ferment Jar card (50 Grain) and place it on the highlighted tile at Row 3, Column 1 to produce Grain automatically!",
+        "step2_dialogue": "Excellent! The Ferment Jar is brewing. Collect more golden Grain until you reach 100 Grain to prepare your defense!",
+        "step2_alert": "An Ancient Zombie is approaching on Row 3! Place a Primal Brew (100 Grain) in the same lane to take it down!",
+        "step3_dialogue": "When zombies crowd a lane, place a sturdy Clay Urn (50 Grain) up front to block them! If any slip through, the Emergency Cart at the start of the lane will crush them all!",
+        "step4_dialogue": "The final wave is advancing across multiple lanes! Freely deploy your defenses to repel all Ancient Zombies!",
+        "caption_0": "Tutorial 1/5: Collect golden Grain (reach 50)",
+        "caption_1": "Tutorial 2/5: Place Ferment Jar at Row 3, Col 1",
+        "caption_2": "Tutorial 3/5: Gather 100 Grain & place Primal Brew",
+        "caption_3": "Tutorial 4/5: Defend with Clay Urn & Emergency Cart",
+        "caption_4": "Tutorial 5/5: Final Wave incoming!",
+        "caption_5": "Chapter 1 Tutorial Complete!"
+      },
+      "levels": {
+        "1": {
+          "title": "Brewery Basics",
+          "subtitle": "Learn Grain, Ferment Jar, Primal Brew, Clay Urn, and the Emergency Cart",
+          "intro_text": "Zombies are marching to ruin the harvest! First, click the falling golden Grain kernels to gather brewing resources!"
+        },
+        "2": {
+          "title": "Shattered Moat",
+          "subtitle": "Use Broken Jar to spill a 20s Brew Moat (-50% speed & -30% dmg) against Log Zombies",
+          "intro_text": "Stage 2 - Shattered Moat: You have 14s to set up Ferment Jars before zombies arrive! Place Broken Jar (75 Grain, 15s CD) to create a 20s Brew Moat that slows Log Zombies by 50% and cuts their damage by 30%!"
+        },
+        "3": {
+          "title": "Rain of Arrows",
+          "subtitle": "Archer Zombies stop 3 tiles away to snipe — drench them in Brew Moat to make them miss!",
+          "intro_text": "Stage 3 - Rain of Arrows: Use the 15s warm-up to build your economy! Archer Zombies stop 3 tiles away to shoot arrows — spill Broken Jar beneath them to make them tipsy (50% slower fire rate & wild misses)!"
+        },
+        "4": {
+          "title": "Cloud Ladders & Upgrades",
+          "subtitle": "Unlock Tier 2 Upgrades for Ferment Jar & Primal Brew — stop Ladder Carts before they deploy!",
+          "intro_text": "Stage 4 - Cloud Ladders: You have 15s to prepare! Click a placed Ferment Jar (75) or Primal Brew (100) to UPGRADE it. Destroy Ladder Cart Zombies before they plant ladders over your wall!"
+        },
+        "5": {
+          "title": "Iron Shield Wall",
+          "subtitle": "Shield Zombies arrive! They block standard shots — upgrade firepower & lay down Brew Moats!",
+          "intro_text": "Stage 5 - Iron Shield Wall: You have 15s to warm up! Shield Zombies block over half of normal projectile damage. Upgrade Primal Brew to Tier 2 and use Brew Moats to crack their line!"
+        },
+        "6": {
+          "title": "Cavalry & Spice Fusion",
+          "subtitle": "Unlock Warm Ginger & Anise Spice (Fusion) to halt charging Cavalry Zombies!",
+          "intro_text": "Stage 6 - Cavalry & Fusion: You have 16s to prepare! Drop Warm Ginger (40) or Anise Spice (60) onto Primal Brew to forge Ginger Brew (shield-piercing fire) and Anise Brew (AOE slow) against Cavalry Zombies!"
+        },
+        "7": {
+          "title": "Stone Catapult Siege",
+          "subtitle": "Catapult Zombies hurl boulders from afar — unlock Aged Mist Jar to shield your formation!",
+          "intro_text": "Stage 7 - Stone Catapult Siege: You have 16s to prepare! Catapult Zombies lob heavy boulders from long range. Place Aged Mist Jar (75) in your formation to cut boulder damage by 60% and slow Catapult fire rate!"
+        },
+        "8": {
+          "title": "Grand Siege Battle",
+          "subtitle": "Combined 5-lane assault of every enemy type — combine Upgrades, Fusion & Mist Jars to hold!",
+          "intro_text": "Stage 8 - Grand Siege Battle: You have 17s to form ranks! Cavalry, Shields, Ladder Carts, Archers, and Catapults attack across all 5 lanes. Combine Upgrades, Ginger Brew, Anise Brew, and Aged Mist Jars!"
+        },
+        "9": {
+          "title": "Boss: General Sun Tzu",
+          "subtitle": "All-out 5-lane defense & final showdown with Boss General Sun Tzu to clear Chapter 1!",
+          "intro_text": "Stage 9 - Boss Sun Tzu: You have 18s to fortify! In the Final Wave, Boss General Sun Tzu (1250 HP) enters the center lane — every 12s and at 75% & 40% HP he waves his fan to summon Bagua Formation escorts all around him!"
+        }
+      },
+      "encyclopedia": {
+        "binh_ruou_vo": {
+          "name": "Broken Jar (Brew Moat)",
+          "category": "New Mechanic",
+          "description": "Select Broken Jar and place it on an empty tile to spill a 20-second Brew Moat: slows zombies by 50%, reduces their attack damage by 30%, and makes them stagger!",
+          "tip": "Tip: If the tile in front is also empty, the Brew Moat spreads forward. Costs 75 Grain, 15s cooldown."
+        },
+        "nang_cap_ky_thuat": {
+          "name": "Jar & Brew Upgrades (Tier 2)",
+          "category": "New Feature",
+          "description": "From Stage 4 onward, click directly on any placed Ferment Jar or Primal Brew (with no card selected) to open the Tier 2 Upgrade panel!",
+          "tip": "Ferment Jar Tier 2 (75 Grain): 2x Grain speed • Primal Brew Tier 2 (100 Grain): fires 2 brew drops per volley!"
+        },
+        "gung_am": {
+          "name": "Spice Fusion: Warm Ginger",
+          "category": "New Feature",
+          "description": "Select Warm Ginger (40 Grain) and click a placed Primal Brew to fuse it into Ginger Brew — firing fiery shots (+50% damage, burn DoT, pierces shields)!",
+          "tip": "Tip: Valid Primal Brew tiles glow while holding a Spice card. 10s cooldown."
+        },
+        "que_hoi": {
+          "name": "Spice Fusion: Cinnamon Anise",
+          "category": "New Feature",
+          "description": "Select Anise Spice (60 Grain) and click a placed Primal Brew to fuse it into Anise Brew — firing shots that slow and briefly stun in an area!",
+          "tip": "Tip: Pairing Anise Brew crowd control with Ginger Brew damage melts crowds and Cavalry!"
+        },
+        "binh_ruou_tran_men": {
+          "name": "Aged Mist Jar",
+          "category": "New Unit",
+          "description": "Aged Mist Jar — Emits a 3x3 protective mist that cuts incoming boulder & arrow damage by 60% and slows Catapult Zombie fire rate by 50%!",
+          "tip": "Tip: 75 Grain, 12s CD — place in the center of your formation to protect Jars and Brews!"
+        },
+        "zombie_vac_go": {
+          "name": "Log-Bearer Zombie",
+          "category": "New Enemy",
+          "description": "Log-Bearer Zombie — Carries a heavy wooden ram, has high HP, and smashes Clay Urns 3x faster than normal zombies!",
+          "tip": "Counter: Spill a Broken Jar Brew Moat ahead of it to slow it by 50% and weaken its ramming strikes by 30%."
+        },
+        "zombie_cung_thu": {
+          "name": "Archer Zombie",
+          "category": "New Enemy",
+          "description": "Archer Zombie — Stops at range to fire arrows at your jars. Block with Clay Urns or soak it in a Brew Moat to make it shoot off target!",
+          "tip": "Counter: Tipsy Archers in a Brew Moat fire 50% slower and frequently overshoot!"
+        },
+        "zombie_xe_thang": {
+          "name": "Ladder Cart Zombie",
+          "category": "New Enemy",
+          "description": "Ladder Cart Zombie — Stops upon hitting a defense unit to plant its ladder cart, sending a soldier behind your wall and letting trailing zombies climb over!",
+          "tip": "Counter: Upgrade Primal Brew to Tier 2 or focus firepower to destroy it before the ladder is planted!"
+        },
+        "zombie_cam_khien": {
+          "name": "Shield Zombie",
+          "category": "New Enemy",
+          "description": "Shield Zombie — Raises an iron-rimmed shield that cuts standard projectile damage (takes ~45% damage) until the shield breaks!",
+          "tip": "Counter: Use Ginger Brew (fire), Anise Brew, or Brew Moats to deal 100% damage through its shield!"
+        },
+        "zombie_ky_binh": {
+          "name": "Cavalry Zombie",
+          "category": "New Enemy",
+          "description": "Cavalry Zombie — Charges swiftly on horseback (~31 px/sec), quickly punishing lightly defended lanes!",
+          "tip": "Counter: Drop a Broken Jar Brew Moat in its path to make the horse slip, lose speed, and stagger!"
+        },
+        "zombie_may_ban_da": {
+          "name": "Catapult Zombie",
+          "category": "New Enemy",
+          "description": "Catapult Zombie — Halts at siege range to hurl arcing boulders that deal splash damage to your jars and nearby tiles!",
+          "tip": "Counter: Place an Aged Mist Jar to reduce boulder damage by 60% and slow its firing cadence by 50%!"
+        },
+        "zombie_ton_tu": {
+          "name": "Boss: General Sun Tzu",
+          "category": "New Boss",
+          "description": "Boss: General Sun Tzu (1250 HP) — Master of war! Periodically and at 75% & 40% HP, he waves his feather fan to summon Bagua Formation escorts around him (top, bottom, front, back) and takes 25% less damage while escorts live!",
+          "tip": "Counter: Clear his escorts quickly with Anise Brew + Brew Moat to break his damage reduction, then burst him with Tier 2 Ginger Brew!"
+        }
+      }
+    },
+    "ch2": {
+      "chapter_title": "CHAPTER 2: ANCIENT GREECE",
+      "boss_name": "KING DARIUS III",
+      "menu_subtitle": "9-Stage Arc: Disciplined Retreat → Greek Uprising → Macedonian Gaugamela",
+      "menu_arc_note": "New: Spartan (Lane Guard) • Buried Trap • Purify Jar • Ceremony Jar • Boss Darius III",
+      "coming_soon": "Chapter 3 will continue the journey in a future update.",
+      "weather": {
+        "day_clear": "☀ Daylight — Clear Visibility",
+        "river_day": "🌊 Daylight — Shallow River Fords",
+        "night_moon": "🌙 Moonlit Night — Frenzied Rage (+15% Atk Spd)",
+        "rain_storm": "⛈ Heavy Rainstorm — Slippery Ground (-20% Archer Range)",
+        "night_fog": "🌫 Moonlit Fog & Gale — Ambush Alert",
+        "dusk_storm": "🌦 Dusk Rainstorm — Slippery Battlefield",
+        "night_tempest": "⚡ Midnight Tempest — Peak Frenzy"
+      },
+      "banners": {
+        "river_place_only_trap": "Only Buried Clay Traps can be placed in the river!",
+        "phase_dusk_storm": "DUSK RAINSTORM — WAR ELEPHANTS CHARGING!",
+        "phase_night_tempest": "MIDNIGHT TEMPEST — SHATTER THE ROYAL PHALANX!",
+        "spartan_charge": "SPARTAN GUARD COUNTER-CHARGE!",
+        "tactical_retreat": "TACTICAL RETREAT — PRESERVE OUR RANKS!",
+        "persian_surge": "PERSIAN PHALANX SURGE!",
+        "macedonian_push": "MACEDONIAN COUNTER-PUSH!",
+        "persian_grand_assault": "PERSIAN GRAND ASSAULT!",
+        "immortals_march": "THE PERSIAN IMMORTALS ADVANCE!",
+        "break_formation": "SHATTER THE PERSIAN FORMATION!",
+        "granicus_assault": "CROSSING THE GRANICUS — FULL ASSAULT!",
+        "ch2_boss_final": "FINAL WAVE! PERSIAN GRAND COMMANDER ENTERS!",
+        "darius_final": "BATTLE OF GAUGAMELA — KING DARIUS III ENTERS!",
+        "darius_opening": "KING DARIUS III TAKES COMMAND FROM WAVE 1!",
+        "commander_final": "FINAL WAVE! FIELD COMMANDER ASSEMBLES THE PHALANX!",
+        "commander_assemble": "COMMANDER RALLIES {count} SOLDIERS INTO FORMATION!",
+        "commander_rally": "COMMANDER ORDERS AN ALL-OUT FORMATION PUSH!",
+        "darius_call_commander": "KING DARIUS III SUMMONS {count} FIELD COMMANDER!",
+        "darius_final_march": "KING DARIUS III LEADS THE FINAL MARCH!",
+        "darius_royal_order": "ROYAL DECREE: ALL PERSIAN RANKS FORM PHALANX!",
+        "elephant_charge": "PERSIAN WAR ELEPHANTS CHARGING!",
+        "frenzy_rush": "FRENZIED BERSERKER SURGE!",
+        "boss_formation_milestone": "ROYAL PERSIAN GUARD! KING DARIUS III SUMMONS {count} ESCORTS!",
+        "boss_formation": "DARIUS FORMATION: {count} REINFORCEMENTS SUMMONED!"
+      },
+      "end": {
+        "retreat_title": "DISCIPLINED RETREAT COMPLETE!",
+        "retreat_desc": "The Persian War Elephants and linked formations were overwhelming — Alexander orders an orderly retreat to preserve forces, stay sober, and fortify Stage {next}!",
+        "prologue_win_title": "GAUGAMELA VICTORY — CHAPTER 2 CLEARED!",
+        "prologue_win_desc": "Glory! Through steel discipline, sober moderation, Spartan shields, and the Macedonian Phalanx, you defeated Boss King Darius III, completed all 9 stages of Chapter 2, and UNLOCKED CHAPTER 3!"
+      },
+      "units": {
+        "binh_mat_ong_hy_lap": {
+          "name": "Honey Amphora",
+          "tooltip": "Hellenic Honey Amphora (65 Grain, 13s CD) - Heals allies +28 HP in 3x3 & calms enemy frenzy",
+          "detail": "Periodically restores +28 HP to allies in a 3x3 area and calms frenzied speed buffs on nearby enemies."
+        },
+        "co_sao_macedonia": {
+          "name": "Macedon Flag",
+          "tooltip": "Macedonian Star Standard (85 Grain, 14s CD) - 3x3 discipline aura (+30% firepower, -30% dmg taken) & shockwave that breaks enemy Formation Synergy",
+          "detail": "Projects a 3x3 discipline aura (+30% damage, -30% damage taken) and pulses shockwaves to break Persian formations."
+        },
+        "linh_sparta": {
+          "name": "Spartan Guard",
+          "tooltip": "Spartan Guard - Bronze-shielded defender stationed at the left flank of every Chapter 2 lane",
+          "detail": "Stationed ready on the left marble flank of all 5 Chapter 2 lanes (replacing Chapter 1's Emergency Cart). If zombies breach your line, the Spartan Guard charges forward to sweep the entire lane!"
+        },
+        "binh_thanh_loc": {
+          "name": "Purify Jar",
+          "tooltip": "Purifying Amphora (70 Grain, 12s CD) - Breaks Persian Formation Synergy, slows 35% & heals 3x3 allies",
+          "detail": "Infused with olive, honey, and springwater: pulses every 3.4s to break Persian Formation Synergy (3.6s), slow enemies by 35%, and heal 3x3 allies for +20 HP!"
+        },
+        "ruou_u_dat": {
+          "name": "Buried Trap",
+          "tooltip": "Buried Clay Trap (60 Grain, 14s CD) - Underground trap built to counter War Elephants (560 dmg, 3s stun & shatters spice-resistant armor)",
+          "detail": "Buried underground clay jar trap: when a Persian War Elephant steps on it, detonates for 560 heavy damage, 3s stun, and PERMANENTLY SHATTERS its spice-resistant charge armor (240 dmg vs regular zombies)!"
+        },
+        "ruou_le_nghi": {
+          "name": "Ceremony Jar",
+          "tooltip": "Macedonian Ceremonial Jar (85 Grain, 14s CD) - 3x3 aura boosting fire rate, +30% dmg & -30% dmg taken on a Moderation Cycle",
+          "detail": "Projects a 3x3 Macedonian discipline aura (+30% dmg, 22% faster fire rate, -30% dmg taken) on a balanced Moderation Cycle (8.5s active / 2.5s calm rest)!"
+        }
+      },
+      "enemies": {
+        "zombie_ba_tu": "Persian Warrior",
+        "zombie_cam_giao": "Phalanx Spearman",
+        "zombie_tuong_chi_huy": "Field Commander",
+        "zombie_cuoi_voi": "War Elephant",
+        "zombie_cuong_loan": "Frenzied Zombie",
+        "vua_darius": "Boss King Darius III",
+        "zombie_ba_tu_doi_hinh": "Persian Phalanx",
+        "zombie_bat_tu_ba_tu": "Persian Immortal",
+        "zombie_tuong_ba_tu": "Persian Commander"
+      },
+      "levels": {
+        "1": {
+          "title": "Aegean Shore — Disciplined Retreat",
+          "subtitle": "Overwhelming Persian troops & War Elephants land — hold steady in sobriety and retreat in order",
+          "intro_text": "The frenzied Persian host has landed with War Elephants! Never panic or lose clarity — hold the line with discipline, then execute an orderly retreat when the tide surges!",
+          "retreat_dialogue": "Alexander: \"Their War Elephants and linked ranks are too dense! Hold discipline, never fall into chaos — withdraw in order to the mountain pass and prepare our counterattack!\""
+        },
+        "2": {
+          "title": "Narrow Pass — Holding the Line",
+          "subtitle": "Use Buried Clay Traps to shatter War Elephant armor and hold the pass against Persian ranks",
+          "intro_text": "Spartan Guards are stationed at the start of every lane! Bury Clay Traps ahead of Persian War Elephants — they strongly resist Ginger/Anise spices, but stepping on a buried trap shatters their armor and stuns them cold!"
+        },
+        "3": {
+          "title": "Spring of Purification — Greece Rises",
+          "subtitle": "Unlock Purifying Amphora to shatter Phalanx Spearmen & the Field Commander in the Final Wave",
+          "intro_text": "The Greek city-states rise! Persia deploys Phalanx Spearmen, and a Zombie Field Commander leads the Final Wave to assemble organized formations. Use Purifying Amphorae to break their ranks!"
+        },
+        "4": {
+          "title": "Shattering the Persian Links",
+          "subtitle": "Field Commander coordinates Persian Warriors, Spearmen, and Frenzied Zombies in the Final Wave",
+          "intro_text": "The Field Commander now coordinates Persian Warriors, Phalanx Spearmen, and Frenzied Zombies! Place Purifying Amphorae to break formations and keep Buried Traps ready for War Elephants!"
+        },
+        "5": {
+          "title": "Daylight River Fords — Traps vs. Elephants",
+          "subtitle": "River Crossing (Cols 6–7): Only Buried Traps work underwater — hold the west bank against Field Commander & War Elephants",
+          "intro_text": "Persian ranks are funneling through the shallow river fords (Cols 6–7)! Regular jars cannot sit on water, but you can submerge Buried Clay Traps on the riverbed to stop War Elephants before they surge onto the west bank!"
+        },
+        "6": {
+          "title": "Moonlit River Crossing — Macedonian Ceremony",
+          "subtitle": "Nighttime Frenzy: Enemies swim faster and gain +15% attack speed — calm them with Purify Jars & Ceremony Jars",
+          "intro_text": "Beneath the midnight moon along the river, Persian troops wade faster and night frenzy boosts their attack speed by 15%! Deploy Purifying Amphorae to calm the night madness and Macedonian Ceremony Jars to hold the bank!"
+        },
+        "7": {
+          "title": "Granicus Rainstorm Crossing",
+          "subtitle": "Heavy Rainstorm over the River: -20% Archer range, rain dilutes idle traps — Phalanx Spearmen push tightly to the bank",
+          "intro_text": "Thunder and torrential rain batter the Granicus river! Rain cuts Archer range by 20% but also dilutes buried traps left idle too long — time your Buried Clay Traps right as War Elephants and Phalanx Spearmen approach the bank!"
+        },
+        "8": {
+          "title": "Foggy Night at the Issus Fords",
+          "subtitle": "Moonlit Fog & Wind Gusts: Low visibility, unpredictable Frenzied raids & Twin Field Commanders emerging from the mist",
+          "intro_text": "Dense fog and howling wind cloak the river before Gaugamela! Unpredictable Frenzied raiding squads will burst from the mist — fortify all 5 lanes along the west bank against Twin Field Commanders!"
+        },
+        "9": {
+          "title": "Decisive Battle of Gaugamela — King Darius III",
+          "subtitle": "Dynamic 6-Wave Finale (Daylight → Dusk Rainstorm → Midnight Tempest): King Darius III (8500 HP) enters FROM WAVE 1!",
+          "intro_text": "Today is the decisive Battle of Gaugamela! The battle shifts dynamically from bright daylight to dusk rainstorm and culminates in a midnight tempest — King Darius III (8500 HP) enters RIGHT FROM WAVE 1. Hold clarity until the final blow!"
+        }
+      },
+      "encyclopedia": {
+        "binh_mat_ong_hy_lap": {
+          "name": "Hellenic Honey Amphora",
+          "category": "New Unit",
+          "description": "Emblem of Ancient Greek moderation! Every 4 seconds heals allied units +28 HP in a 3x3 area and calms nearby enemies.",
+          "tip": "Tip: 65 Grain, 13s cooldown — place behind frontline blockers for strong sustain!"
+        },
+        "co_sao_macedonia": {
+          "name": "Macedonian Star Standard",
+          "category": "New Unit",
+          "description": "Emblem of Macedonian discipline and sober unity! Projects a 3x3 aura giving allies +30% firepower & -30% damage taken while breaking enemy Formation Synergy!",
+          "tip": "Tip: 85 Grain, 14s cooldown — true strength comes from discipline and clarity!"
+        },
+        "linh_sparta": {
+          "name": "Spartan Lane Guard",
+          "category": "Chapter 2 Lane Guard",
+          "description": "Bronze-shielded Spartan warrior stationed on the left flank of all 5 Chapter 2 lanes (replacing Chapter 1's Emergency Cart). If zombies breach your frontline, he charges forward to sweep the lane!",
+          "tip": "Tip: Stationed automatically at the start of every lane — hold your frontline to preserve this emergency reserve!"
+        },
+        "binh_thanh_loc": {
+          "name": "Purifying Amphora",
+          "category": "New Unit",
+          "description": "Blends olive, honey, and springwater to emit purifying pulses that break Persian Formation Synergy, slow enemies by 35%, and heal 3x3 allies for +20 HP!",
+          "tip": "Tip: 70 Grain, 12s cooldown — the premier counter to Persian Formation Warriors!"
+        },
+        "ruou_u_dat": {
+          "name": "Buried Clay Trap",
+          "category": "Specialist Counter Trap",
+          "description": "Underground clay jar trap! When a War Elephant steps on it, unleashes 560 damage, 3s stun, and PERMANENTLY SHATTERS its spice-resistant charge armor!",
+          "tip": "Tip: 60 Grain, 14s cooldown — bring it on every War Elephant stage (starting from Stage 1–2) since Elephants heavily resist spices!"
+        },
+        "ruou_le_nghi": {
+          "name": "Macedonian Ceremonial Jar",
+          "category": "New Unit",
+          "description": "Projects a 3x3 Macedonian discipline aura boosting allied damage (+30%), fire rate (+22%), and defense (-30% dmg taken) on a sober Moderation Cycle (8.5s active / 2.5s rest)!",
+          "tip": "Tip: 85 Grain, 14s cooldown — place among Primal Brews and Spartans to supercharge your counterattack!"
+        },
+        "zombie_ba_tu": {
+          "name": "Persian Formation Warrior",
+          "category": "New Enemy",
+          "description": "When marching near allies in the same or adjacent lanes, activates golden Formation Synergy links: boosts armor, stun resistance, and attack power!",
+          "tip": "Counter: Use Purifying Amphora pulses or Brew Moats to shatter their Formation links!"
+        },
+        "zombie_cuoi_voi": {
+          "name": "Persian War Elephant",
+          "category": "New Enemy",
+          "description": "Colossal armored beast (~860 HP) that STRONGLY RESISTS ordinary spice brews (takes only 30% dmg from Ginger/Anise, immune to spice burn, barely slowed) until its armor is broken!",
+          "tip": "Specialist Counter: Plant a Buried Clay Trap in its path to blast for 560 dmg, stun for 3s, and shatter its charge armor!"
+        },
+        "zombie_cuong_loan": {
+          "name": "Frenzied Zombie",
+          "category": "New Enemy",
+          "description": "Intoxicated berserker that sprints rapidly (~34 px/s) and slashes furiously, though its HP is fragile!",
+          "tip": "Counter: Block it with a Spartan Shieldbearer and slow it with Purifying Amphora while brews finish it off!"
+        },
+        "zombie_cam_giao": {
+          "name": "Phalanx Spearman",
+          "category": "New Enemy",
+          "description": "Organized long-spear & bronze-shield Phalanx trooper! Strikes from extended spear reach and gains extra durability (+14% normal-shot resistance stacked with Formation Synergy) when marching in formation!",
+          "tip": "Counter: Shatter its Phalanx formation with Purifying Amphora pulses or Brew Moats!"
+        },
+        "zombie_tuong_chi_huy": {
+          "name": "Zombie Field Commander",
+          "category": "Formation Leader",
+          "description": "Persian battlefield commander (~540 HP)! Raises his baton to pull nearby zombies into coordinated formations (faster attack cadence & aligned march) while calling obedient reinforcements on adjacent lanes!",
+          "tip": "Counter: Disrupt his command links with Purifying Amphorae and focus firepower to eliminate the Commander first!"
+        },
+        "vua_darius": {
+          "name": "Boss: King Darius III",
+          "category": "Chapter 2 Final Boss",
+          "description": "Super-tanky Persian Emperor (8500 HP) — Enters RIGHT FROM WAVE 1 in Stage 9 and endures across all 6 waves! Heavily guarded while holding the Persian backline or protected by Commanders, summoning Field Commanders every wave before leading the Final Wave push!",
+          "tip": "Counter: Clear summoned Field Commanders to drop Darius's guard shield, backed by Purifying Amphorae, Ceremonial Jars, and Buried Clay Traps!"
+        },
+        "zombie_ba_tu_doi_hinh": {
+          "name": "Persian Formation Warrior",
+          "category": "New Enemy",
+          "description": "Links with nearby allies for Formation Synergy armor and attack bonuses!",
+          "tip": "Counter: Break their ranks with Purifying Amphorae or Brew Moats!"
+        },
+        "zombie_bat_tu_ba_tu": {
+          "name": "Persian Immortal",
+          "category": "New Enemy",
+          "description": "High-HP elite formation trooper with built-in Formation Synergy!",
+          "tip": "Counter: Disrupt formation with Purifying Amphorae before finishing them!"
+        },
+        "zombie_tuong_ba_tu": {
+          "name": "Boss: Persian Commander",
+          "category": "New Boss",
+          "description": "Persian field commander who summons formation guards on 4 sides!",
+          "tip": "Counter: Keep Purifying Amphorae pulsing near center lanes!"
+        }
+      }
+    }
+  }
+}

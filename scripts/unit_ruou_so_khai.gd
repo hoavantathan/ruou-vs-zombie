@@ -32,11 +32,11 @@ func get_upgrade_cost() -> int:
 
 
 func get_upgrade_title() -> String:
-	return "Nâng cấp %s (Bậc 2)" % _get_current_display_name()
+	return LocaleManager.t("ui.upgrade.ruou_title", {"name": _get_current_display_name()})
 
 
 func get_upgrade_desc() -> String:
-	return "Bắn 2 giọt rượu liên tiếp mỗi lượt!"
+	return LocaleManager.t("ui.upgrade.ruou_desc")
 
 
 func apply_upgrade() -> bool:
@@ -69,10 +69,10 @@ func apply_fusion(new_fusion: String) -> bool:
 
 func _get_current_display_name() -> String:
 	if fusion_type == "ginger":
-		return "Rượu Gừng"
+		return LocaleManager.t("ch1.units.ruou_gung.name")
 	if fusion_type == "spice":
-		return "Rượu Quế Hồi"
-	return "Rượu Sơ Khai"
+		return LocaleManager.t("ch1.units.ruou_que_hoi.name")
+	return LocaleManager.t("ch1.units.ruou_so_khai.name")
 
 
 func _refresh_visual_state() -> void:
@@ -113,7 +113,10 @@ func _on_fire_timer_timeout() -> void:
 			var burst: Tween = create_tween()
 			burst.tween_interval(0.18)
 			burst.tween_callback(_fire_second_shot)
-		fire_timer.start(fire_interval)
+		var next_interval: float = fire_interval
+		if _is_bolstered_by_macedonia():
+			next_interval = fire_interval * 0.78
+		fire_timer.start(next_interval)
 	else:
 		fire_timer.start(0.35)
 
@@ -136,6 +139,10 @@ func _fire_single_shot() -> void:
 		mode = "ginger"
 	elif fusion_type == "spice":
 		mode = "spice"
+
+	# Hào quang kỷ luật Cờ Sao Macedonia (3x3): tăng +30% hỏa lực
+	if _is_bolstered_by_macedonia():
+		dmg = int(round(float(dmg) * 1.3))
 
 	fire_projectile.emit(row, global_position + Vector2(28.0, -8.0), dmg, mode)
 

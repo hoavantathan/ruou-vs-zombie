@@ -1,0 +1,376 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://ui/unit_select_overlay.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_main"]
+bg_color = Color(0.13, 0.09, 0.06, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.86, 0.68, 0.34, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_section"]
+bg_color = Color(0.18, 0.13, 0.09, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62, 0.48, 0.28, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.24, 0.17, 0.11, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.62, 0.34, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.34, 0.24, 0.14, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.42, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_start"]
+bg_color = Color(0.24, 0.44, 0.2, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.96, 0.5, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_start_hover"]
+bg_color = Color(0.32, 0.56, 0.26, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.96, 0.62, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tooltip"]
+bg_color = Color(0.1, 0.08, 0.06, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.84, 0.36, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="UnitSelectOverlay" type="ColorRect"]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.02, 0.78)
+script = ExtResource("1_script")
+
+[node name="MainPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = 20.0
+offset_right = -44.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(596, 340)
+theme_override_styles/panel = SubResource("StyleBoxFlat_main")
+
+[node name="Margin" type="MarginContainer" parent="MainPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="MainPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleCol" type="VBoxContainer" parent="MainPanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="StageTitleLabel" type="Label" parent="MainPanel/Margin/VBox/HeaderRow/TitleCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.38, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
+text = "CHUẨN BỊ ĐỘI HÌNH"
+
+[node name="StageSubLabel" type="Label" parent="MainPanel/Margin/VBox/HeaderRow/TitleCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.86, 0.74, 0.96)
+theme_override_font_sizes/font_size = 13
+text = "Quan sát kẻ địch sắp xuất hiện và chọn tối đa 6 đơn vị mang vào trận"
+autowrap_mode = 3
+
+[node name="BtnLang" type="Button" parent="MainPanel/Margin/VBox/HeaderRow"]
+custom_minimum_size = Vector2(96, 38)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.84, 0.96, 0.76, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "[VI] / EN"
+
+[node name="BtnBackMenu" type="Button" parent="MainPanel/Margin/VBox/HeaderRow"]
+custom_minimum_size = Vector2(126, 38)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.88, 0.74, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Về chọn màn"
+
+[node name="EnemySection" type="PanelContainer" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_section")
+
+[node name="EnemyMargin" type="MarginContainer" parent="MainPanel/Margin/VBox/EnemySection"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="EnemyVBox" type="VBoxContainer" parent="MainPanel/Margin/VBox/EnemySection/EnemyMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EnemyHeaderLabel" type="Label" parent="MainPanel/Margin/VBox/EnemySection/EnemyMargin/EnemyVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.58, 0.48, 1)
+theme_override_font_sizes/font_size = 13
+text = "KẺ ĐỊCH SẼ XUẤT HIỆN TRONG MÀN NÀY:"
+
+[node name="EnemyScroll" type="ScrollContainer" parent="MainPanel/Margin/VBox/EnemySection/EnemyMargin/EnemyVBox"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="EnemyList" type="HBoxContainer" parent="MainPanel/Margin/VBox/EnemySection/EnemyMargin/EnemyVBox/EnemyScroll"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LoadoutSection" type="PanelContainer" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_section")
+
+[node name="LoadoutMargin" type="MarginContainer" parent="MainPanel/Margin/VBox/LoadoutSection"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="LoadoutVBox" type="VBoxContainer" parent="MainPanel/Margin/VBox/LoadoutSection/LoadoutMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LoadoutHeaderRow" type="HBoxContainer" parent="MainPanel/Margin/VBox/LoadoutSection/LoadoutMargin/LoadoutVBox"]
+layout_mode = 2
+
+[node name="LoadoutHeaderLabel" type="Label" parent="MainPanel/Margin/VBox/LoadoutSection/LoadoutMargin/LoadoutVBox/LoadoutHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.68, 0.96, 0.56, 1)
+theme_override_font_sizes/font_size = 13
+text = "KHAY MANG THEO TRẬN ĐẤU (Bấm vào ô để bỏ ra):"
+
+[node name="LoadoutCountLabel" type="Label" parent="MainPanel/Margin/VBox/LoadoutSection/LoadoutMargin/LoadoutVBox/LoadoutHeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.38, 1)
+theme_override_font_sizes/font_size = 13
+text = "Đã chọn: 0 / 6"
+
+[node name="LoadoutSlots" type="HBoxContainer" parent="MainPanel/Margin/VBox/LoadoutSection/LoadoutMargin/LoadoutVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="VaultSection" type="PanelContainer" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_section")
+
+[node name="VaultMargin" type="MarginContainer" parent="MainPanel/Margin/VBox/VaultSection"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="VaultVBox" type="VBoxContainer" parent="MainPanel/Margin/VBox/VaultSection/VaultMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="VaultHeaderRow" type="HBoxContainer" parent="MainPanel/Margin/VBox/VaultSection/VaultMargin/VaultVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="VaultHeaderLabel" type="Label" parent="MainPanel/Margin/VBox/VaultSection/VaultMargin/VaultVBox/VaultHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.9, 0.62, 1)
+theme_override_font_sizes/font_size = 13
+text = "KHO RƯỢU & ĐƠN VỊ ĐÃ MỞ KHÓA (Di chuột để xem công dụng, bấm để chọn):"
+
+[node name="SpiceRuleLabel" type="Label" parent="MainPanel/Margin/VBox/VaultSection/VaultMargin/VaultVBox/VaultHeaderRow"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.66, 0.36, 1)
+theme_override_font_sizes/font_size = 12
+text = "⚠ Luật Chương 2: Tối đa 1 Hương Liệu (Gừng hoặc Quế, hoặc 0) — 0/1"
+horizontal_alignment = 2
+
+[node name="VaultScroll" type="ScrollContainer" parent="MainPanel/Margin/VBox/VaultSection/VaultMargin/VaultVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="VaultGrid" type="GridContainer" parent="MainPanel/Margin/VBox/VaultSection/VaultMargin/VaultVBox/VaultScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 6
+
+[node name="FooterRow" type="HBoxContainer" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="FooterHintLabel" type="Label" parent="MainPanel/Margin/VBox/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.88, 0.84, 0.72, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "Mẹo: Trỏ chuột lên biểu tượng để xem chi phí, hồi chiêu và khắc chế."
+autowrap_mode = 3
+
+[node name="BtnRecommended" type="Button" parent="MainPanel/Margin/VBox/FooterRow"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.68, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+text = "Đội hình gợi ý"
+
+[node name="BtnStartBattle" type="Button" parent="MainPanel/Margin/VBox/FooterRow"]
+custom_minimum_size = Vector2(236, 44)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.99, 0.92, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_start")
+theme_override_styles/hover = SubResource("StyleBoxFlat_start_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_start_hover")
+text = "BẮT ĐẦU TRẬN"
+
+[node name="HoverTooltip" type="PanelContainer" parent="."]
+visible = false
+z_index = 20
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 0
+offset_left = 100.0
+offset_top = 100.0
+offset_right = 420.0
+offset_bottom = 240.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tooltip")
+
+[node name="Margin" type="MarginContainer" parent="HoverTooltip"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="HoverTooltip/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="NameLabel" type="Label" parent="HoverTooltip/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.36, 1)
+theme_override_font_sizes/font_size = 16
+text = "Tên đơn vị"
+autowrap_mode = 3
+
+[node name="StatsLabel" type="Label" parent="HoverTooltip/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.68, 0.96, 0.62, 1)
+theme_override_font_sizes/font_size = 12
+text = "Chi phí: 75 Ngũ Cốc  |  Hồi chiêu: 10.0s"
+autowrap_mode = 3
+
+[node name="DescLabel" type="RichTextLabel" parent="HoverTooltip/Margin/VBox"]
+custom_minimum_size = Vector2(282, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.96, 0.93, 0.85, 1)
+theme_override_constants/line_separation = 3
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "[fill]Mô tả tác dụng và khắc chế...[/fill]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
