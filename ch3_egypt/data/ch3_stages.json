@@ -1,0 +1,366 @@
+{
+	"chapter": 3,
+	"pack_id": "chapter3",
+	"audio": {
+		"stages_1_to_8": [
+			"res://ch3_egypt/audio/Procession of the Nile.mp3",
+			"res://ch3_egypt/audio/Procession of the Nile_1.mp3"
+		],
+		"stage_9_phase_1": "res://ch3_egypt/audio/Procession of the Nile.mp3",
+		"stage_9_phase_2": "res://ch3_egypt/audio/Rite of the Pharaoh.mp3"
+	},
+	"grid_layouts": {
+		"nile": {
+			"origin": [244.0, 256.0],
+			"cell_size": [88.0, 68.0],
+			"cols": 9,
+			"rows": 5,
+			"river_cols": [4],
+			"stepping_stone_rows": [1, 2, 3]
+		},
+		"maze": {
+			"origin": [236.0, 218.0],
+			"cell_size": [90.0, 74.0],
+			"cols": 9,
+			"rows": 5,
+			"river_cols": [],
+			"stepping_stone_rows": []
+		}
+	},
+	"maze_presets": {
+		"fixed_a": {
+			"corridor_cells": [
+				[5, 0], [6, 0], [7, 0],
+				[1, 1], [2, 1], [3, 1], [5, 1], [7, 1], [8, 1],
+				[3, 2], [4, 2], [5, 2], [8, 2],
+				[1, 3], [2, 3], [3, 3], [6, 3], [7, 3], [8, 3],
+				[3, 4], [4, 4], [5, 4], [6, 4]
+			],
+			"buildable_cells": [
+				[0, 0], [0, 1], [0, 2], [0, 3], [0, 4],
+				[1, 0], [2, 0], [3, 0], [8, 0],
+				[2, 2], [6, 2], [7, 2],
+				[5, 3],
+				[1, 4], [2, 4], [7, 4], [8, 4]
+			],
+			"wall_cells": [
+				[4, 0], [4, 1], [6, 1], [1, 2], [4, 3]
+			],
+			"entry_cells": [[8, 1], [8, 2], [8, 3]],
+			"exit_cells": [[1, 1], [1, 3]],
+			"exit_rows": [1, 3]
+		},
+		"maze_preset_a": {
+			"corridor_cells": [
+				[5, 0], [6, 0], [7, 0],
+				[1, 1], [2, 1], [3, 1], [5, 1], [7, 1], [8, 1],
+				[3, 2], [4, 2], [5, 2], [8, 2],
+				[1, 3], [2, 3], [3, 3], [6, 3], [7, 3], [8, 3],
+				[3, 4], [4, 4], [5, 4], [6, 4]
+			],
+			"buildable_cells": [
+				[0, 0], [0, 1], [0, 2], [0, 3], [0, 4],
+				[1, 0], [2, 0], [3, 0], [8, 0],
+				[2, 2], [6, 2], [7, 2],
+				[5, 3],
+				[1, 4], [2, 4], [7, 4], [8, 4]
+			],
+			"wall_cells": [
+				[4, 0], [4, 1], [6, 1], [1, 2], [4, 3]
+			],
+			"entry_cells": [[8, 1], [8, 2], [8, 3]],
+			"exit_cells": [[1, 1], [1, 3]],
+			"exit_rows": [1, 3]
+		},
+		"maze_preset_b": {
+			"corridor_cells": [
+				[1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+				[7, 1], [8, 1],
+				[1, 2], [2, 2], [3, 2], [7, 2], [8, 2],
+				[1, 3], [3, 3], [7, 3], [8, 3],
+				[1, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4]
+			],
+			"buildable_cells": [
+				[0, 0], [0, 1], [0, 2], [0, 3], [0, 4],
+				[8, 0],
+				[2, 1], [3, 1], [5, 1], [6, 1],
+				[5, 2], [6, 2],
+				[5, 3], [6, 3],
+				[2, 4], [8, 4]
+			],
+			"wall_cells": [
+				[1, 1], [4, 1], [4, 2], [2, 3], [4, 3]
+			],
+			"entry_cells": [[8, 1], [8, 2], [8, 3]],
+			"exit_cells": [[1, 0], [1, 4]],
+			"exit_rows": [0, 4]
+		}
+	},
+	"stages": [
+		{
+			"level": 1,
+			"id": "ch3_stage_1",
+			"map_layout": "nile",
+			"background": "res://ch3_egypt/sprites/bg_ch3_nile_day.png",
+			"maze_preset": null,
+			"stage_maze_mult": 1.0,
+			"mini_boss_id": "dai_tu_te",
+			"boss_id": null,
+			"boss_seal_mult": 1.0,
+			"starting_currency": 175,
+			"startup_delay": 11.0,
+			"wave_rest": 10.0,
+			"beverages": ["nile_date_ale", "blue_lotus_wine", "pomegranate_frankincense_brew", "ruou_u_dat", "ruou_ngung_dong", "binh_ruou_vo", "que_hoi", "gung_am"],
+			"supports": [],
+			"weather_events": [
+				{"type": "wind", "start_time": 42.0, "duration": 22.0, "weather_mult": 0.88}
+			],
+			"waves": [
+				{"wave_index": 1, "is_final": false, "spawn_interval": 5.6, "enemies": [{"type": "linh_ai_cap", "row": 2}, {"type": "linh_ai_cap", "row": 1}]},
+				{"wave_index": 2, "is_final": false, "spawn_interval": 5.0, "enemies": [{"type": "linh_ai_cap", "row": 3}, {"type": "linh_giao_ai_cap", "row": 2}, {"type": "linh_ai_cap", "row": 0}]},
+				{"wave_index": 3, "is_final": false, "spawn_interval": 4.5, "enemies": [{"type": "linh_giao_ai_cap", "row": 1}, {"type": "cung_thu_ai_cap", "row": 3}, {"type": "linh_ai_cap", "row": 4}, {"type": "linh_ai_cap", "row": 2}]},
+				{"wave_index": 4, "is_final": false, "spawn_interval": 4.0, "enemies": [{"type": "linh_giao_ai_cap", "row": 0}, {"type": "cung_thu_ai_cap", "row": 2}, {"type": "linh_giao_ai_cap", "row": 4}, {"type": "tu_te", "row": 1}]},
+				{"wave_index": 5, "is_final": true, "spawn_interval": 3.5, "enemies": [{"type": "linh_giao_ai_cap", "row": 1}, {"type": "dai_tu_te", "row": 2, "hp_override": 1220}, {"type": "cung_thu_ai_cap", "row": 3}, {"type": "linh_ai_cap", "row": 0}, {"type": "linh_ai_cap", "row": 4}]}
+			]
+		},
+		{
+			"level": 2,
+			"id": "ch3_stage_2",
+			"map_layout": "nile",
+			"background": "res://ch3_egypt/sprites/bg_ch3_nile_noon.png",
+			"maze_preset": null,
+			"stage_maze_mult": 1.0,
+			"mini_boss_id": "cu_thach",
+			"boss_id": null,
+			"boss_seal_mult": 1.0,
+			"starting_currency": 180,
+			"startup_delay": 11.5,
+			"wave_rest": 10.5,
+			"beverages": ["nile_date_ale", "blue_lotus_wine", "pomegranate_frankincense_brew", "ruou_u_dat", "ruou_ngung_dong", "binh_ruou_vo", "que_hoi", "gung_am"],
+			"supports": [],
+			"weather_events": [
+				{"type": "wind", "start_time": 44.0, "duration": 24.0, "weather_mult": 0.86}
+			],
+			"waves": [
+				{"wave_index": 1, "is_final": false, "spawn_interval": 5.4, "enemies": [{"type": "linh_ai_cap", "row": 1}, {"type": "linh_ai_cap", "row": 3}, {"type": "linh_giao_ai_cap", "row": 2}]},
+				{"wave_index": 2, "is_final": false, "spawn_interval": 4.8, "enemies": [{"type": "linh_giao_ai_cap", "row": 0}, {"type": "cung_thu_ai_cap", "row": 2}, {"type": "ky_binh_ai_cap", "row": 4}]},
+				{"wave_index": 3, "is_final": false, "spawn_interval": 4.2, "enemies": [{"type": "ky_binh_ai_cap", "row": 1}, {"type": "linh_giao_ai_cap", "row": 3}, {"type": "cung_thu_ai_cap", "row": 0}, {"type": "linh_ai_cap", "row": 2}]},
+				{"wave_index": 4, "is_final": false, "spawn_interval": 3.8, "enemies": [{"type": "linh_giao_ai_cap", "row": 2}, {"type": "ky_binh_ai_cap", "row": 3}, {"type": "tu_te", "row": 1}, {"type": "cung_thu_ai_cap", "row": 4}]},
+				{"wave_index": 5, "is_final": true, "spawn_interval": 3.4, "enemies": [{"type": "linh_giao_ai_cap", "row": 1}, {"type": "cu_thach", "row": 2, "hp_override": 1820}, {"type": "cung_thu_ai_cap", "row": 3}, {"type": "ky_binh_ai_cap", "row": 0}, {"type": "linh_ai_cap", "row": 4}, {"type": "linh_giao_ai_cap", "row": 2}]}
+			]
+		},
+		{
+			"level": 3,
+			"id": "ch3_stage_3",
+			"map_layout": "nile",
+			"background": "res://ch3_egypt/sprites/bg_ch3_nile_day.png",
+			"maze_preset": null,
+			"stage_maze_mult": 1.0,
+			"mini_boss_id": "tuong_chi_huy",
+			"boss_id": null,
+			"boss_seal_mult": 1.0,
+			"starting_currency": 195,
+			"startup_delay": 12.0,
+			"wave_rest": 10.5,
+			"beverages": ["nile_date_ale", "blue_lotus_wine", "pomegranate_frankincense_brew", "ruou_u_dat", "ruou_ngung_dong", "binh_ruou_vo", "que_hoi", "gung_am"],
+			"supports": [],
+			"weather_events": [
+				{"type": "wind", "start_time": 34.0, "duration": 20.0, "weather_mult": 0.88},
+				{"type": "sandstorm", "start_time": 84.0, "duration": 24.0, "weather_mult": 0.78}
+			],
+			"waves": [
+				{"wave_index": 1, "is_final": false, "spawn_interval": 5.2, "enemies": [{"type": "linh_ai_cap", "row": 2}, {"type": "linh_giao_ai_cap", "row": 1}, {"type": "linh_ai_cap", "row": 3}]},
+				{"wave_index": 2, "is_final": false, "spawn_interval": 4.6, "enemies": [{"type": "ky_binh_ai_cap", "row": 0}, {"type": "tu_te", "row": 2}, {"type": "cung_thu_ai_cap", "row": 4}]},
+				{"wave_index": 3, "is_final": false, "spawn_interval": 4.2, "enemies": [{"type": "chien_xa_cung", "row": 2}, {"type": "linh_giao_ai_cap", "row": 1}, {"type": "linh_giao_ai_cap", "row": 3}, {"type": "linh_ai_cap", "row": 0}]},
+				{"wave_index": 4, "is_final": false, "spawn_interval": 3.8, "enemies": [{"type": "zombie_cuoi_voi", "row": 2}, {"type": "ky_binh_ai_cap", "row": 1}, {"type": "tu_te", "row": 3}, {"type": "cung_thu_ai_cap", "row": 4}]},
+				{"wave_index": 5, "is_final": false, "spawn_interval": 3.5, "enemies": [{"type": "chien_xa_cung", "row": 0}, {"type": "chien_xa_cung", "row": 4}, {"type": "tu_te", "row": 2}, {"type": "ky_binh_ai_cap", "row": 3}]},
+				{"wave_index": 6, "is_final": true, "spawn_interval": 3.2, "enemies": [{"type": "linh_giao_ai_cap", "row": 1}, {"type": "tuong_chi_huy", "row": 2}, {"type": "zombie_cuoi_voi", "row": 3}, {"type": "ky_binh_ai_cap", "row": 0}, {"type": "chien_xa_cung", "row": 4}, {"type": "tu_te", "row": 2}]}
+			]
+		},
+		{
+			"level": 4,
+			"id": "ch3_stage_4",
+			"map_layout": "nile",
+			"background": "res://ch3_egypt/sprites/bg_ch3_nile_noon.png",
+			"maze_preset": null,
+			"stage_maze_mult": 1.0,
+			"mini_boss_id": "dai_tu_te",
+			"boss_id": null,
+			"boss_seal_mult": 1.0,
+			"starting_currency": 205,
+			"startup_delay": 12.0,
+			"wave_rest": 11.0,
+			"beverages": ["nile_date_ale", "blue_lotus_wine", "pomegranate_frankincense_brew", "ruou_u_dat", "ruou_ngung_dong", "binh_ruou_vo", "que_hoi", "gung_am"],
+			"supports": [],
+			"weather_events": [
+				{"type": "wind", "start_time": 32.0, "duration": 20.0, "weather_mult": 0.86},
+				{"type": "sandstorm", "start_time": 78.0, "duration": 26.0, "weather_mult": 0.76}
+			],
+			"waves": [
+				{"wave_index": 1, "is_final": false, "spawn_interval": 5.0, "enemies": [{"type": "linh_giao_ai_cap", "row": 2}, {"type": "tu_te", "row": 1}, {"type": "linh_ai_cap", "row": 3}]},
+				{"wave_index": 2, "is_final": false, "spawn_interval": 4.4, "enemies": [{"type": "cung_thu_ai_cap", "row": 0}, {"type": "ky_binh_ai_cap", "row": 2}, {"type": "linh_giao_ai_cap", "row": 4}, {"type": "tu_te", "row": 3}]},
+				{"wave_index": 3, "is_final": false, "spawn_interval": 4.0, "enemies": [{"type": "zombie_cuoi_voi", "row": 1}, {"type": "chien_xa_cung", "row": 3}, {"type": "tu_te", "row": 2}, {"type": "linh_giao_ai_cap", "row": 0}]},
+				{"wave_index": 4, "is_final": false, "spawn_interval": 3.6, "enemies": [{"type": "zombie_may_ban_da", "row": 2}, {"type": "cung_thu_ai_cap", "row": 1}, {"type": "cung_thu_ai_cap", "row": 3}, {"type": "chien_xa_cung", "row": 4}, {"type": "tu_te", "row": 0}]},
+				{"wave_index": 5, "is_final": false, "spawn_interval": 3.4, "enemies": [{"type": "dai_tu_te", "row": 1}, {"type": "zombie_cuoi_voi", "row": 3}, {"type": "linh_giao_ai_cap", "row": 2}, {"type": "ky_binh_ai_cap", "row": 4}]},
+				{"wave_index": 6, "is_final": true, "spawn_interval": 3.0, "enemies": [{"type": "dai_tu_te", "row": 2, "hp_override": 1720}, {"type": "zombie_may_ban_da", "row": 3}, {"type": "zombie_cuoi_voi", "row": 1}, {"type": "tu_te", "row": 0}, {"type": "tu_te", "row": 4}, {"type": "ky_binh_ai_cap", "row": 2}]}
+			]
+		},
+		{
+			"level": 5,
+			"id": "ch3_stage_5",
+			"map_layout": "nile",
+			"background": "res://ch3_egypt/sprites/bg_ch3_nile_day.png",
+			"maze_preset": null,
+			"stage_maze_mult": 1.0,
+			"mini_boss_id": "cu_thach",
+			"boss_id": null,
+			"boss_seal_mult": 1.0,
+			"starting_currency": 215,
+			"startup_delay": 12.5,
+			"wave_rest": 11.0,
+			"beverages": ["nile_date_ale", "blue_lotus_wine", "pomegranate_frankincense_brew", "ruou_u_dat", "ruou_ngung_dong", "binh_ruou_vo", "que_hoi", "gung_am"],
+			"supports": [],
+			"weather_events": [
+				{"type": "wind", "start_time": 34.0, "duration": 20.0, "weather_mult": 0.86},
+				{"type": "sandstorm", "start_time": 86.0, "duration": 26.0, "weather_mult": 0.75}
+			],
+			"waves": [
+				{"wave_index": 1, "is_final": false, "spawn_interval": 4.8, "enemies": [{"type": "linh_giao_ai_cap", "row": 1}, {"type": "linh_ai_cap", "row": 2}, {"type": "cung_thu_ai_cap", "row": 3}]},
+				{"wave_index": 2, "is_final": false, "spawn_interval": 4.4, "enemies": [{"type": "ky_binh_ai_cap", "row": 0}, {"type": "chien_xa_cung", "row": 2}, {"type": "tu_te", "row": 4}, {"type": "linh_giao_ai_cap", "row": 1}]},
+				{"wave_index": 3, "is_final": false, "spawn_interval": 4.0, "enemies": [{"type": "zombie_cuoi_voi", "row": 2}, {"type": "chien_xa_cung", "row": 3}, {"type": "cung_thu_ai_cap", "row": 1}, {"type": "linh_giao_ai_cap", "row": 0}]},
+				{"wave_index": 4, "is_final": false, "spawn_interval": 3.6, "enemies": [{"type": "tu_te", "row": 0}, {"type": "tu_te", "row": 4}, {"type": "linh_giao_ai_cap", "row": 2}, {"type": "chien_xa_cung", "row": 1}, {"type": "ky_binh_ai_cap", "row": 3}]},
+				{"wave_index": 5, "is_final": false, "spawn_interval": 3.4, "enemies": [{"type": "zombie_cuoi_voi", "row": 1}, {"type": "zombie_may_ban_da", "row": 3}, {"type": "ky_binh_ai_cap", "row": 4}, {"type": "chien_xa_cung", "row": 2}, {"type": "cung_thu_ai_cap", "row": 0}]},
+				{"wave_index": 6, "is_final": false, "spawn_interval": 3.2, "enemies": [{"type": "cu_thach", "row": 1}, {"type": "zombie_cuoi_voi", "row": 3}, {"type": "linh_giao_ai_cap", "row": 2}, {"type": "tu_te", "row": 0}]},
+				{"wave_index": 7, "is_final": true, "spawn_interval": 2.9, "enemies": [{"type": "cu_thach", "row": 2, "hp_override": 2650}, {"type": "zombie_may_ban_da", "row": 4}, {"type": "zombie_cuoi_voi", "row": 1}, {"type": "chien_xa_cung", "row": 3}, {"type": "tu_te", "row": 0}, {"type": "linh_giao_ai_cap", "row": 2}]}
+			]
+		},
+		{
+			"level": 6,
+			"id": "ch3_stage_6",
+			"map_layout": "nile",
+			"background": "res://ch3_egypt/sprites/bg_ch3_nile_noon.png",
+			"maze_preset": null,
+			"stage_maze_mult": 1.0,
+			"mini_boss_id": "tuong_chi_huy",
+			"boss_id": null,
+			"boss_seal_mult": 1.0,
+			"starting_currency": 225,
+			"startup_delay": 12.5,
+			"wave_rest": 11.0,
+			"beverages": ["nile_date_ale", "blue_lotus_wine", "pomegranate_frankincense_brew", "ruou_u_dat", "ruou_ngung_dong", "binh_ruou_vo", "que_hoi", "gung_am"],
+			"supports": [],
+			"weather_events": [
+				{"type": "sandstorm", "start_time": 34.0, "duration": 24.0, "weather_mult": 0.75},
+				{"type": "sandstorm", "start_time": 96.0, "duration": 28.0, "weather_mult": 0.72}
+			],
+			"waves": [
+				{"wave_index": 1, "is_final": false, "spawn_interval": 4.6, "enemies": [{"type": "linh_giao_ai_cap", "row": 2}, {"type": "ky_binh_ai_cap", "row": 1}, {"type": "cung_thu_ai_cap", "row": 3}]},
+				{"wave_index": 2, "is_final": false, "spawn_interval": 4.2, "enemies": [{"type": "chien_xa_cung", "row": 0}, {"type": "tu_te", "row": 2}, {"type": "ky_binh_ai_cap", "row": 4}, {"type": "linh_giao_ai_cap", "row": 3}]},
+				{"wave_index": 3, "is_final": false, "spawn_interval": 3.8, "enemies": [{"type": "zombie_cuoi_voi", "row": 2}, {"type": "linh_giao_ai_cap", "row": 1}, {"type": "chien_xa_cung", "row": 3}, {"type": "tu_te", "row": 0}, {"type": "cung_thu_ai_cap", "row": 4}]},
+				{"wave_index": 4, "is_final": false, "spawn_interval": 3.5, "enemies": [{"type": "ky_binh_ai_cap", "row": 0}, {"type": "ky_binh_ai_cap", "row": 2}, {"type": "ky_binh_ai_cap", "row": 4}, {"type": "tu_te", "row": 1}, {"type": "chien_xa_cung", "row": 3}]},
+				{"wave_index": 5, "is_final": false, "spawn_interval": 3.3, "enemies": [{"type": "zombie_cuoi_voi", "row": 1}, {"type": "zombie_may_ban_da", "row": 2}, {"type": "zombie_cuoi_voi", "row": 3}, {"type": "linh_giao_ai_cap", "row": 0}, {"type": "cung_thu_ai_cap", "row": 4}]},
+				{"wave_index": 6, "is_final": false, "spawn_interval": 3.1, "enemies": [{"type": "tuong_chi_huy", "row": 3}, {"type": "zombie_cuoi_voi", "row": 1}, {"type": "linh_giao_ai_cap", "row": 2}, {"type": "tu_te", "row": 4}]},
+				{"wave_index": 7, "is_final": true, "spawn_interval": 2.8, "enemies": [{"type": "tuong_chi_huy", "row": 2, "hp_override": 1980}, {"type": "zombie_may_ban_da", "row": 0}, {"type": "zombie_cuoi_voi", "row": 3}, {"type": "chien_xa_cung", "row": 4}, {"type": "tu_te", "row": 1}, {"type": "ky_binh_ai_cap", "row": 2}, {"type": "cung_thu_ai_cap", "row": 1}]}
+			]
+		},
+		{
+			"level": 7,
+			"id": "ch3_stage_7",
+			"map_layout": "maze",
+			"background": "res://ch3_egypt/sprites/maze_1.png",
+			"maze_preset": "fixed_a",
+			"stage_maze_mult": 0.8,
+			"mini_boss_id": "dai_tu_te",
+			"boss_id": null,
+			"boss_seal_mult": 1.0,
+			"starting_currency": 235,
+			"startup_delay": 13.0,
+			"wave_rest": 11.5,
+			"beverages": ["nile_date_ale", "blue_lotus_wine", "pomegranate_frankincense_brew", "ruou_u_dat", "ruou_ngung_dong", "binh_ruou_vo", "que_hoi", "gung_am"],
+			"supports": [],
+			"weather_events": [
+				{"type": "wind", "start_time": 42.0, "duration": 24.0, "weather_mult": 0.86},
+				{"type": "sandstorm", "start_time": 108.0, "duration": 24.0, "weather_mult": 0.80}
+			],
+			"waves": [
+				{"wave_index": 1, "is_final": false, "spawn_interval": 4.6, "enemies": [{"type": "linh_giao_ai_cap", "row": 1}, {"type": "linh_ai_cap", "row": 2}, {"type": "cung_thu_ai_cap", "row": 3}]},
+				{"wave_index": 2, "is_final": false, "spawn_interval": 4.2, "enemies": [{"type": "tu_te", "row": 2}, {"type": "ky_binh_ai_cap", "row": 0}, {"type": "linh_giao_ai_cap", "row": 4}, {"type": "cung_thu_ai_cap", "row": 1}]},
+				{"wave_index": 3, "is_final": false, "spawn_interval": 3.8, "enemies": [{"type": "zombie_cuoi_voi", "row": 2}, {"type": "chien_xa_cung", "row": 1}, {"type": "tu_te", "row": 4}, {"type": "ky_binh_ai_cap", "row": 3}]},
+				{"wave_index": 4, "is_final": false, "spawn_interval": 3.5, "enemies": [{"type": "tu_te", "row": 1}, {"type": "tu_te", "row": 3}, {"type": "chien_xa_cung", "row": 0}, {"type": "ky_binh_ai_cap", "row": 2}, {"type": "cung_thu_ai_cap", "row": 4}]},
+				{"wave_index": 5, "is_final": false, "spawn_interval": 3.3, "enemies": [{"type": "zombie_cuoi_voi", "row": 3}, {"type": "zombie_may_ban_da", "row": 1}, {"type": "linh_giao_ai_cap", "row": 2}, {"type": "ky_binh_ai_cap", "row": 0}, {"type": "tu_te", "row": 4}]},
+				{"wave_index": 6, "is_final": false, "spawn_interval": 3.1, "enemies": [{"type": "dai_tu_te", "row": 1, "hp_override": 1720}, {"type": "zombie_cuoi_voi", "row": 2}, {"type": "tu_te", "row": 3}, {"type": "ky_binh_ai_cap", "row": 4}]},
+				{"wave_index": 7, "is_final": true, "spawn_interval": 2.8, "enemies": [{"type": "dai_tu_te", "row": 2, "hp_override": 1820}, {"type": "zombie_may_ban_da", "row": 4}, {"type": "zombie_cuoi_voi", "row": 1}, {"type": "tu_te", "row": 3}, {"type": "chien_xa_cung", "row": 0}, {"type": "ky_binh_ai_cap", "row": 2}, {"type": "cung_thu_ai_cap", "row": 0}]}
+			]
+		},
+		{
+			"level": 8,
+			"id": "ch3_stage_8",
+			"map_layout": "maze",
+			"background": "res://ch3_egypt/sprites/maze_2.png",
+			"maze_preset": "maze_preset_b",
+			"stage_maze_mult": 0.8,
+			"mini_boss_id": "cu_thach",
+			"boss_id": null,
+			"boss_seal_mult": 1.0,
+			"starting_currency": 250,
+			"startup_delay": 13.0,
+			"wave_rest": 11.5,
+			"beverages": ["nile_date_ale", "blue_lotus_wine", "pomegranate_frankincense_brew", "ruou_u_dat", "ruou_ngung_dong", "binh_ruou_vo", "que_hoi", "gung_am"],
+			"supports": [],
+			"weather_events": [
+				{"type": "wind", "start_time": 38.0, "duration": 22.0, "weather_mult": 0.86},
+				{"type": "sandstorm", "start_time": 96.0, "duration": 28.0, "weather_mult": 0.78}
+			],
+			"waves": [
+				{"wave_index": 1, "is_final": false, "spawn_interval": 4.4, "enemies": [{"type": "linh_giao_ai_cap", "row": 0}, {"type": "linh_giao_ai_cap", "row": 2}, {"type": "cung_thu_ai_cap", "row": 4}]},
+				{"wave_index": 2, "is_final": false, "spawn_interval": 4.0, "enemies": [{"type": "chien_xa_cung", "row": 2}, {"type": "tu_te", "row": 1}, {"type": "ky_binh_ai_cap", "row": 3}, {"type": "linh_giao_ai_cap", "row": 4}]},
+				{"wave_index": 3, "is_final": false, "spawn_interval": 3.7, "enemies": [{"type": "zombie_cuoi_voi", "row": 2}, {"type": "ky_binh_ai_cap", "row": 0}, {"type": "ky_binh_ai_cap", "row": 4}, {"type": "tu_te", "row": 1}, {"type": "chien_xa_cung", "row": 3}]},
+				{"wave_index": 4, "is_final": false, "spawn_interval": 3.5, "enemies": [{"type": "chien_xa_cung", "row": 1}, {"type": "chien_xa_cung", "row": 4}, {"type": "linh_giao_ai_cap", "row": 0}, {"type": "linh_giao_ai_cap", "row": 2}, {"type": "tu_te", "row": 3}]},
+				{"wave_index": 5, "is_final": false, "spawn_interval": 3.3, "enemies": [{"type": "zombie_cuoi_voi", "row": 1}, {"type": "zombie_cuoi_voi", "row": 3}, {"type": "tu_te", "row": 0}, {"type": "tu_te", "row": 4}, {"type": "ky_binh_ai_cap", "row": 2}]},
+				{"wave_index": 6, "is_final": false, "spawn_interval": 3.1, "enemies": [{"type": "zombie_may_ban_da", "row": 0}, {"type": "chien_xa_cung", "row": 2}, {"type": "zombie_may_ban_da", "row": 4}, {"type": "ky_binh_ai_cap", "row": 1}, {"type": "linh_giao_ai_cap", "row": 3}]},
+				{"wave_index": 7, "is_final": false, "spawn_interval": 3.0, "enemies": [{"type": "tuong_chi_huy", "row": 1, "hp_override": 1950}, {"type": "zombie_cuoi_voi", "row": 3}, {"type": "tu_te", "row": 2}, {"type": "ky_binh_ai_cap", "row": 0}, {"type": "linh_giao_ai_cap", "row": 4}]},
+				{"wave_index": 8, "is_final": true, "spawn_interval": 2.7, "enemies": [{"type": "cu_thach", "row": 2, "hp_override": 2750}, {"type": "zombie_may_ban_da", "row": 0}, {"type": "zombie_cuoi_voi", "row": 1}, {"type": "zombie_cuoi_voi", "row": 3}, {"type": "tu_te", "row": 4}, {"type": "ky_binh_ai_cap", "row": 2}, {"type": "linh_giao_ai_cap", "row": 1}, {"type": "cung_thu_ai_cap", "row": 3}]}
+			]
+		},
+		{
+			"level": 9,
+			"id": "ch3_stage_9",
+			"map_layout": "maze",
+			"map_layout_phase_b": "nile",
+			"phase_b_open_map": true,
+			"background": "res://ch3_egypt/sprites/maze_1.png",
+			"background_phase_b": "res://ch3_egypt/sprites/bg_ch3_nile_noon.png",
+			"maze_preset": "maze_preset_a",
+			"maze_preset_b": null,
+			"maze_shift_telegraph": 3.5,
+			"stage_maze_mult": 0.75,
+			"mini_boss_id": null,
+			"boss_id": "imhotep",
+			"boss_anchor_waves": 3,
+			"boss_initial_seal_delay": 32.0,
+			"boss_seal_mult": 0.72,
+			"starting_currency": 300,
+			"startup_delay": 14.0,
+			"wave_rest": 15.0,
+			"beverages": ["nile_date_ale", "blue_lotus_wine", "pomegranate_frankincense_brew", "ruou_u_dat", "ruou_ngung_dong", "binh_ruou_vo", "que_hoi", "gung_am"],
+			"supports": [],
+			"weather_events": [
+				{"type": "wind", "start_time": 48.0, "duration": 26.0, "weather_mult": 0.88},
+				{"type": "sandstorm", "start_time": 122.0, "duration": 30.0, "weather_mult": 0.78},
+				{"type": "sandstorm", "start_time": 216.0, "duration": 32.0, "weather_mult": 0.75},
+				{"type": "sandstorm", "start_time": 302.0, "duration": 34.0, "weather_mult": 0.74}
+			],
+			"waves": [
+				{"wave_index": 1, "is_final": false, "spawn_interval": 6.0, "enemies": [{"type": "imhotep", "row": 2}, {"type": "linh_giao_ai_cap", "row": 1}, {"type": "linh_ai_cap", "row": 2}, {"type": "linh_giao_ai_cap", "row": 3}, {"type": "cung_thu_ai_cap", "row": 0}]},
+				{"wave_index": 2, "is_final": false, "spawn_interval": 5.5, "enemies": [{"type": "zombie_may_ban_da", "row": 4}, {"type": "tu_te", "row": 2}, {"type": "ky_binh_ai_cap", "row": 1}, {"type": "linh_giao_ai_cap", "row": 3}, {"type": "cung_thu_ai_cap", "row": 0}]},
+				{"wave_index": 3, "is_final": false, "spawn_interval": 5.0, "enemies": [{"type": "zombie_cuoi_voi", "row": 2}, {"type": "linh_giao_ai_cap", "row": 1}, {"type": "linh_giao_ai_cap", "row": 3}, {"type": "tu_te", "row": 0}, {"type": "tu_te", "row": 4}, {"type": "chien_xa_cung", "row": 2}]},
+				{"wave_index": 4, "is_final": false, "spawn_interval": 4.8, "enemies": [{"type": "zombie_cuoi_voi", "row": 1}, {"type": "zombie_may_ban_da", "row": 3}, {"type": "chien_xa_cung", "row": 0}, {"type": "ky_binh_ai_cap", "row": 4}, {"type": "linh_giao_ai_cap", "row": 2}, {"type": "tu_te", "row": 1}]},
+				{"wave_index": 5, "is_final": false, "spawn_interval": 4.5, "enemies": [{"type": "zombie_cuoi_voi", "row": 3}, {"type": "tu_te", "row": 0}, {"type": "tu_te", "row": 4}, {"type": "chien_xa_cung", "row": 2}, {"type": "ky_binh_ai_cap", "row": 1}, {"type": "cung_thu_ai_cap", "row": 3}, {"type": "linh_giao_ai_cap", "row": 0}]},
+				{"wave_index": 6, "is_final": false, "spawn_interval": 4.2, "enemies": [{"type": "dai_tu_te", "row": 1, "hp_override": 1820}, {"type": "zombie_may_ban_da", "row": 0}, {"type": "zombie_cuoi_voi", "row": 2}, {"type": "chien_xa_cung", "row": 4}, {"type": "ky_binh_ai_cap", "row": 3}, {"type": "tu_te", "row": 2}, {"type": "linh_giao_ai_cap", "row": 4}]},
+				{"wave_index": 7, "is_final": false, "spawn_interval": 3.8, "enemies": [{"type": "tuong_chi_huy", "row": 3, "hp_override": 2050}, {"type": "zombie_may_ban_da", "row": 2}, {"type": "zombie_cuoi_voi", "row": 0}, {"type": "zombie_cuoi_voi", "row": 4}, {"type": "tu_te", "row": 1}, {"type": "ky_binh_ai_cap", "row": 2}, {"type": "cung_thu_ai_cap", "row": 3}]},
+				{"wave_index": 8, "is_final": false, "spawn_interval": 3.4, "enemies": [{"type": "cu_thach", "row": 2, "hp_override": 2850}, {"type": "zombie_may_ban_da", "row": 1}, {"type": "zombie_cuoi_voi", "row": 3}, {"type": "chien_xa_cung", "row": 0}, {"type": "chien_xa_cung", "row": 4}, {"type": "tu_te", "row": 1}, {"type": "tu_te", "row": 3}, {"type": "ky_binh_ai_cap", "row": 2}]},
+				{"wave_index": 9, "is_final": true, "spawn_interval": 2.9, "enemies": [{"type": "cu_thach", "row": 1, "hp_override": 2950}, {"type": "dai_tu_te", "row": 3, "hp_override": 1950}, {"type": "zombie_may_ban_da", "row": 0}, {"type": "zombie_may_ban_da", "row": 4}, {"type": "zombie_cuoi_voi", "row": 0}, {"type": "zombie_cuoi_voi", "row": 4}, {"type": "ky_binh_ai_cap", "row": 2}, {"type": "tu_te", "row": 1}, {"type": "tu_te", "row": 3}, {"type": "linh_giao_ai_cap", "row": 2}]}
+			]
+		}
+	]
+}

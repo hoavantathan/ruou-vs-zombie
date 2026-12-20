@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dnq6d8sri7nrd"
+path="res://.godot/imported/Procession of the Nile.mp3-23357f03051f725cd4d59efba5ce8ffb.mp3str"
+
+[deps]
+
+source_file="res://ch3_egypt/audio/Procession of the Nile.mp3"
+dest_files=["res://.godot/imported/Procession of the Nile.mp3-23357f03051f725cd4d59efba5ce8ffb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
